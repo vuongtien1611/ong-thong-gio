@@ -1,0 +1,435 @@
+[
+  {
+    "id": "home",
+    "path": "index.html",
+    "section": "home",
+    "title": "Xưởng Sản Xuất Ống Gió An Giang | CTY TNHH PHÚC THỊNH KG",
+    "description": "CTY TNHH PHÚC THỊNH KG – xưởng sản xuất, gia công ống gió vuông, tròn xoắn, chống cháy EI, bảo ôn cách nhiệt và lắp đặt hệ thống thông gió trọn gói. Hotline 0903 995 595.",
+    "h1": "XƯỞNG SẢN XUẤT ỐNG GIÓ AN GIANG",
+    "eyebrow": "XƯỞNG GIA CÔNG CƠ KHÍ & HỆ THỐNG HVAC",
+    "lead": "Gia công ống gió chuẩn kỹ thuật, đúng tiến độ bản vẽ và cung cấp vật tư trọn gói cho công trình toàn khu vực phía Nam. Sản xuất trực tiếp – giá gốc tận xưởng.",
+    "breadcrumb": [
+      ["Trang chủ", null]
+    ],
+    "schema": ["LocalBusiness"],
+    "status": "ready"
+  },
+  {
+    "id": "gioi-thieu",
+    "path": "gioi-thieu/index.html",
+    "section": "gioi-thieu",
+    "title": "Giới Thiệu CTY TNHH Phúc Thịnh KG | Xưởng Ống Gió An Giang",
+    "description": "CTY TNHH PHÚC THỊNH KG – xưởng gia công ống gió vuông, tròn, phụ kiện van miệng gió và thi công hệ thống thông gió HVAC trực tiếp cho công trình tại miền Tây.",
+    "h1": "Về Công Ty TNHH Phúc Thịnh KG",
+    "eyebrow": "GIỚI THIỆU DOANH NGHIỆP",
+    "lead": "Xưởng sản xuất trực tiếp tại An Giang, tối ưu 15 - 20% chi phí trung gian, chủ động tiến độ cấp hàng và đồng hành kỹ thuật dài lâu cùng các nhà thầu cơ điện.",
+    "breadcrumb": [
+      ["Trang chủ", ""],
+      ["Giới thiệu", null]
+    ],
+    "schema": ["AboutPage", "BreadcrumbList"],
+    "status": "stub"
+  },
+  {
+    "id": "san-pham",
+    "path": "san-pham/index.html",
+    "section": "san-pham",
+    "title": "Danh Mục Ống Gió & Phụ Kiện HVAC | Phúc Thịnh KG An Giang",
+    "description": "Cung cấp đầy đủ các loại ống gió vuông, tròn xoắn, tôn tráng kẽm, chống cháy EI, van gió và miệng gió nhôm gia công theo bản vẽ thiết kế công trình tại An Giang.",
+    "h1": "Danh mục ống gió & phụ kiện gia công theo yêu cầu",
+    "eyebrow": "SẢN PHẨM GIA CÔNG",
+    "lead": "Đáp ứng đa dạng quy cách tôn mạ kẽm, inox, bảo ôn cách nhiệt và chống cháy theo tiêu chuẩn hiện hành cho nhà xưởng, tòa nhà và kho bảo quản.",
+    "breadcrumb": [
+      ["Trang chủ", ""],
+      ["Sản phẩm", null]
+    ],
+    "schema": ["CollectionPage", "BreadcrumbList"],
+    "status": "stub"
+  },
+  {
+    "id": "sp-ong-gio-vuong",
+    "path": "san-pham/ong-gio-vuong/index.html",
+    "section": "san-pham",
+    "title": "Ống Gió Vuông Bích TDC | Xưởng Ống Gió An Giang – Phúc Thịnh",
+    "description": "Ống gió vuông bích TDC gia công tôn mạ kẽm độ dày chuẩn kỹ thuật theo bản vẽ. Kết nối kín khít, giảm tổn thất áp suất cho hệ thống cấp hồi điều hòa trung tâm.",
+    "h1": "Ống gió vuông bích TDC",
+    "eyebrow": "SẢN PHẨM ỐNG GIÓ",
+    "lead": "Gia công tôn mạ kẽm Z8 - Z18 theo kích thước bản vẽ thiết kế công trình, bích đúc liền chắc chắn, thi công lắp đặt nhanh chóng.",
+    "breadcrumb": [
+      ["Trang chủ", ""],
+      ["Sản phẩm", "san-pham/"],
+      ["Ống gió vuông bích TDC", null]
+    ],
+    "schema": ["Product", "BreadcrumbList"],
+    "status": "stub"
+  },
+  {
+    "id": "sp-ong-gio-tron",
+    "path": "san-pham/ong-gio-tron/index.html",
+    "section": "san-pham",
+    "title": "Ống Gió Tròn Xoắn | Xưởng Sản Xuất Phúc Thịnh KG An Giang",
+    "description": "Ống gió tròn xoắn mạ kẽm tổn thất áp suất thấp, giảm ồn khí động học, tính thẩm mỹ cao cho không gian lộ trần nhà xưởng, trung tâm thương mại và nhà hàng.",
+    "h1": "Ống gió tròn xoắn",
+    "eyebrow": "SẢN PHẨM ỐNG GIÓ",
+    "lead": "Lưu lượng khí ổn định, gân xoắn tăng cứng cơ học vượt trội, mối ghép mí kín khít hạn chế tối đa rò rỉ khí lạnh trong vận hành.",
+    "breadcrumb": [
+      ["Trang chủ", ""],
+      ["Sản phẩm", "san-pham/"],
+      ["Ống gió tròn xoắn", null]
+    ],
+    "schema": ["Product", "BreadcrumbList"],
+    "status": "stub"
+  },
+  {
+    "id": "sp-ong-gio-ton",
+    "path": "san-pham/ong-gio-ton/index.html",
+    "section": "san-pham",
+    "title": "Ống Gió Tôn Tráng Kẽm Bền Bỉ | Phúc Thịnh KG An Giang",
+    "description": "Ống gió tôn tráng kẽm nhúng nóng kháng ăn mòn, phù hợp điều kiện khí hậu nhiệt đới gió mùa và môi trường ven biển phía Nam. Báo giá trực tiếp tận xưởng.",
+    "h1": "Ống gió tôn tráng kẽm",
+    "eyebrow": "SẢN PHẨM ỐNG GIÓ",
+    "lead": "Độ dày chuẩn kỹ thuật, lớp mạ kẽm đồng đều chống oxy hóa, đảm bảo tuổi thọ công trình đường ống trên 15 năm vận hành liên tục.",
+    "breadcrumb": [
+      ["Trang chủ", ""],
+      ["Sản phẩm", "san-pham/"],
+      ["Ống gió tôn tráng kẽm", null]
+    ],
+    "schema": ["Product", "BreadcrumbList"],
+    "status": "stub"
+  },
+  {
+    "id": "sp-ong-gio-cach-nhiet",
+    "path": "san-pham/ong-gio-cach-nhiet/index.html",
+    "section": "san-pham",
+    "title": "Ống Gió Dán Cách Nhiệt PE Foam | Phúc Thịnh KG An Giang",
+    "description": "Ống gió dán cách nhiệt PE Foam bạc chống đọng sương, ngăn thất thoát nhiệt cho hệ thống điều hòa trung tâm Chiller, VRV và kho lạnh bảo quản thực phẩm.",
+    "h1": "Ống gió dán cách nhiệt",
+    "eyebrow": "SẢN PHẨM BẢO ÔN",
+    "lead": "Bảo ôn chống đọng sương chuyên dụng cho hệ lạnh, dán sẵn tại xưởng bằng keo liên kết chuyên dụng, thi công bàn giao nhanh tại công trường.",
+    "breadcrumb": [
+      ["Trang chủ", ""],
+      ["Sản phẩm", "san-pham/"],
+      ["Ống gió dán cách nhiệt", null]
+    ],
+    "schema": ["Product", "BreadcrumbList"],
+    "status": "stub"
+  },
+  {
+    "id": "sp-ong-gio-chong-chay",
+    "path": "san-pham/ong-gio-chong-chay/index.html",
+    "section": "san-pham",
+    "title": "Ống Gió Chống Cháy EI PCCC Chuẩn Mới | Phúc Thịnh An Giang",
+    "description": "Sản xuất ống gió chống cháy chuẩn kiểm định PCCC theo QCVN 06:2022/BXD. Phục vụ hệ thống hút khói hành lang, hút khói tầng hầm và tạo áp buồng thang bộ.",
+    "h1": "Ống gió chống cháy EI",
+    "eyebrow": "TIÊU CHUẨN PCCC",
+    "lead": "Đạt giới hạn chịu lửa theo quy chuẩn hiện hành, kết cấu tấm bọc chống cháy đồng bộ, hỗ trợ hồ sơ nghiệm thu phòng cháy chữa cháy công trình.",
+    "breadcrumb": [
+      ["Trang chủ", ""],
+      ["Sản phẩm", "san-pham/"],
+      ["Ống gió chống cháy EI", null]
+    ],
+    "schema": ["Product", "BreadcrumbList"],
+    "status": "stub"
+  },
+  {
+    "id": "sp-ong-gio-mem",
+    "path": "san-pham/ong-gio-mem/index.html",
+    "section": "san-pham",
+    "title": "Ống Gió Mềm Nhôm Chịu Nhiệt | Phúc Thịnh KG An Giang",
+    "description": "Ống gió mềm nhôm có bảo ôn và không bảo ôn, uốn cong linh hoạt, dễ dàng lắp đặt đầu kết nối miệng gió trần thạch cao. Sẵn kho giao nhanh toàn miền Tây.",
+    "h1": "Ống gió mềm nhôm",
+    "eyebrow": "PHỤ KIỆN KẾT NỐI",
+    "lead": "Linh hoạt, thi công nhanh tại các vị trí đầu kết nối miệng gió, giảm rung động truyền từ máy lạnh đến hệ thống trần thạch cao hoàn thiện.",
+    "breadcrumb": [
+      ["Trang chủ", ""],
+      ["Sản phẩm", "san-pham/"],
+      ["Ống gió mềm nhôm", null]
+    ],
+    "schema": ["Product", "BreadcrumbList"],
+    "status": "stub"
+  },
+  {
+    "id": "sp-van-gio",
+    "path": "san-pham/van-gio/index.html",
+    "section": "san-pham",
+    "title": "Van Gió Cơ Điện VCD, FD, NRD | Xưởng Phúc Thịnh KG",
+    "description": "Gia công các loại van điều chỉnh lưu lượng VCD, van dập lửa cầu chì nhiệt FD, van một chiều NRD bằng tôn mạ kẽm và inox cho hệ thống đường ống gió HVAC.",
+    "h1": "Van gió cơ điện VCD, FD",
+    "eyebrow": "PHỤ KIỆN CƠ ĐIỆN",
+    "lead": "Van điều chỉnh lưu lượng cánh gạt tay VCD, van một chiều, van chặn lửa cầu chì nhiệt tự ngắt khi có sự cố hỏa hoạn, gia công theo kích thước yêu cầu.",
+    "breadcrumb": [
+      ["Trang chủ", ""],
+      ["Sản phẩm", "san-pham/"],
+      ["Van gió cơ điện", null]
+    ],
+    "schema": ["Product", "BreadcrumbList"],
+    "status": "stub"
+  },
+  {
+    "id": "sp-mieng-gio",
+    "path": "san-pham/mieng-gio/index.html",
+    "section": "san-pham",
+    "title": "Miệng Gió Nhôm Sơn Tĩnh Điện | Phúc Thịnh KG An Giang",
+    "description": "Cung cấp miệng gió khuếch tán, miệng gió nan bầu dục, miệng gió khe hẹp Linear và cửa gió ngoài trời bằng nhôm định hình sơn tĩnh điện RAL 9010 cao cấp.",
+    "h1": "Miệng gió nhôm sơn tĩnh điện",
+    "eyebrow": "PHỤ KIỆN CỬA GIÓ",
+    "lead": "Miệng gió nan đơn, nan đôi, khuếch tán 4 hướng, lá sách chống mưa và khe linear sang trọng, độ hoàn thiện cao cho công trình dân dụng và công nghiệp.",
+    "breadcrumb": [
+      ["Trang chủ", ""],
+      ["Sản phẩm", "san-pham/"],
+      ["Miệng gió nhôm", null]
+    ],
+    "schema": ["Product", "BreadcrumbList"],
+    "status": "stub"
+  },
+  {
+    "id": "sp-mang-cap",
+    "path": "san-pham/mang-cap/index.html",
+    "section": "san-pham",
+    "title": "Gia Công Máng Cáp & Thang Cáp Cơ Điện | Phúc Thịnh KG",
+    "description": "Sản xuất máng cáp, thang cáp điện đột dập CNC tôn sơn tĩnh điện hoặc mạ kẽm nhúng nóng theo bản vẽ kỹ thuật cơ điện công trình nhà máy và tòa nhà.",
+    "h1": "Máng cáp & thang cáp cơ điện",
+    "eyebrow": "PHỤ KIỆN CƠ KHÍ",
+    "lead": "Nhận sản xuất máng cáp tôn sơn tĩnh điện/mạ kẽm và các chi tiết cơ khí đột dập CNC theo bản vẽ kỹ thuật, chịu tải trọng lớn, kết nối phụ kiện đồng bộ.",
+    "breadcrumb": [
+      ["Trang chủ", ""],
+      ["Sản phẩm", "san-pham/"],
+      ["Máng cáp & thang cáp", null]
+    ],
+    "schema": ["Product", "BreadcrumbList"],
+    "status": "stub"
+  },
+  {
+    "id": "thi-cong",
+    "path": "thi-cong/index.html",
+    "section": "thi-cong",
+    "title": "Dịch Vụ Thi Công Lắp Đặt Ống Gió HVAC | Phúc Thịnh KG",
+    "description": "Thi công lắp đặt đường ống gió điều hòa không khí, thông gió hút khói nhà xưởng và kho lạnh chuyên nghiệp tại An Giang, Cần Thơ và các tỉnh miền Tây.",
+    "h1": "Giải pháp thi công & lắp đặt hệ thống thông gió",
+    "eyebrow": "DỊCH VỤ THI CÔNG",
+    "lead": "Trực tiếp đội ngũ thợ cơ điện của xưởng đo đạc hiện trạng, gia công chính xác theo bản vẽ và lắp đặt hoàn thiện, đảm bảo tiêu chuẩn nghiệm thu MEP và PCCC.",
+    "breadcrumb": [
+      ["Trang chủ", ""],
+      ["Thi công", null]
+    ],
+    "schema": ["Service", "BreadcrumbList"],
+    "status": "stub"
+  },
+  {
+    "id": "dv-ong-gio-dieu-hoa",
+    "path": "thi-cong/ong-gio-dieu-hoa/index.html",
+    "section": "thi-cong",
+    "title": "Thi Công Điều Hòa Trung Tâm VRV & Chiller | Phúc Thịnh KG",
+    "description": "Chuyên thi công đường ống gió cấp lạnh, hồi trần, hộp tiêu âm và bọc bảo ôn chống đọng sương cho hệ thống Chiller, VRV/VRF tòa nhà, khách sạn tại An Giang.",
+    "h1": "Hệ thống điều hòa trung tâm VRV / VRF & Chiller",
+    "eyebrow": "HẠNG MỤC THI CÔNG",
+    "lead": "Thi công trọn gói đường ống gió cấp lạnh, hồi trần, tiêu âm giảm ồn và bọc bảo ôn chống đọng sương hoàn hảo cho các công trình yêu cầu thẩm mỹ và độ lạnh sâu.",
+    "breadcrumb": [
+      ["Trang chủ", ""],
+      ["Thi công", "thi-cong/"],
+      ["Điều hòa trung tâm", null]
+    ],
+    "schema": ["Service", "BreadcrumbList"],
+    "status": "stub"
+  },
+  {
+    "id": "dv-thong-gio-hut-khoi",
+    "path": "thi-cong/thong-gio-hut-khoi/index.html",
+    "section": "thi-cong",
+    "title": "Thi Công Thông Gió & Hút Khói Xưởng | Phúc Thịnh KG",
+    "description": "Giải pháp cấp gió tươi áp suất dương làm mát nhà máy và hút khí nóng, hút khói mái cưỡng bức giúp giảm 3 - 5°C nhiệt độ không gian xưởng sản xuất.",
+    "h1": "Thông gió & hút khí nóng nhà xưởng",
+    "eyebrow": "HẠNG MỤC THI CÔNG",
+    "lead": "Cấp khí tươi áp suất dương lọc sạch bụi, kết hợp quạt hút khí nóng cưỡng bức trên mái giúp giảm nhiệt độ nhà máy may mặc, cơ khí & kho vận logistics.",
+    "breadcrumb": [
+      ["Trang chủ", ""],
+      ["Thi công", "thi-cong/"],
+      ["Thông gió & hút khói xưởng", null]
+    ],
+    "schema": ["Service", "BreadcrumbList"],
+    "status": "stub"
+  },
+  {
+    "id": "dv-chong-chay-tao-ap",
+    "path": "thi-cong/chong-chay-tao-ap/index.html",
+    "section": "thi-cong",
+    "title": "Thi Công Ống Gió Chống Cháy EI PCCC | Phúc Thịnh KG",
+    "description": "Lắp đặt đường ống gió bọc chống cháy EI 30 đến EI 120, van chặn lửa FD và hệ thống quạt tạo áp buồng thang bộ thoát hiểm chuẩn nghiệm thu PCCC công trình.",
+    "h1": "Ống gió chống cháy EI & tạo áp buồng thang",
+    "eyebrow": "HẠNG MỤC THI CÔNG",
+    "lead": "Gia công và lắp đặt ống gió chống cháy chuẩn QCVN 06:2022/BXD, kiểm định chặt chẽ, đảm bảo an toàn tuyệt đối cho người sử dụng khi có sự cố hỏa hoạn.",
+    "breadcrumb": [
+      ["Trang chủ", ""],
+      ["Thi công", "thi-cong/"],
+      ["Chống cháy EI & tạo áp", null]
+    ],
+    "schema": ["Service", "BreadcrumbList"],
+    "status": "stub"
+  },
+  {
+    "id": "dv-ong-gio-kho-lanh",
+    "path": "thi-cong/ong-gio-kho-lanh/index.html",
+    "section": "thi-cong",
+    "title": "Thi Công Ống Gió Kho Lạnh & Thủy Sản | Phúc Thịnh KG",
+    "description": "Lắp đặt đường ống gió inox 304 và tôn mạ kẽm bảo ôn cách nhiệt kép kháng muối mặn, độ ẩm cao cho kho lạnh và nhà máy chế biến thủy hải sản miền Tây.",
+    "h1": "Ống gió kho lạnh & chế biến thủy hải sản",
+    "eyebrow": "HẠNG MỤC THI CÔNG",
+    "lead": "Inox 304, dán cách nhiệt kép kháng muối mặn đặc thù vùng sông nước miền Tây, ngăn ngừa vi khuẩn và bảo toàn nhiệt độ lạnh sâu trong kho bảo quản.",
+    "breadcrumb": [
+      ["Trang chủ", ""],
+      ["Thi công", "thi-cong/"],
+      ["Kho lạnh & thủy sản", null]
+    ],
+    "schema": ["Service", "BreadcrumbList"],
+    "status": "stub"
+  },
+  {
+    "id": "dv-bao-tri-cai-tao",
+    "path": "thi-cong/bao-tri-cai-tao/index.html",
+    "section": "thi-cong",
+    "title": "Cải Tạo, Bảo Trì & Cân Chỉnh Gió TAB | Phúc Thịnh KG",
+    "description": "Khảo sát xử lý rò rỉ áp suất, khử rung ồn đường ống và đo đạc cân chỉnh lưu lượng gió TAB chuyên nghiệp cho hệ thống thông gió tòa nhà và nhà xưởng.",
+    "h1": "Cải tạo, bảo trì & cân chỉnh lưu lượng gió (TAB)",
+    "eyebrow": "HẠNG MỤC THI CÔNG",
+    "lead": "Khắc phục triệt để tình trạng rò rỉ áp suất khí, ồn rung đường ống gió, cân bằng lưu lượng phân phối đồng đều tại tất cả các miệng gió công trình.",
+    "breadcrumb": [
+      ["Trang chủ", ""],
+      ["Thi công", "thi-cong/"],
+      ["Bảo trì & cân chỉnh TAB", null]
+    ],
+    "schema": ["Service", "BreadcrumbList"],
+    "status": "stub"
+  },
+  {
+    "id": "nang-luc-san-xuat",
+    "path": "nang-luc-san-xuat/index.html",
+    "section": "nang-luc-san-xuat",
+    "title": "Năng Lực Máy Móc & Nhà Xưởng Sản Xuất | Phúc Thịnh KG",
+    "description": "Trang thiết bị máy cắt CNC lập trình tự động, máy chấn bích TDC khép kín tại An Giang. Chủ động 100% công suất sản xuất, đáp ứng tiến độ gấp cho công trình.",
+    "h1": "Năng lực sản xuất & máy móc gia công",
+    "eyebrow": "NĂNG LỰC NHÀ XƯỞNG",
+    "lead": "Quy mô xưởng sản xuất trực tiếp tại An Giang với dây chuyền máy cắt CNC, máy bẻ bích tự động, đáp ứng mọi yêu cầu khắt khe về kỹ thuật và tiến độ.",
+    "breadcrumb": [
+      ["Trang chủ", ""],
+      ["Năng lực sản xuất", null]
+    ],
+    "schema": ["AboutPage", "BreadcrumbList"],
+    "status": "stub"
+  },
+  {
+    "id": "du-an",
+    "path": "du-an/index.html",
+    "section": "du-an",
+    "title": "Dự Án Công Trình Cung Cấp & Thi Công | Phúc Thịnh KG",
+    "description": "Tổng hợp các dự án cung cấp vật tư ống gió và lắp đặt hệ thống HVAC của Phúc Thịnh KG tại An Giang, Cần Thơ, Đồng Tháp, Vĩnh Long, Cà Mau và Rạch Giá.",
+    "h1": "Mạng lưới cung ứng & thi công công trình",
+    "eyebrow": "DỰ ÁN & ĐỊA BÀN",
+    "lead": "Từ xưởng sản xuất tại An Giang, chúng tôi vận chuyển và lắp đặt ống gió nhanh chóng đến mọi công trình nhà máy, kho lạnh và tòa nhà khu vực phía Nam.",
+    "breadcrumb": [
+      ["Trang chủ", ""],
+      ["Dự án", null]
+    ],
+    "schema": ["CollectionPage", "BreadcrumbList"],
+    "status": "stub"
+  },
+  {
+    "id": "da-du-an-mau",
+    "path": "du-an/du-an-mau/index.html",
+    "section": "du-an",
+    "title": "Dự Án Nhà Máy Chế Biến Thực Phẩm | Phúc Thịnh KG An Giang",
+    "description": "Chi tiết dự án sản xuất và thi công hoàn thiện hệ thống ống gió điều hòa trung tâm cho nhà máy chế biến thực phẩm tại An Giang bởi CTY TNHH Phúc Thịnh KG.",
+    "h1": "Dự án Nhà máy Chế biến Thực phẩm",
+    "eyebrow": "CHI TIẾT DỰ ÁN",
+    "lead": "Sản xuất và thi công toàn bộ hệ thống đường ống gió cấp lạnh bọc bảo ôn, van gió dập lửa FD và cửa gió khuếch tán đáp ứng nghiêm ngặt tiêu chuẩn HACCP.",
+    "breadcrumb": [
+      ["Trang chủ", ""],
+      ["Dự án", "du-an/"],
+      ["Dự án mẫu", null]
+    ],
+    "schema": ["Article", "BreadcrumbList"],
+    "status": "stub"
+  },
+  {
+    "id": "tin-tuc",
+    "path": "tin-tuc/index.html",
+    "section": "tin-tuc",
+    "title": "Tin Tức Kỹ Thuật HVAC & Bảng Giá Ống Gió | Phúc Thịnh KG",
+    "description": "Chia sẻ kiến thức chuyên môn cơ điện, cẩm nang lựa chọn vật liệu tôn kẽm, tiêu chuẩn chống cháy EI và bảng giá gia công ống gió tham khảo từ xưởng Phúc Thịnh.",
+    "h1": "Kiến thức chuyên môn & bảng giá tham khảo",
+    "eyebrow": "TIN TỨC & KỸ THUẬT",
+    "lead": "Tổng hợp kinh nghiệm lựa chọn vật liệu tôn, quy chuẩn chống cháy PCCC và phương pháp tối ưu hóa chi phí đường ống cho kỹ sư và nhà thầu cơ điện.",
+    "breadcrumb": [
+      ["Trang chủ", ""],
+      ["Tin tức", null]
+    ],
+    "schema": ["CollectionPage", "BreadcrumbList"],
+    "status": "stub"
+  },
+  {
+    "id": "tt-bang-gia-ong-gio-tham-khao",
+    "path": "tin-tuc/bang-gia-ong-gio-tham-khao/index.html",
+    "section": "tin-tuc",
+    "title": "Bảng Giá Ống Gió Vuông & Tròn Gia Công Tại Xưởng | Phúc Thịnh",
+    "description": "Tổng hợp chi phí gia công theo m² tôn mạ kẽm từ 0.58mm đến 1.15mm, bảng giá phụ kiện van miệng gió và các yếu tố ảnh hưởng trực tiếp đến giá thành sản xuất.",
+    "h1": "Bảng giá ống gió vuông & ống tròn xoắn gia công tại xưởng",
+    "eyebrow": "BẢNG GIÁ THAM KHẢO",
+    "lead": "Tổng hợp chi phí gia công theo m² tôn mạ kẽm từ 0.58mm đến 1.15mm và các yếu tố ảnh hưởng trực tiếp đến giá thành vật tư đường ống công trình.",
+    "breadcrumb": [
+      ["Trang chủ", ""],
+      ["Tin tức", "tin-tuc/"],
+      ["Bảng giá ống gió tham khảo", null]
+    ],
+    "schema": ["Article", "BreadcrumbList"],
+    "status": "stub"
+  },
+  {
+    "id": "tt-chon-ong-gio-nha-xuong-kho-lanh",
+    "path": "tin-tuc/chon-ong-gio-nha-xuong-kho-lanh/index.html",
+    "section": "tin-tuc",
+    "title": "Kinh Nghiệm Chọn Ống Gió Cho Nhà Xưởng & Kho Lạnh | Phúc Thịnh",
+    "description": "Hướng dẫn kỹ thuật lựa chọn quy cách tôn tráng kẽm, độ dày bảo ôn PE Foam chống đọng sương phù hợp đặc thù môi trường ẩm ướt kho lạnh thủy sản miền Tây.",
+    "h1": "Kinh nghiệm chọn ống gió cho nhà xưởng & kho lạnh",
+    "eyebrow": "CẨM NANG KỸ THUẬT",
+    "lead": "Các bước dán mút xốp PE foam, dán băng keo bạc và xử lý cầu nhiệt tại các vị trí giá treo đỡ đường ống gió trong môi trường độ ẩm cao.",
+    "breadcrumb": [
+      ["Trang chủ", ""],
+      ["Tin tức", "tin-tuc/"],
+      ["Chọn ống gió nhà xưởng kho lạnh", null]
+    ],
+    "schema": ["Article", "BreadcrumbList"],
+    "status": "stub"
+  },
+  {
+    "id": "tt-quy-trinh-thi-cong-ong-gio",
+    "path": "tin-tuc/quy-trinh-thi-cong-ong-gio/index.html",
+    "section": "tin-tuc",
+    "title": "Quy Trình Thi Công Lắp Đặt Ống Gió Chuẩn MEP | Phúc Thịnh KG",
+    "description": "Chi tiết các bước đo đạc hiện trạng, gia công định hình, lắp dựng cao độ dầm trần và quy trình thử khói nghiệm thu hệ thống ống gió đạt chuẩn an toàn.",
+    "h1": "Quy trình thi công lắp đặt ống gió chuẩn kỹ thuật MEP",
+    "eyebrow": "HƯỚNG DẪN THI CÔNG",
+    "lead": "Quy trình 5 bước kiểm soát chất lượng từ bản vẽ phối hợp kết cấu đến lắp dựng ty treo, bọc bảo ôn và thử nghiệm áp suất nghiệm thu công trình.",
+    "breadcrumb": [
+      ["Trang chủ", ""],
+      ["Tin tức", "tin-tuc/"],
+      ["Quy trình thi công ống gió", null]
+    ],
+    "schema": ["Article", "BreadcrumbList"],
+    "status": "stub"
+  },
+  {
+    "id": "lien-he",
+    "path": "lien-he/index.html",
+    "section": "lien-he",
+    "title": "Liên Hệ Báo Giá Xưởng Ống Gió An Giang | CTY Phúc Thịnh KG",
+    "description": "Liên hệ CTY TNHH PHÚC THỊNH KG – xưởng sản xuất ống gió tại An Giang. Hotline 0903 995 595, tư vấn kỹ thuật và phản hồi bảng dự toán chi tiết nhanh chóng 24/7.",
+    "h1": "Liên hệ & Nhận báo giá trực tiếp từ xưởng",
+    "eyebrow": "TIẾP NHẬN 24/7",
+    "lead": "Gửi thông tin nhu cầu hoặc đính kèm file bản vẽ CAD/PDF. Kỹ sư xưởng Phúc Thịnh KG sẽ phản hồi bảng dự toán bóc tách chi tiết sớm nhất.",
+    "breadcrumb": [
+      ["Trang chủ", ""],
+      ["Liên hệ", null]
+    ],
+    "schema": ["ContactPage", "LocalBusiness", "BreadcrumbList"],
+    "status": "stub"
+  }
+]
