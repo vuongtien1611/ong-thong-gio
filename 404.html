@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Dynamic Base URL resolver for GitHub Pages & Netlify subpaths -->
+  <script>
+    (function () {
+      var segments = window.location.pathname.split('/').filter(Boolean);
+      var isGitHubPages = window.location.hostname.endsWith('github.io');
+      var basePath = isGitHubPages && segments.length > 0 ? '/' + segments[0] + '/' : '/';
+      var baseEl = document.createElement('base');
+      baseEl.href = basePath;
+      document.head.prepend(baseEl);
+    })();
+  </script>
+
+  <title>404 - Không Tìm Thấy Trang | CTY TNHH PHÚC THỊNH KG</title>
+  <meta name="title" content="404 - Không Tìm Thấy Trang | CTY TNHH PHÚC THỊNH KG">
+  <meta name="description" content="Trang bạn đang tìm kiếm không tồn tại hoặc đã được di chuyển. Khám phá các sản phẩm ống gió hoặc liên hệ Hotline 0903 995 595.">
+  <meta name="robots" content="noindex, follow">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="apple-touch-icon" href="assets/images/favicon.png">
+
+  <!-- Google Fonts: Be Vietnam Pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap"
+    rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind.config.js"></script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- Main JavaScript Engine (Deferred) -->
+  <script src="assets/js/main.js" defer></script>
+</head>
+
+<body class="antialiased selection:bg-aqua selection:text-navy relative bg-white" data-page="404" data-section="home" data-root="" data-header="solid">
+
+  <!-- Accessibility: Skip to Main Content -->
+  <a href="#main-content" class="skip-link">Bỏ qua đến nội dung chính</a>
+
+  <!-- Top Scroll Progress Bar -->
+  <div id="scroll-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+
+  <!-- Header -->
+  <header id="main-header"
+    class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/95 backdrop-blur-md shadow-sm border-b border-ocean/10 py-3">
+    <div class="max-w-container mx-auto px-4 sm:px-6 md:px-8 flex items-center justify-between">
+      <a href="./" id="header-logo-link"
+        class="flex items-center focus-visible:ring-2 focus-visible:ring-aqua rounded-lg"
+        aria-label="CTY TNHH PHÚC THỊNH KG - Trang chủ">
+        <img src="assets/images/logo.png" alt="CTY TNHH PHÚC THỊNH KG" class="h-8 sm:h-9 md:h-10 w-auto object-contain">
+      </a>
+      <div class="flex items-center gap-3">
+        <a href="./" class="text-xs sm:text-sm font-bold text-navy hover:text-ocean transition-colors">Trang chủ</a>
+        <a href="san-pham/" class="text-xs sm:text-sm font-bold text-navy hover:text-ocean transition-colors">Sản phẩm</a>
+        <a href="lien-he/" class="text-xs sm:text-sm font-bold text-navy hover:text-ocean transition-colors">Liên hệ</a>
+        <a href="tel:0903995595" class="btn-primary text-xs shadow-md hidden sm:inline-flex items-center gap-1.5">
+          <span>0903 995 595</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="pt-[68px] md:pt-[76px] min-h-[75vh] flex items-center justify-center py-16 px-4 bg-slate-50">
+    <div class="max-w-xl w-full bg-white rounded-3xl border border-slate-200/90 p-8 sm:p-12 shadow-sm text-center">
+      
+      <!-- 404 Badge & Error Code -->
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-600 text-xs font-bold uppercase tracking-wider mb-4">
+        <span>Lỗi đường dẫn</span>
+      </div>
+
+      <div class="text-6xl sm:text-8xl font-black text-navy/90 font-mono tracking-tighter mb-4">
+        404
+      </div>
+
+      <h1 class="text-xl sm:text-2xl font-bold text-navy mb-3">
+        Không tìm thấy trang yêu cầu
+      </h1>
+
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-8 max-w-md mx-auto">
+        Đường dẫn bạn truy cập có thể đã thay đổi hoặc không tồn tại trên hệ thống Phúc Thịnh KG. Hãy tìm kiếm sản phẩm hoặc trở về trang chủ.
+      </p>
+
+      <!-- Quick Action Buttons -->
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-8">
+        <a href="./" class="btn-primary flex items-center gap-2 text-xs shadow-md">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+          </svg>
+          <span>Về trang chủ</span>
+        </a>
+
+        <a href="san-pham/" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-slate-100 hover:bg-slate-200 text-navy font-bold text-xs transition-colors">
+          <span>Xem danh mục sản phẩm</span>
+        </a>
+
+        <a href="lien-he/" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-ocean/10 hover:bg-ocean/20 text-ocean font-bold text-xs transition-colors">
+          <span>Liên hệ báo giá</span>
+        </a>
+      </div>
+
+      <!-- Quick Contact Info -->
+      <div class="pt-6 border-t border-slate-100 text-xs text-slate-500">
+        Cần hỗ trợ kỹ thuật gấp? Gọi Hotline: <a href="tel:0903995595" class="font-bold text-ocean hover:underline">0903 995 595</a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer Simple -->
+  <footer class="bg-slate-900 text-white py-6 border-t border-slate-800 text-center text-xs text-ice/60">
+    <div class="max-w-container mx-auto px-4">
+      <p>© 2026 CTY TNHH PHÚC THỊNH KG. Xưởng sản xuất ống gió An Giang. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+
+</html>
