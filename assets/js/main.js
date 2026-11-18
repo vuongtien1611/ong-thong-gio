@@ -1,13 +1,20 @@
 /**
  * ==========================================================================
  * PHÚC THỊNH KG - XƯỞNG SẢN XUẤT ỐNG GIÓ AN GIANG
- * Main JavaScript Engine: 13 Pure Vanilla Modules
+ * Main JavaScript Engine: Multi-page Architecture & Pure Vanilla Modules
  * ==========================================================================
  */
+
+// Multi-page routing context
+const ROOT = document.body.dataset.root || '';
+const PAGE = document.body.dataset.page || 'home';
+const SECTION = document.body.dataset.section || 'home';
+const HEADER_MODE = document.body.dataset.header || (PAGE === 'home' ? 'transparent' : 'solid');
 
 document.addEventListener('DOMContentLoaded', () => {
   // Initialize all modules in designated order
   initHeader();
+  initDropdowns();
   initMobileMenu();
   initHeaderSearch();
   initScrollSpy();
@@ -26,70 +33,134 @@ document.addEventListener('DOMContentLoaded', () => {
 
 /* ==========================================================================
    MODULE 1: HEADER CONTROLLER
-   Manages sticky states, background blur transition, and logo color swapping
+   Manages sticky states, solid/transparent modes, active nav, and dual logo swap
    ========================================================================== */
 function initHeader() {
   const header = document.getElementById('main-header');
-  const logoImg = document.getElementById('header-logo');
+  if (!header) return;
+
+  const logoWhite = document.querySelector('.header-logo-white') || document.getElementById('header-logo-white');
+  const logoDark = document.querySelector('.header-logo-dark') || document.getElementById('header-logo-dark');
+  const legacyLogo = document.getElementById('header-logo');
   const menuLinks = document.querySelectorAll('.desktop-nav-link');
   const mobileToggleIcon = document.getElementById('mobile-menu-toggle-icon');
   const searchToggleBtn = document.getElementById('header-search-toggle');
   const searchToggleIcon = searchToggleBtn ? searchToggleBtn.querySelector('svg') : null;
 
-  if (!header) return;
+  const setHeaderSolid = () => {
+    header.classList.remove('bg-transparent', 'border-transparent', 'py-5');
+    header.classList.add('bg-white/95', 'backdrop-blur-md', 'shadow-sm', 'border-b', 'border-ocean/10', 'py-3');
+    header.classList.add('header-scrolled');
+
+    if (logoWhite) logoWhite.classList.add('hidden');
+    if (logoDark) logoDark.classList.remove('hidden');
+    if (legacyLogo && !logoWhite && !logoDark) legacyLogo.src = `${ROOT}assets/images/logo.png`;
+
+    if (mobileToggleIcon) {
+      mobileToggleIcon.classList.remove('text-white');
+      mobileToggleIcon.classList.add('text-navy');
+    }
+    if (searchToggleBtn) {
+      searchToggleBtn.classList.remove('bg-white/10', 'hover:bg-white/20', 'text-white');
+      searchToggleBtn.classList.add('bg-slate-100', 'hover:bg-slate-200', 'text-navy');
+    }
+    if (searchToggleIcon) {
+      searchToggleIcon.classList.remove('text-white');
+      searchToggleIcon.classList.add('text-navy');
+    }
+    menuLinks.forEach(link => {
+      link.classList.remove('text-white/90', 'hover:text-white');
+      link.classList.add('text-ink', 'hover:text-ocean');
+    });
+  };
+
+  const setHeaderTransparent = () => {
+    header.classList.add('bg-transparent', 'border-transparent', 'py-5');
+    header.classList.remove('bg-white/95', 'backdrop-blur-md', 'shadow-sm', 'border-b', 'border-ocean/10', 'py-3');
+    header.classList.remove('header-scrolled');
+
+    if (logoWhite) logoWhite.classList.remove('hidden');
+    if (logoDark) logoDark.classList.add('hidden');
+    if (legacyLogo && !logoWhite && !logoDark) legacyLogo.src = `${ROOT}assets/images/logo-white.png`;
+
+    if (mobileToggleIcon) {
+      mobileToggleIcon.classList.add('text-white');
+      mobileToggleIcon.classList.remove('text-navy');
+    }
+    if (searchToggleBtn) {
+      searchToggleBtn.classList.add('bg-white/10', 'hover:bg-white/20', 'text-white');
+      searchToggleBtn.classList.remove('bg-slate-100', 'hover:bg-slate-200', 'text-navy');
+    }
+    if (searchToggleIcon) {
+      searchToggleIcon.classList.add('text-white');
+      searchToggleIcon.classList.remove('text-navy');
+    }
+    menuLinks.forEach(link => {
+      link.classList.add('text-white/90', 'hover:text-white');
+      link.classList.remove('text-ink', 'hover:text-ocean');
+    });
+  };
+
+  // Mark active navigation link
+  menuLinks.forEach(link => {
+    if (link.dataset.nav === SECTION) {
+      link.setAttribute('aria-current', 'page');
+      link.classList.add('font-bold', 'text-ocean', 'active-nav-link');
+    }
+  });
+
+  if (HEADER_MODE === 'solid') {
+    setHeaderSolid();
+    return;
+  }
 
   const handleScroll = () => {
-    const isScrolled = window.scrollY > 40;
-
-    if (isScrolled) {
-      // Light glassmorphism state
-      header.classList.remove('bg-transparent', 'border-transparent', 'py-5');
-      header.classList.add('bg-white/90', 'backdrop-blur-md', 'shadow-sm', 'border-b', 'border-ocean/10', 'py-3');
-
-      if (logoImg) logoImg.src = 'assets/images/logo.png';
-      if (mobileToggleIcon) {
-        mobileToggleIcon.classList.remove('text-white');
-        mobileToggleIcon.classList.add('text-navy');
-      }
-      if (searchToggleBtn) {
-        searchToggleBtn.classList.remove('bg-white/10', 'hover:bg-white/20', 'text-white');
-        searchToggleBtn.classList.add('bg-slate-100', 'hover:bg-slate-200', 'text-navy');
-      }
-      if (searchToggleIcon) {
-        searchToggleIcon.classList.remove('text-white');
-        searchToggleIcon.classList.add('text-navy');
-      }
-      menuLinks.forEach(link => {
-        link.classList.remove('text-white/90', 'hover:text-white');
-        link.classList.add('text-ink', 'hover:text-ocean');
-      });
+    if (window.scrollY > 40) {
+      setHeaderSolid();
     } else {
-      // Transparent Hero state
-      header.classList.add('bg-transparent', 'border-transparent', 'py-5');
-      header.classList.remove('bg-white/90', 'backdrop-blur-md', 'shadow-sm', 'border-b', 'border-ocean/10', 'py-3');
-
-      if (logoImg) logoImg.src = 'assets/images/logo-white.png';
-      if (mobileToggleIcon) {
-        mobileToggleIcon.classList.add('text-white');
-        mobileToggleIcon.classList.remove('text-navy');
-      }
-      if (searchToggleBtn) {
-        searchToggleBtn.classList.add('bg-white/10', 'hover:bg-white/20', 'text-white');
-        searchToggleBtn.classList.remove('bg-slate-100', 'hover:bg-slate-200', 'text-navy');
-      }
-      if (searchToggleIcon) {
-        searchToggleIcon.classList.add('text-white');
-        searchToggleIcon.classList.remove('text-navy');
-      }
-      menuLinks.forEach(link => {
-        link.classList.add('text-white/90', 'hover:text-white');
-        link.classList.remove('text-ink', 'hover:text-ocean');
-      });
+      setHeaderTransparent();
     }
   };
 
   window.addEventListener('scroll', handleScroll, { passive: true });
-  handleScroll(); // Trigger on initial load
+  handleScroll();
+}
+
+/* ==========================================================================
+   MODULE 1B: DESKTOP NAV DROPDOWNS & KEYBOARD ACCESSIBILITY
+   ========================================================================== */
+function initDropdowns() {
+  const dropdownWrappers = document.querySelectorAll('.group\\/drop');
+  dropdownWrappers.forEach(wrapper => {
+    const toggle = wrapper.querySelector('a[aria-haspopup="true"]');
+    const menu = wrapper.querySelector('.dropdown-menu-panel');
+    if (!toggle || !menu) return;
+
+    toggle.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        const firstLink = menu.querySelector('a');
+        if (firstLink) firstLink.focus();
+      }
+    });
+
+    menu.addEventListener('keydown', (e) => {
+      const items = Array.from(menu.querySelectorAll('a'));
+      const currentIndex = items.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        const nextIndex = (currentIndex + 1) % items.length;
+        items[nextIndex].focus();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        const prevIndex = (currentIndex - 1 + items.length) % items.length;
+        items[prevIndex].focus();
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        toggle.focus();
+      }
+    });
+  });
 }
 
 /* ==========================================================================
@@ -142,6 +213,29 @@ function initMobileMenu() {
 
   if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
   if (backdrop) backdrop.addEventListener('click', closeDrawer);
+
+    // Mobile Accordions for Submenu Items
+  const accordions = drawer.querySelectorAll('.mobile-accordion');
+  accordions.forEach(acc => {
+    const accBtn = acc.querySelector('.mobile-accordion-toggle');
+    const accContent = acc.querySelector('.mobile-accordion-content');
+    const accIcon = acc.querySelector('.mobile-accordion-icon');
+    if (accBtn && accContent) {
+      accBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const isOpen = !accContent.classList.contains('hidden');
+        if (isOpen) {
+          accContent.classList.add('hidden');
+          accBtn.setAttribute('aria-expanded', 'false');
+          if (accIcon) accIcon.classList.remove('rotate-180');
+        } else {
+          accContent.classList.remove('hidden');
+          accBtn.setAttribute('aria-expanded', 'true');
+          if (accIcon) accIcon.classList.add('rotate-180');
+        }
+      });
+    }
+  });
 
   navLinks.forEach(link => {
     link.addEventListener('click', closeDrawer);
@@ -203,20 +297,28 @@ function initHeaderSearch() {
     }
   });
 
-  // Perform search & filter
+    // Perform search & filter or redirect
   const executeSearch = (searchTerm) => {
     const term = searchTerm.trim().toLowerCase();
     closeSearch();
 
-    // Scroll to products section
     const targetSection = document.getElementById('san-pham');
+    const hasProductCards = productCards.length > 0;
+
+    if (!hasProductCards) {
+      // On subpages without product grid, redirect to catalog page
+      window.location.href = `${ROOT}san-pham/?q=${encodeURIComponent(searchTerm.trim())}`;
+      return;
+    }
+
+    // Scroll to products section if present
     if (targetSection) {
       const headerH = 70;
       const topOffset = targetSection.getBoundingClientRect().top + window.pageYOffset - headerH;
       window.scrollTo({ top: topOffset, behavior: 'smooth' });
     }
 
-    if (!term || !productCards.length) return;
+    if (!term) return;
 
     let matchCount = 0;
     productCards.forEach(card => {
@@ -246,6 +348,14 @@ function initHeaderSearch() {
     }, 8000);
   };
 
+  // Auto-filter if 'q' parameter is present in URL
+  const urlParams = new URLSearchParams(window.location.search);
+  const qParam = urlParams.get('q') || urlParams.get('search');
+  if (qParam && productCards.length) {
+    if (searchInput) searchInput.value = qParam;
+    setTimeout(() => executeSearch(qParam), 300);
+  }
+
   // Quick tag buttons
   quickTags.forEach(tag => {
     tag.addEventListener('click', () => {
@@ -270,6 +380,7 @@ function initHeaderSearch() {
    Highlights currently active navigation item corresponding to section in view
    ========================================================================== */
 function initScrollSpy() {
+  if (PAGE !== 'home') return;
   const sections = document.querySelectorAll('section[id], header[id]');
   const desktopLinks = document.querySelectorAll('.desktop-nav-link');
 
@@ -315,7 +426,8 @@ function initSmoothAnchors() {
       const targetEl = document.querySelector(targetId);
       if (targetEl) {
         e.preventDefault();
-        const headerOffset = window.innerWidth >= 1024 ? 80 : 64;
+        const header = document.getElementById('main-header');
+        const headerOffset = header ? header.offsetHeight + 16 : (window.innerWidth >= 1280 ? 80 : 64);
         const elementPosition = targetEl.getBoundingClientRect().top;
         const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
 
@@ -1000,6 +1112,60 @@ function initRegionMap() {
   }
 }
 
+// Expose Global Prefill API
+window.prefillQuote = function({ product, service, province } = {}) {
+  const chosen = product || service || '';
+  const form = document.getElementById('quick-quote-form');
+  const quoteSection = document.getElementById('bao-gia');
+
+  if (!form || !quoteSection) {
+    // Redirect to contact page
+    const params = new URLSearchParams();
+    if (chosen) params.set('sp', chosen);
+    if (province) params.set('tinh', province);
+    window.location.href = `${ROOT}lien-he/?${params.toString()}#bao-gia`;
+    return;
+  }
+
+  const successState = document.getElementById('quote-success-state');
+  const btnReset = document.getElementById('btn-reset-quote');
+  const volumeInput = document.getElementById('quote-volume');
+  const provinceSelect = document.getElementById('quote-province');
+
+  // If in success state, reset first
+  if (successState && !successState.classList.contains('hidden')) {
+    if (btnReset) btnReset.click();
+  }
+
+  // Prefill product name directly into Volume/Product input
+  if (chosen && volumeInput) {
+    volumeInput.value = chosen;
+  }
+
+  // Select matching province if supplied
+  if (province && provinceSelect) {
+    for (let i = 0; i < provinceSelect.options.length; i++) {
+      if (provinceSelect.options[i].text.includes(province) || provinceSelect.options[i].value === province) {
+        provinceSelect.selectedIndex = i;
+        break;
+      }
+    }
+  }
+
+  // Smooth scroll to quote section
+  const header = document.getElementById('main-header');
+  const headerOffset = header ? header.offsetHeight + 16 : (window.innerWidth >= 1280 ? 80 : 64);
+  const elementPosition = quoteSection.getBoundingClientRect().top;
+  const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+  window.scrollTo({
+    top: offsetPosition,
+    behavior: 'smooth'
+  });
+  const selectedItemText = chosen ? `sản phẩm "${chosen}"` : `khu vực "${province}"`;
+  showToast(`Đã tự động chọn ${selectedItemText} vào biểu mẫu báo giá!`);
+};
+
 /* ==========================================================================
    MODULE 11: 30-SECOND QUICK QUOTE FORM (SIGNATURE ELEMENT 5)
    Multi-step form wizard with progress bar, validation, Zalo copy & submit
@@ -1187,43 +1353,15 @@ ${data.fileName ? '• File bản vẽ đính kèm: ' + data.fileName : ''}
     });
   }
 
-  // Expose Global Prefill API
-  window.prefillQuote = function({ product, province }) {
-    // If in success state, reset first
-    if (successState && !successState.classList.contains('hidden')) {
-      if (btnReset) btnReset.click();
-    }
-
-    // Prefill product name directly into Volume/Product input
-    if (product && volumeInput) {
-      volumeInput.value = product;
-    }
-
-    // Select matching province if supplied
-    if (province && provinceSelect) {
-      for (let i = 0; i < provinceSelect.options.length; i++) {
-        if (provinceSelect.options[i].text.includes(province) || provinceSelect.options[i].value === province) {
-          provinceSelect.selectedIndex = i;
-          break;
-        }
-      }
-    }
-
-    // Smooth scroll to quote section
-    const quoteSection = document.getElementById('bao-gia');
-    if (quoteSection) {
-      const headerOffset = window.innerWidth >= 1024 ? 80 : 64;
-      const elementPosition = quoteSection.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      });
-      const selectedItemText = product ? `sản phẩm "${product}"` : `khu vực "${province}"`;
-      showToast(`Đã tự động chọn ${selectedItemText} vào biểu mẫu báo giá!`);
-    }
-  };
+  // Read URL parameters on load for pre-filling quote form
+  const urlParams = new URLSearchParams(window.location.search);
+  const spParam = urlParams.get('sp') || urlParams.get('dv') || urlParams.get('product');
+  const tinhParam = urlParams.get('tinh') || urlParams.get('province');
+  if (spParam || tinhParam) {
+    setTimeout(() => {
+      window.prefillQuote({ product: spParam, province: tinhParam });
+    }, 250);
+  }
 }
 
 /* ==========================================================================
