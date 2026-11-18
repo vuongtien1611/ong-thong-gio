@@ -1,0 +1,1229 @@
+/* ==========================================================================
+   CTY TNHH PHÚC THỊNH KG - XƯỞNG SẢN XUẤT ỐNG GIÓ AN GIANG
+   Custom Stylesheet: Design System, Pipeline Flow, Milestone Timeline, Glass
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. CSS VARIABLES & THEME TOKENS
+   -------------------------------------------------------------------------- */
+:root {
+  --navy: #03045E;
+  --ocean: #0277B6;
+  --aqua: #48CBE4;
+  --ice: #CBF0F8;
+  --brand-dark: #1D54A6;
+  --brand-light: #1B8FE5;
+  --ink: #0B1B33;
+  --mist: #F4FAFD;
+  
+  /* Gradients */
+  --gradient-wind: linear-gradient(90deg, #03045E 0%, #0277B6 50%, #48CBE4 85%, #CBF0F8 100%);
+  --gradient-wind-vertical: linear-gradient(180deg, #03045E 0%, #0277B6 50%, #48CBE4 85%, #CBF0F8 100%);
+  --gradient-aqua-ice: linear-gradient(135deg, #48CBE4 0%, #CBF0F8 100%);
+  --gradient-ocean-aqua: linear-gradient(135deg, #0277B6 0%, #48CBE4 100%);
+  --gradient-dark-glass: linear-gradient(135deg, rgba(3, 4, 94, 0.75) 0%, rgba(2, 119, 182, 0.35) 100%);
+
+  /* Shadows */
+  --shadow-soft: 0 20px 50px -20px rgba(2, 119, 182, 0.35);
+  --shadow-card: 0 12px 36px -12px rgba(3, 4, 94, 0.08);
+  --shadow-card-hover: 0 24px 48px -12px rgba(2, 119, 182, 0.25);
+  --shadow-glow: 0 0 40px rgba(72, 203, 228, 0.35);
+  --shadow-glow-lg: 0 0 60px rgba(72, 203, 228, 0.5);
+
+  /* Layout */
+  --header-height-desktop: 70px;
+  --header-height-mobile: 60px;
+}
+
+/* --------------------------------------------------------------------------
+   2. BASE & ACCESSIBILITY
+   -------------------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height-desktop);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--ink);
+  background-color: #FFFFFF;
+  overflow-x: clip;
+}
+
+/* Skip link for screen readers */
+.skip-link {
+  position: absolute;
+  top: -9999px;
+  left: 16px;
+  z-index: 99999;
+  padding: 10px 18px;
+  background-color: var(--navy);
+  color: #FFFFFF;
+  font-weight: 600;
+  border-radius: 9999px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Accessible text selection */
+::selection {
+  background-color: var(--aqua);
+  color: var(--navy);
+}
+
+/* Balanced text wrap */
+h1, h2, h3, .text-balance {
+  text-wrap: balance;
+}
+
+/* Focus visible styles across all interactive elements */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px var(--aqua);
+}
+
+/* --------------------------------------------------------------------------
+   3. TYPOGRAPHY & EYEBROWS
+   -------------------------------------------------------------------------- */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.8125rem; /* 13px */
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--ocean);
+  margin-bottom: 0.625rem;
+}
+
+.eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 28px;
+  height: 3px;
+  border-radius: 9999px;
+  margin-right: 10px;
+  background: linear-gradient(90deg, var(--ocean), var(--aqua));
+  flex-shrink: 0;
+}
+
+.eyebrow-dark {
+  color: var(--aqua);
+}
+
+.eyebrow-dark::before {
+  background: linear-gradient(90deg, var(--aqua), var(--ice));
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #48CBE4 0%, #CBF0F8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-text-ocean {
+  background: linear-gradient(135deg, #0277B6 0%, #48CBE4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* --------------------------------------------------------------------------
+   4. GLASSMORPHISM & ELEVATION
+   -------------------------------------------------------------------------- */
+.glass {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(2, 119, 182, 0.12);
+  box-shadow: var(--shadow-card);
+}
+
+.glass-dark {
+  background: rgba(3, 4, 94, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(72, 203, 228, 0.2);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+.glass-card-hover {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+}
+
+.glass-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* --------------------------------------------------------------------------
+   5. BUTTONS (RESPONSIVE TOUCH-TARGET DESIGN SYSTEM: 42PX MOBILE / 46PX DESKTOP)
+   -------------------------------------------------------------------------- */
+.btn-primary,
+.btn-secondary-dark,
+.btn-secondary-light,
+.btn-aqua,
+.btn-amber {
+  height: 42px;
+  min-height: 42px;
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8125rem; /* 13px on mobile */
+  font-weight: 700;
+  border-radius: 9999px;
+  line-height: 1;
+  box-sizing: border-box;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
+}
+
+@media (min-width: 768px) {
+  .btn-primary,
+  .btn-secondary-dark,
+  .btn-secondary-light,
+  .btn-aqua,
+  .btn-amber {
+    height: 46px;
+    min-height: 46px;
+    padding: 0 24px;
+    font-size: 0.875rem; /* 14px on desktop */
+    gap: 8px;
+    white-space: nowrap;
+  }
+}
+
+.btn-primary {
+  background-color: var(--ocean);
+  color: #FFFFFF;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  box-shadow: 0 4px 16px rgba(2, 119, 182, 0.25);
+  border: none;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-wind);
+  opacity: 0;
+  z-index: -1;
+  transition: opacity 0.35s ease;
+  border-radius: 9999px;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px -8px rgba(2, 119, 182, 0.5), 0 0 20px rgba(72, 203, 228, 0.4);
+}
+
+.btn-primary:hover::before {
+  opacity: 1;
+}
+
+/* Secondary Button for Dark Context (Hero, Navy sections) */
+.btn-secondary-dark {
+  border: 1px solid rgba(72, 203, 228, 0.5);
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.btn-secondary-dark:hover {
+  background-color: var(--aqua);
+  color: var(--navy);
+  border-color: var(--aqua);
+  box-shadow: 0 0 25px rgba(72, 203, 228, 0.45);
+  transform: translateY(-2px);
+}
+
+/* Secondary Button for Light Context */
+.btn-secondary-light {
+  border: 1.5px solid var(--ocean);
+  color: var(--ocean);
+  background: transparent;
+}
+
+.btn-secondary-light:hover {
+  background-color: var(--ocean);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px -8px rgba(2, 119, 182, 0.35);
+}
+
+/* Aqua Pill Button for Hero Primary */
+.btn-aqua {
+  background-color: var(--aqua);
+  color: var(--navy);
+  box-shadow: 0 4px 20px rgba(72, 203, 228, 0.35);
+  border: none;
+}
+
+.btn-aqua:hover {
+  background-color: #FFFFFF;
+  color: var(--navy);
+  transform: translateY(-2px);
+  box-shadow: 0 0 35px rgba(72, 203, 228, 0.6);
+}
+
+/* Technical Safety Amber Button (High-conversion CTA & Fire-rate Accent) */
+.btn-amber {
+  background: linear-gradient(135deg, #EA580C 0%, #F59E0B 100%);
+  color: #FFFFFF;
+  box-shadow: 0 4px 18px rgba(234, 88, 12, 0.38);
+  border: none;
+}
+
+.btn-amber:hover {
+  background: linear-gradient(135deg, #C2410C 0%, #D97706 100%);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 26px rgba(234, 88, 12, 0.55);
+}
+
+.btn-amber:hover {
+  background: linear-gradient(135deg, #C2410C 0%, #D97706 100%);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 26px rgba(234, 88, 12, 0.55);
+}
+
+/* --------------------------------------------------------------------------
+   6. MODERN INDUSTRIAL PRODUCT CARD (CLEAN, BOLD, LARGE SHARP IMAGES)
+   -------------------------------------------------------------------------- */
+.product-card-modern {
+  position: relative;
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 18px;
+  overflow: hidden;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card-modern:hover {
+  transform: translateY(-5px);
+  border-color: var(--ocean);
+  box-shadow: 0 16px 36px -12px rgba(2, 119, 182, 0.22);
+}
+
+.blueprint-card {
+  position: relative;
+  background-color: var(--ice);
+  border: 1px solid rgba(2, 119, 182, 0.16);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+.blueprint-grid {
+  background-image: 
+    linear-gradient(to right, rgba(2, 119, 182, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(2, 119, 182, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.blueprint-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--ocean);
+  box-shadow: 0 16px 36px -12px rgba(2, 119, 182, 0.3);
+}
+
+.blueprint-card .duct-illustration path,
+.blueprint-card .duct-illustration rect,
+.blueprint-card .duct-illustration polygon,
+.blueprint-card .duct-illustration circle,
+.blueprint-card .duct-illustration ellipse {
+  stroke: var(--ocean);
+  stroke-width: 1.6;
+  fill: transparent;
+  transition: all 0.35s ease;
+}
+
+.blueprint-card .dimension-line {
+  stroke: rgba(2, 119, 182, 0.5);
+  stroke-dasharray: 3 3;
+  stroke-width: 1;
+}
+
+.blueprint-card .dimension-text {
+  fill: var(--ocean);
+  font-size: 10px;
+  font-family: monospace;
+  font-weight: 600;
+}
+
+.blueprint-card:hover .duct-illustration path,
+.blueprint-card:hover .duct-illustration rect,
+.blueprint-card:hover .duct-illustration polygon {
+  stroke: var(--brand-dark);
+  fill: rgba(72, 203, 228, 0.18);
+}
+
+.blueprint-card .hover-specs {
+  opacity: 0;
+  transform: translateY(4px);
+  transition: all 0.25s ease;
+}
+
+.blueprint-card:hover .hover-specs {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   7. PLACEHOLDER IMAGE BLOCKS
+   -------------------------------------------------------------------------- */
+.img-placeholder {
+  position: relative;
+  background: linear-gradient(135deg, #03045E 0%, #0277B6 70%, #1D54A6 100%);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  color: #FFFFFF;
+  text-align: center;
+}
+
+.img-placeholder::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(to right, rgba(72, 203, 228, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(72, 203, 228, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+  pointer-events: none;
+}
+
+.img-placeholder::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at center, rgba(72, 203, 228, 0.15) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   8. MODERN INDUSTRIAL DIVIDER (CLEAN HAIRLINE & GLOW - REPLACED BROKEN WAVES)
+   -------------------------------------------------------------------------- */
+.section-hairline {
+  position: relative;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(2, 119, 182, 0.2) 20%, rgba(72, 203, 228, 0.4) 50%, rgba(2, 119, 182, 0.2) 80%, transparent 100%);
+}
+
+.section-hairline-dark {
+  background: linear-gradient(90deg, transparent 0%, rgba(72, 203, 228, 0.25) 20%, rgba(203, 240, 248, 0.5) 50%, rgba(72, 203, 228, 0.25) 80%, transparent 100%);
+}
+
+/* --------------------------------------------------------------------------
+   9. BREAKTHROUGH COMPONENT A: INDUSTRIAL PIPELINE (QUY TRÌNH SẢN XUẤT)
+   Sequential manufacturing line with fluid connectors & precision specs
+   -------------------------------------------------------------------------- */
+.pipeline-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.5rem;
+}
+
+@media (max-width: 1023px) {
+  .pipeline-track {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}
+
+.pipeline-station {
+  position: relative;
+  padding: 1.25rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(72, 203, 228, 0.22);
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pipeline-station:hover,
+.pipeline-station.is-active {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--aqua);
+  box-shadow: 0 10px 30px -10px rgba(72, 203, 228, 0.35);
+}
+
+.pipeline-station.is-active {
+  transform: translateY(-2px);
+}
+
+/* Connecting line between stations on desktop */
+@media (min-width: 1024px) {
+  .pipeline-station:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: -1.5rem;
+    width: 1.5rem;
+    height: 2px;
+    background: linear-gradient(90deg, var(--aqua), rgba(72, 203, 228, 0.3));
+    z-index: 2;
+  }
+}
+
+.pipeline-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.6875rem;
+  font-family: monospace;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--aqua);
+  background: rgba(72, 203, 228, 0.15);
+  border: 1px solid rgba(72, 203, 228, 0.3);
+  padding: 2px 8px;
+  border-radius: 6px;
+  margin-bottom: 0.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   10. BREAKTHROUGH: PROJECT INDEX INTERACTIVE SHOWCASE (5 DỊCH VỤ)
+   Motion Brew inspired, pure Vanilla JS + CSS micro-interactions
+   -------------------------------------------------------------------------- */
+.service-index-row {
+  position: relative;
+  outline: none;
+  cursor: pointer;
+  border-radius: 1rem;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              color 0.25s ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.service-index-row:focus-visible {
+  box-shadow: 0 0 0 2px var(--aqua);
+}
+
+.service-index-row .service-title {
+  transition: color 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.service-index-row.is-active .service-title {
+  color: var(--navy);
+  transform: translateX(3px);
+}
+
+.service-index-row.is-active .service-meta {
+  color: rgba(11, 27, 51, 0.85);
+}
+
+.service-index-row.is-active .service-num {
+  color: var(--ocean);
+  font-weight: 800;
+}
+
+.service-index-row .service-arrow {
+  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.25s ease,
+              color 0.25s ease;
+}
+
+.service-index-row:hover .service-arrow {
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+.service-index-row.is-active .service-arrow {
+  opacity: 1;
+  transform: scale(1);
+  background-color: var(--ocean);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px -2px rgba(2, 119, 182, 0.35);
+}
+
+.service-index-row .service-arrow svg {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.service-index-row:hover .service-arrow svg,
+.service-index-row.is-active .service-arrow svg {
+  transform: translate(1px, -1px);
+}
+
+/* Gliding Highlight Pill underneath active row */
+.service-gliding-pill {
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+              height 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.2s ease;
+  will-change: transform, height;
+}
+
+/* Auto-play progress line */
+.service-progress-line {
+  transition: opacity 0.3s ease;
+}
+
+.service-index-row.is-active .service-progress-line {
+  opacity: 1;
+}
+
+/* Large Showcase Panel with 3D perspective */
+.service-showcase-panel {
+  perspective: 1000px;
+  transform-style: preserve-3d;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-showcase-panel:hover {
+  border-color: rgba(72, 203, 228, 0.4);
+  box-shadow: 0 25px 50px -12px rgba(3, 4, 94, 0.45);
+}
+
+/* Service Visual Layers (Fade + Ken Burns scale) */
+.service-visual-layer {
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.service-visual-layer.is-active {
+  opacity: 1 !important;
+  transform: scale(1) !important;
+  pointer-events: auto !important;
+}
+
+.service-visual-layer:not(.is-active) {
+  opacity: 0 !important;
+  transform: scale(1.05) !important;
+  pointer-events: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   11. AIRFLOW DÒNG GIÓ SYSTEM
+   -------------------------------------------------------------------------- */
+.airflow-system-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 15;
+  overflow: visible;
+}
+
+.airflow-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.airflow-line-path {
+  fill: none;
+  stroke: url(#airflow-gradient);
+  stroke-width: 3px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 8px rgba(72, 203, 228, 0.6));
+}
+
+.airflow-head-dot {
+  fill: #FFFFFF;
+  stroke: var(--aqua);
+  stroke-width: 3px;
+  filter: drop-shadow(0 0 12px var(--aqua)) drop-shadow(0 0 24px #48CBE4);
+  transition: transform 0.05s linear;
+}
+
+/* --------------------------------------------------------------------------
+   12. INTERACTIVE REGION MAP (Bug-free SVG Node Scaling)
+   -------------------------------------------------------------------------- */
+.region-map-container {
+  position: relative;
+  width: 100%;
+  background: radial-gradient(circle at 40% 40%, rgba(2, 119, 182, 0.06) 0%, transparent 70%);
+  border-radius: 20px;
+}
+
+.map-central-hub {
+  cursor: pointer;
+  outline: none;
+}
+
+.map-central-hub circle.hub-pulse {
+  transition: r 0.3s ease, fill-opacity 0.3s ease;
+}
+
+.map-central-hub:hover circle.hub-pulse {
+  r: 30;
+  fill-opacity: 0.35;
+}
+
+.map-province-node {
+  cursor: pointer;
+  outline: none;
+}
+
+.map-province-node circle.node-bg {
+  transition: r 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              stroke 0.25s ease,
+              stroke-width 0.25s ease,
+              fill 0.25s ease,
+              filter 0.25s ease;
+}
+
+.map-province-node:hover circle.node-bg,
+.map-province-node:focus-visible circle.node-bg,
+.map-province-node.is-active circle.node-bg {
+  r: 16;
+  stroke: var(--aqua);
+  stroke-width: 3.5px;
+  fill: var(--ocean);
+  filter: drop-shadow(0 0 10px rgba(72, 203, 228, 0.9));
+}
+
+.map-province-node text.node-label {
+  transition: fill 0.2s ease, font-weight 0.2s ease;
+}
+
+.map-province-node:hover text.node-label,
+.map-province-node.is-active text.node-label {
+  fill: var(--ocean);
+  font-weight: 800;
+}
+
+.map-connecting-line {
+  stroke-dasharray: 6 6;
+  animation: mapFlowDash 1.8s linear infinite;
+}
+
+@keyframes mapFlowDash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   13. HERO WIND STREAKS & KEYFRAMES
+   -------------------------------------------------------------------------- */
+.wind-streak {
+  position: absolute;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(72, 203, 228, 0.5), transparent);
+  border-radius: 9999px;
+  pointer-events: none;
+  opacity: 0.4;
+  animation: windDrift linear infinite;
+}
+
+@keyframes windDrift {
+  0% {
+    transform: translateX(-120%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.6;
+  }
+  80% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateX(220%);
+    opacity: 0;
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(72, 203, 228, 0.4), 0 0 40px rgba(72, 203, 228, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 35px rgba(72, 203, 228, 0.7), 0 0 70px rgba(72, 203, 228, 0.35);
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: floatGentle 5s ease-in-out infinite;
+}
+
+/* --------------------------------------------------------------------------
+   14. 3D CATALOG MOCKUP (REAL PHOTOREALISTIC 3D BOOK PRESENTATION)
+   -------------------------------------------------------------------------- */
+.catalog-3d-wrapper {
+  perspective: 1200px;
+}
+
+.catalog-book-3d {
+  perspective: 1200px;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.catalog-book-3d img {
+  transform: rotateY(-10deg) rotateX(4deg) translateZ(0);
+  transform-style: preserve-3d;
+  filter: drop-shadow(-18px 24px 32px rgba(15, 23, 42, 0.35)) drop-shadow(0 6px 14px rgba(2, 119, 182, 0.2));
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
+  will-change: transform, filter;
+}
+
+.catalog-book-3d:hover img {
+  transform: rotateY(0deg) rotateX(0deg) translateY(-8px) scale(1.02);
+  filter: drop-shadow(-22px 30px 42px rgba(15, 23, 42, 0.45)) drop-shadow(0 10px 24px rgba(2, 119, 182, 0.35));
+}
+
+.catalog-book {
+  position: relative;
+  width: 230px;
+  height: 310px;
+  transform: rotateY(-18deg) rotateX(8deg);
+  transform-style: preserve-3d;
+  box-shadow: 
+    -20px 20px 40px rgba(0, 0, 0, 0.4),
+    0 0 50px rgba(72, 203, 228, 0.25);
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+  border-radius: 8px 16px 16px 8px;
+}
+
+.catalog-book:hover {
+  transform: rotateY(-8deg) rotateX(4deg) translateY(-6px);
+  box-shadow: 
+    -25px 28px 55px rgba(0, 0, 0, 0.5),
+    0 0 70px rgba(72, 203, 228, 0.4);
+}
+
+.catalog-spine {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 18px;
+  background: linear-gradient(90deg, #020347 0%, #03045E 100%);
+  border-radius: 8px 0 0 8px;
+}
+
+/* --------------------------------------------------------------------------
+   15. FORM STYLING & VALIDATION STATES
+   -------------------------------------------------------------------------- */
+.quote-step {
+  display: none;
+  animation: fadeInStep 0.35s ease forwards;
+}
+
+.quote-step.active {
+  display: block;
+}
+
+@keyframes fadeInStep {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.quote-cat-card,
+.chip-select-btn.quote-cat-card {
+  border: 1.5px solid #E2E8F0 !important;
+  background-color: #FFFFFF !important;
+  color: var(--ink) !important;
+  padding: 10px 14px !important;
+  border-radius: 14px !important;
+  text-align: left;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center;
+  align-items: flex-start !important;
+  width: 100%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.quote-cat-card:hover,
+.chip-select-btn.quote-cat-card:hover {
+  border-color: var(--ocean) !important;
+  background-color: #F8FAFC !important;
+  transform: translateY(-1px);
+}
+
+.quote-cat-card.is-selected,
+.chip-select-btn.quote-cat-card.is-selected {
+  background-color: #EFF6FF !important;
+  color: var(--navy) !important;
+  border-color: var(--ocean) !important;
+  box-shadow: 0 0 0 2px var(--ocean), 0 4px 12px rgba(2, 119, 182, 0.15) !important;
+}
+
+.quote-cat-card.is-selected .quote-cat-sub,
+.chip-select-btn.quote-cat-card.is-selected .quote-cat-sub {
+  color: var(--ocean) !important;
+}
+
+.chip-select-btn {
+  border: 1.5px solid rgba(2, 119, 182, 0.2);
+  background-color: #FFFFFF;
+  color: var(--ink);
+  padding: 9px 16px;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chip-select-btn:hover {
+  border-color: var(--ocean);
+  background-color: var(--mist);
+}
+
+.chip-select-btn.is-selected {
+  background-color: var(--ocean);
+  color: #FFFFFF;
+  border-color: var(--ocean);
+  box-shadow: 0 4px 12px rgba(2, 119, 182, 0.28);
+}
+
+.form-input-control {
+  width: 100%;
+  padding: 11px 15px;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 12px;
+  background-color: #FFFFFF;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-input-control:focus {
+  border-color: var(--ocean);
+  box-shadow: 0 0 0 3px rgba(2, 119, 182, 0.15);
+  outline: none;
+}
+
+.form-input-control.is-invalid {
+  border-color: #EF4444 !important;
+  background-color: #FEF2F2;
+}
+
+.form-input-control.is-invalid:focus {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+}
+
+.form-error-msg {
+  display: none;
+  font-size: 0.75rem;
+  color: #DC2626;
+  margin-top: 4px;
+}
+
+.form-input-control.is-invalid + .form-error-msg {
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   16. MOBILE CAROUSEL WITH SCROLL SNAP
+   -------------------------------------------------------------------------- */
+.mobile-carousel {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  gap: 16px;
+  padding-bottom: 12px;
+}
+
+.mobile-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.mobile-carousel > * {
+  scroll-snap-align: start;
+  flex-shrink: 0;
+}
+
+.carousel-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: #CBD5E1;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.carousel-dot.is-active {
+  width: 24px;
+  background-color: var(--ocean);
+}
+
+/* --------------------------------------------------------------------------
+   17. TOAST & NOTIFICATIONS
+   -------------------------------------------------------------------------- */
+#global-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 99999;
+  transform: translateY(120%);
+  opacity: 0;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+  pointer-events: none;
+}
+
+#global-toast.show {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (max-width: 767px) {
+  #global-toast {
+    left: 16px;
+    right: 16px;
+    bottom: 84px;
+  }
+}
+
+/* Scroll progress bar */
+#scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: var(--gradient-wind);
+  z-index: 10001;
+  transition: width 0.1s linear;
+}
+
+@media (max-width: 767px) {
+  body {
+    padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* --------------------------------------------------------------------------
+   18. SCROLL REVEAL ANIMATIONS
+   -------------------------------------------------------------------------- */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   18.5 MOBILE DRAWER (SLIDE FROM LEFT) & SEARCH MODAL
+   -------------------------------------------------------------------------- */
+#mobile-drawer {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+#mobile-drawer.is-open {
+  transform: translateX(0) !important;
+}
+
+#mobile-backdrop {
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+#mobile-backdrop.is-open {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+#search-modal {
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+#search-modal.is-open {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+#search-modal.is-open .search-modal-box {
+  transform: translateY(0) scale(1) !important;
+}
+
+.search-modal-box {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(-16px) scale(0.98);
+}
+
+/* --------------------------------------------------------------------------
+   18.6 ACOUSTIC SOUNDWAVE AURA & FLOATING WIDGETS
+   -------------------------------------------------------------------------- */
+.sound-wave-aura {
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  pointer-events: none;
+  animation: acousticWave 2.4s cubic-bezier(0.1, 0.4, 0.7, 1) infinite;
+}
+
+.sound-wave-aura-zalo {
+  background: radial-gradient(circle, rgba(0, 104, 255, 0.45) 0%, rgba(0, 104, 255, 0.15) 60%, transparent 100%);
+  filter: blur(2px);
+}
+
+.sound-wave-aura-hotline {
+  background: radial-gradient(circle, rgba(2, 119, 182, 0.45) 0%, rgba(2, 119, 182, 0.15) 60%, transparent 100%);
+  filter: blur(2px);
+}
+
+.sound-wave-aura-delay {
+  animation-delay: 1.2s;
+}
+
+@keyframes acousticWave {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+/* Acoustic Ring Vibration on button icon */
+.vibrate-call {
+  animation: callVibrate 2.4s ease-in-out infinite;
+}
+
+@keyframes callVibrate {
+  0%, 100% {
+    transform: rotate(0) scale(1);
+  }
+  8%, 24% {
+    transform: rotate(-10deg) scale(1.05);
+  }
+  16%, 32% {
+    transform: rotate(10deg) scale(1.05);
+  }
+  40% {
+    transform: rotate(0) scale(1);
+  }
+}
+
+/* Real Audio Equalizer Waveform Bars (Dải sóng âm thanh thật) */
+.audio-equalizer {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 12px;
+}
+
+.audio-equalizer-bar {
+  width: 2.5px;
+  background-color: #10B981; /* emerald online */
+  border-radius: 9999px;
+  animation: soundBarPulse 1s ease-in-out infinite alternate;
+}
+
+.audio-equalizer-bar:nth-child(1) { height: 35%; animation-delay: 0.1s; }
+.audio-equalizer-bar:nth-child(2) { height: 85%; animation-delay: 0.35s; }
+.audio-equalizer-bar:nth-child(3) { height: 100%; animation-delay: 0.15s; }
+.audio-equalizer-bar:nth-child(4) { height: 50%; animation-delay: 0.5s; }
+
+@keyframes soundBarPulse {
+  0% {
+    transform: scaleY(0.3);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   19. REDUCED MOTION PREFERENCES
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .wind-streak,
+  .animate-pulse-glow,
+  .animate-float,
+  .sound-wave-aura,
+  .vibrate-call,
+  .audio-equalizer-bar,
+  .map-connecting-line {
+    animation: none !important;
+  }
+
+  .airflow-line-path {
+    stroke-dashoffset: 0 !important;
+  }
+}

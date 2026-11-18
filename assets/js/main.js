@@ -1,0 +1,1310 @@
+/**
+ * ==========================================================================
+ * PHÚC THỊNH KG - XƯỞNG SẢN XUẤT ỐNG GIÓ AN GIANG
+ * Main JavaScript Engine: 13 Pure Vanilla Modules
+ * ==========================================================================
+ */
+
+document.addEventListener('DOMContentLoaded', () => {
+  // Initialize all modules in designated order
+  initHeader();
+  initMobileMenu();
+  initHeaderSearch();
+  initScrollSpy();
+  initSmoothAnchors();
+  initReveal();
+  initAirflowLine();
+  initProductFilter();
+  initProjectIndex();
+  initCarousels();
+  initCounters();
+  initRegionMap();
+  initQuoteForm();
+  initFloatingUI();
+  initCatalogMockup();
+});
+
+/* ==========================================================================
+   MODULE 1: HEADER CONTROLLER
+   Manages sticky states, background blur transition, and logo color swapping
+   ========================================================================== */
+function initHeader() {
+  const header = document.getElementById('main-header');
+  const logoImg = document.getElementById('header-logo');
+  const menuLinks = document.querySelectorAll('.desktop-nav-link');
+  const mobileToggleIcon = document.getElementById('mobile-menu-toggle-icon');
+  const searchToggleBtn = document.getElementById('header-search-toggle');
+  const searchToggleIcon = searchToggleBtn ? searchToggleBtn.querySelector('svg') : null;
+
+  if (!header) return;
+
+  const handleScroll = () => {
+    const isScrolled = window.scrollY > 40;
+
+    if (isScrolled) {
+      // Light glassmorphism state
+      header.classList.remove('bg-transparent', 'border-transparent', 'py-5');
+      header.classList.add('bg-white/90', 'backdrop-blur-md', 'shadow-sm', 'border-b', 'border-ocean/10', 'py-3');
+
+      if (logoImg) logoImg.src = 'assets/images/logo.png';
+      if (mobileToggleIcon) {
+        mobileToggleIcon.classList.remove('text-white');
+        mobileToggleIcon.classList.add('text-navy');
+      }
+      if (searchToggleBtn) {
+        searchToggleBtn.classList.remove('bg-white/10', 'hover:bg-white/20', 'text-white');
+        searchToggleBtn.classList.add('bg-slate-100', 'hover:bg-slate-200', 'text-navy');
+      }
+      if (searchToggleIcon) {
+        searchToggleIcon.classList.remove('text-white');
+        searchToggleIcon.classList.add('text-navy');
+      }
+      menuLinks.forEach(link => {
+        link.classList.remove('text-white/90', 'hover:text-white');
+        link.classList.add('text-ink', 'hover:text-ocean');
+      });
+    } else {
+      // Transparent Hero state
+      header.classList.add('bg-transparent', 'border-transparent', 'py-5');
+      header.classList.remove('bg-white/90', 'backdrop-blur-md', 'shadow-sm', 'border-b', 'border-ocean/10', 'py-3');
+
+      if (logoImg) logoImg.src = 'assets/images/logo-white.png';
+      if (mobileToggleIcon) {
+        mobileToggleIcon.classList.add('text-white');
+        mobileToggleIcon.classList.remove('text-navy');
+      }
+      if (searchToggleBtn) {
+        searchToggleBtn.classList.add('bg-white/10', 'hover:bg-white/20', 'text-white');
+        searchToggleBtn.classList.remove('bg-slate-100', 'hover:bg-slate-200', 'text-navy');
+      }
+      if (searchToggleIcon) {
+        searchToggleIcon.classList.add('text-white');
+        searchToggleIcon.classList.remove('text-navy');
+      }
+      menuLinks.forEach(link => {
+        link.classList.add('text-white/90', 'hover:text-white');
+        link.classList.remove('text-ink', 'hover:text-ocean');
+      });
+    }
+  };
+
+  window.addEventListener('scroll', handleScroll, { passive: true });
+  handleScroll(); // Trigger on initial load
+}
+
+/* ==========================================================================
+   MODULE 2: MOBILE DRAWER MENU (SLIDES IN FROM LEFT)
+   Left slide-in drawer, backdrop blur, focus management, body scroll locking
+   ========================================================================== */
+function initMobileMenu() {
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const closeBtn = document.getElementById('mobile-menu-close');
+  const drawer = document.getElementById('mobile-drawer');
+  const backdrop = document.getElementById('mobile-backdrop');
+  const navLinks = document.querySelectorAll('.mobile-nav-link');
+
+  if (!toggleBtn || !drawer) return;
+
+  const openDrawer = () => {
+    drawer.classList.remove('-translate-x-full');
+    drawer.classList.add('translate-x-0', 'is-open');
+    drawer.setAttribute('aria-hidden', 'false');
+    if (backdrop) {
+      backdrop.classList.add('is-open', 'opacity-100', 'pointer-events-auto');
+      backdrop.classList.remove('opacity-0', 'pointer-events-none');
+      backdrop.setAttribute('aria-hidden', 'false');
+    }
+    toggleBtn.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closeDrawer = () => {
+    drawer.classList.remove('translate-x-0', 'is-open');
+    drawer.classList.add('-translate-x-full');
+    drawer.setAttribute('aria-hidden', 'true');
+    if (backdrop) {
+      backdrop.classList.remove('is-open', 'opacity-100', 'pointer-events-auto');
+      backdrop.classList.add('opacity-0', 'pointer-events-none');
+      backdrop.setAttribute('aria-hidden', 'true');
+    }
+    toggleBtn.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  };
+
+  toggleBtn.addEventListener('click', () => {
+    const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+    if (isExpanded) {
+      closeDrawer();
+    } else {
+      openDrawer();
+    }
+  });
+
+  if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+  if (backdrop) backdrop.addEventListener('click', closeDrawer);
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', closeDrawer);
+  });
+
+  // ESC key to close
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && toggleBtn.getAttribute('aria-expanded') === 'true') {
+      closeDrawer();
+    }
+  });
+}
+
+/* ==========================================================================
+   MODULE 2B: HEADER SEARCH MODAL & QUICK TAGS
+   Opens interactive search dialog, filters products or jumps smoothly to #san-pham
+   ========================================================================== */
+function initHeaderSearch() {
+  const searchToggle = document.getElementById('header-search-toggle');
+  const searchModal = document.getElementById('search-modal');
+  const searchClose = document.getElementById('search-modal-close');
+  const searchInput = document.getElementById('header-search-input');
+  const quickTags = document.querySelectorAll('.search-tag-btn');
+  const productCards = document.querySelectorAll('#products-grid .product-card-modern');
+
+  if (!searchToggle || !searchModal) return;
+
+  const openSearch = () => {
+    searchModal.classList.add('is-open', 'opacity-100', 'pointer-events-auto');
+    searchModal.classList.remove('opacity-0', 'pointer-events-none');
+    searchModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => {
+      if (searchInput) searchInput.focus();
+    }, 120);
+  };
+
+  const closeSearch = () => {
+    searchModal.classList.remove('is-open', 'opacity-100', 'pointer-events-auto');
+    searchModal.classList.add('opacity-0', 'pointer-events-none');
+    searchModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  };
+
+  searchToggle.addEventListener('click', openSearch);
+  if (searchClose) searchClose.addEventListener('click', closeSearch);
+
+  // Close when clicking outside box
+  searchModal.addEventListener('click', (e) => {
+    if (e.target === searchModal) {
+      closeSearch();
+    }
+  });
+
+  // ESC key to close
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && searchModal.classList.contains('is-open')) {
+      closeSearch();
+    }
+  });
+
+  // Perform search & filter
+  const executeSearch = (searchTerm) => {
+    const term = searchTerm.trim().toLowerCase();
+    closeSearch();
+
+    // Scroll to products section
+    const targetSection = document.getElementById('san-pham');
+    if (targetSection) {
+      const headerH = 70;
+      const topOffset = targetSection.getBoundingClientRect().top + window.pageYOffset - headerH;
+      window.scrollTo({ top: topOffset, behavior: 'smooth' });
+    }
+
+    if (!term || !productCards.length) return;
+
+    let matchCount = 0;
+    productCards.forEach(card => {
+      const text = card.textContent.toLowerCase();
+      if (text.includes(term)) {
+        card.style.display = '';
+        card.style.opacity = '1';
+        card.style.transform = 'scale(1)';
+        card.classList.add('ring-2', 'ring-ocean');
+        setTimeout(() => card.classList.remove('ring-2', 'ring-ocean'), 2500);
+        matchCount++;
+      } else {
+        card.style.display = 'none';
+      }
+    });
+
+    if (window.showToast) {
+      window.showToast(`Tìm thấy ${matchCount} sản phẩm phù hợp với "${searchTerm}"`);
+    }
+
+    // Reset after 8 seconds
+    setTimeout(() => {
+      productCards.forEach(card => {
+        card.style.display = '';
+        card.style.opacity = '1';
+      });
+    }, 8000);
+  };
+
+  // Quick tag buttons
+  quickTags.forEach(tag => {
+    tag.addEventListener('click', () => {
+      const searchWord = tag.getAttribute('data-search') || tag.textContent.trim();
+      executeSearch(searchWord);
+    });
+  });
+
+  // Enter key on input
+  if (searchInput) {
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        executeSearch(searchInput.value);
+      }
+    });
+  }
+}
+
+/* ==========================================================================
+   MODULE 3: SCROLLSPY
+   Highlights currently active navigation item corresponding to section in view
+   ========================================================================== */
+function initScrollSpy() {
+  const sections = document.querySelectorAll('section[id], header[id]');
+  const desktopLinks = document.querySelectorAll('.desktop-nav-link');
+
+  if (!sections.length || !desktopLinks.length) return;
+
+  const observerOptions = {
+    root: null,
+    rootMargin: '-30% 0px -60% 0px',
+    threshold: 0
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.getAttribute('id');
+        desktopLinks.forEach(link => {
+          const href = link.getAttribute('href');
+          if (href === `#${id}`) {
+            link.classList.add('font-bold', 'text-ocean');
+            link.classList.add('active-nav-link');
+          } else {
+            link.classList.remove('font-bold', 'text-ocean');
+            link.classList.remove('active-nav-link');
+          }
+        });
+      }
+    });
+  }, observerOptions);
+
+  sections.forEach(sec => observer.observe(sec));
+}
+
+/* ==========================================================================
+   MODULE 4: SMOOTH SCROLL ANCHORS
+   Compensates for fixed header height smoothly
+   ========================================================================== */
+function initSmoothAnchors() {
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const targetId = this.getAttribute('href');
+      if (targetId === '#' || targetId === '') return;
+
+      const targetEl = document.querySelector(targetId);
+      if (targetEl) {
+        e.preventDefault();
+        const headerOffset = window.innerWidth >= 1024 ? 80 : 64;
+        const elementPosition = targetEl.getBoundingClientRect().top;
+        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: 'smooth'
+        });
+
+        // Set focus for accessibility without jump
+        targetEl.setAttribute('tabindex', '-1');
+        targetEl.focus({ preventScroll: true });
+      }
+    });
+  });
+}
+
+/* ==========================================================================
+   MODULE 5: SCROLL REVEAL (IntersectionObserver)
+   Triggers subtle fade-up transitions with staggered delays
+   ========================================================================== */
+function initReveal() {
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const revealElements = document.querySelectorAll('[data-reveal]');
+
+  if (prefersReduced) {
+    revealElements.forEach(el => el.classList.add('is-revealed'));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const delay = el.getAttribute('data-reveal-delay');
+        if (delay) {
+          el.style.transitionDelay = `${delay}ms`;
+        }
+        el.classList.add('is-revealed');
+        obs.unobserve(el);
+      }
+    });
+  }, {
+    rootMargin: '0px 0px -60px 0px',
+    threshold: 0.1
+  });
+
+  revealElements.forEach(el => observer.observe(el));
+}
+
+/* ==========================================================================
+   MODULE 6: AIRFLOW LINE ("DÒNG GIÓ" - SIGNATURE ELEMENT 1)
+   Snakes from "Giới thiệu" to "Vì sao chọn chúng tôi", passes through
+   "Năng lực" and "Thi công" (activating timeline steps), with glowing head dot.
+   ========================================================================== */
+function initAirflowLine() {
+  const flowContainer = document.getElementById('airflow-zone');
+  const path = document.getElementById('airflow-path');
+  const headDot = document.getElementById('airflow-head-dot');
+  const timelineNodes = document.querySelectorAll('.pipeline-station, .service-index-row');
+
+  if (!flowContainer || !path || !headDot) return;
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let pathLength = 0;
+  let isTicking = false;
+
+  // Build the dynamic responsive SVG path coordinates
+  const updatePathGeometry = () => {
+    const w = flowContainer.offsetWidth;
+    const h = flowContainer.offsetHeight;
+
+    if (h < 500) return;
+
+    // Mobile layout: straighter, anchored to left 16px, thinner stroke
+    if (w < 768) {
+      const leftX = 16;
+      path.style.strokeWidth = '2px';
+      const d = `M ${leftX},40 
+                 C ${leftX + 18},${h * 0.15} ${leftX - 6},${h * 0.3} ${leftX + 14},${h * 0.45} 
+                 C ${leftX + 20},${h * 0.6} ${leftX - 4},${h * 0.75} ${leftX + 16},${h * 0.9} 
+                 L ${leftX + 8},${h - 40}`;
+      path.setAttribute('d', d);
+    } else {
+      // Desktop: Elegant S-curves that flow through key content anchors
+      path.style.strokeWidth = '3px';
+      const startX = w * 0.25;
+      const mid1X = w * 0.85;
+      const mid2X = w * 0.15;
+      const mid3X = w * 0.78;
+      const endX = w * 0.50;
+
+      const d = `M ${startX},50 
+                 C ${w * 0.6},${h * 0.12} ${mid1X},${h * 0.18} ${w * 0.68},${h * 0.28}
+                 C ${w * 0.4},${h * 0.38} ${mid2X},${h * 0.45} ${w * 0.35},${h * 0.56}
+                 C ${w * 0.75},${h * 0.68} ${mid3X},${h * 0.78} ${w * 0.65},${h * 0.88}
+                 C ${w * 0.55},${h * 0.94} ${endX + 30},${h * 0.97} ${endX},${h - 60}`;
+      path.setAttribute('d', d);
+    }
+
+    pathLength = path.getTotalLength();
+    path.style.strokeDasharray = `${pathLength} ${pathLength}`;
+    path.style.strokeDashoffset = prefersReduced ? '0' : `${pathLength}`;
+  };
+
+  // Update line progress and head position based on viewport scroll
+  const onScroll = () => {
+    if (prefersReduced) return;
+
+    const rect = flowContainer.getBoundingClientRect();
+    const windowH = window.innerHeight;
+
+    // Calculate progression inside airflow-zone
+    const totalScrollable = rect.height + windowH * 0.5;
+    const currentProgress = windowH * 0.6 - rect.top;
+    let fraction = currentProgress / totalScrollable;
+    fraction = Math.max(0, Math.min(1, fraction));
+
+    const drawLength = fraction * pathLength;
+    path.style.strokeDashoffset = `${pathLength - drawLength}`;
+
+    // Position glowing head dot
+    if (drawLength > 0 && drawLength <= pathLength) {
+      const point = path.getPointAtLength(drawLength);
+      headDot.setAttribute('cx', point.x);
+      headDot.setAttribute('cy', point.y);
+      headDot.style.opacity = '1';
+    } else {
+      headDot.style.opacity = fraction > 0 ? '1' : '0';
+    }
+
+    // Activate timeline nodes when scroll reaches their vertical offset
+    timelineNodes.forEach((node) => {
+      const nodeRect = node.getBoundingClientRect();
+      if (nodeRect.top < windowH * 0.65) {
+        node.classList.add('is-active');
+      } else {
+        node.classList.remove('is-active');
+      }
+    });
+
+    isTicking = false;
+  };
+
+  const requestTick = () => {
+    if (!isTicking) {
+      requestAnimationFrame(onScroll);
+      isTicking = true;
+    }
+  };
+
+  window.addEventListener('scroll', requestTick, { passive: true });
+
+  // Debounced resize handler (150ms)
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      updatePathGeometry();
+      onScroll();
+    }, 150);
+  });
+
+  // Initial geometry calculation after DOM paint
+  setTimeout(() => {
+    updatePathGeometry();
+    onScroll();
+  }, 100);
+}
+
+/* ==========================================================================
+   MODULE 7: PRODUCT FILTERING
+   Filters the 9 blueprint cards smoothly by category with fade animations
+   ========================================================================== */
+function initProductFilter() {
+  const filterBtns = document.querySelectorAll('.product-filter-btn');
+  const productCards = document.querySelectorAll('#products-grid .product-card-modern, #products-grid .blueprint-card');
+
+  if (!filterBtns.length || !productCards.length) return;
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const category = btn.getAttribute('data-category');
+
+      // Update button styles
+      filterBtns.forEach(b => {
+        b.classList.remove('bg-ocean', 'text-white', 'shadow-md');
+        b.classList.add('bg-white', 'text-ink', 'border-slate-200');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('bg-ocean', 'text-white', 'shadow-md');
+      btn.classList.remove('bg-white', 'text-ink', 'border-slate-200');
+      btn.setAttribute('aria-selected', 'true');
+
+      // Filter product cards with smooth transition
+      productCards.forEach(card => {
+        const cardCategory = card.getAttribute('data-category');
+        const shouldShow = (category === 'all' || cardCategory === category);
+
+        if (shouldShow) {
+          card.style.display = '';
+          setTimeout(() => {
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0) scale(1)';
+          }, 30);
+        } else {
+          card.style.opacity = '0';
+          card.style.transform = 'translateY(12px) scale(0.96)';
+          setTimeout(() => {
+            card.style.display = 'none';
+          }, 250);
+        }
+      });
+    });
+  });
+}
+
+/* ==========================================================================
+   MODULE: PROJECT INDEX INTERACTIVE SHOWCASE (5 DỊCH VỤ)
+   Motion Brew inspired editorial layout: gliding highlight, 3D tilt, auto-cycle
+   ========================================================================== */
+function initProjectIndex() {
+  const indexContainer = document.getElementById('service-project-index');
+  if (!indexContainer) return;
+
+  const rows = indexContainer.querySelectorAll('.service-index-row');
+  const glidingPill = document.getElementById('service-gliding-pill');
+  const showcasePanel = document.getElementById('service-showcase-panel');
+  const visualLayers = indexContainer.querySelectorAll('.service-visual-layer');
+  const showcaseTag = document.getElementById('showcase-tag');
+  const showcaseCounter = document.getElementById('showcase-counter');
+  const showcaseTitle = document.getElementById('showcase-title');
+  const showcaseDesc = document.getElementById('showcase-desc');
+  const showcaseCtaBtn = document.getElementById('showcase-cta-btn');
+
+  if (!rows.length) return;
+
+  const SERVICES_DATA = [
+    {
+      num: "01",
+      tag: "ĐIỀU HÒA TRUNG TÂM",
+      heading: "Hệ thống điều hòa trung tâm VRV / VRF & Chiller",
+      desc: "Thi công trọn gói đường ống gió cấp lạnh, hồi trần, tiêu âm giảm ồn và bọc bảo ôn chống đọng sương hoàn hảo cho các công trình yêu cầu thẩm mỹ và độ lạnh sâu.",
+      productQuote: "Thi công: Điều hòa trung tâm VRV/VRF"
+    },
+    {
+      num: "02",
+      tag: "THÔNG GIÓ NHÀ XƯỞNG",
+      heading: "Hệ thống thông gió & Hút khí nóng nhà xưởng",
+      desc: "Cấp khí tươi áp suất dương lọc sạch bụi, kết hợp quạt hút khí nóng cưỡng bức trên mái giúp giảm nhiệt độ nhà xưởng từ 3 - 5°C, tạo môi trường làm việc thông thoáng.",
+      productQuote: "Thi công: Thông gió nhà xưởng"
+    },
+    {
+      num: "03",
+      tag: "TIÊU CHUẨN PCCC",
+      heading: "Ống gió chống cháy EI & Tạo áp buồng thang",
+      desc: "Gia công và lắp đặt ống gió bọc thạch cao / sơn chống cháy EI 30 - EI 120, van chặn lửa cầu chì FD và hệ thống quạt tạo áp cầu thang bộ thoát hiểm được kiểm định chặt chẽ.",
+      productQuote: "Thi công: Ống gió chống cháy EI"
+    },
+    {
+      num: "04",
+      tag: "KHO LẠNH & THỦY SẢN",
+      heading: "Hệ thống ống gió kho lạnh & Chế biến thủy hải sản",
+      desc: "Thi công ống gió Inox 304 và tôn mạ kẽm bọc cách nhiệt bảo ôn PE Foam kín khít, chịu môi trường độ ẩm cao và kháng ăn mòn muối mặn đặc thù tại các tỉnh ven biển miền Tây.",
+      productQuote: "Thi công: Kho lạnh & Thủy sản"
+    },
+    {
+      num: "05",
+      tag: "BẢO TRÌ & CÂN CHỈNH",
+      heading: "Cải tạo, xử lý rò rỉ & Cân chỉnh lưu lượng gió (TAB)",
+      desc: "Kiểm tra rò rỉ áp suất bằng máy đo chuyên dụng, thay thế đoạn ống mục gỉ, chỉnh góc van VCD để cân bằng lưu lượng khí đồng đều tại tất cả các cửa gió của công trình.",
+      productQuote: "Thi công: Cải tạo & Bảo trì hệ thống"
+    }
+  ];
+
+  const count = rows.length;
+  let currentIndex = 0;
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Move Gliding Pill to active row
+  const updateGlidingPill = (btn) => {
+    if (!glidingPill || !btn) return;
+    glidingPill.style.transform = `translateY(${btn.offsetTop}px)`;
+    glidingPill.style.height = `${btn.offsetHeight}px`;
+    glidingPill.style.opacity = '1';
+  };
+
+  // Set Active Service
+  const setActiveService = (index) => {
+    if (index < 0 || index >= count) return;
+    currentIndex = index;
+
+    // 1. Update row classes
+    rows.forEach((row, idx) => {
+      const isActive = idx === index;
+      row.classList.toggle('is-active', isActive);
+      row.setAttribute('aria-selected', isActive ? 'true' : 'false');
+
+      const num = row.querySelector('.service-num');
+      const title = row.querySelector('.service-title');
+      const progressLine = row.querySelector('.service-progress-line');
+      const progressFill = row.querySelector('.service-progress-fill');
+
+      if (isActive) {
+        updateGlidingPill(row);
+        if (num) {
+          num.classList.remove('text-ink/40');
+          num.classList.add('text-ocean');
+        }
+        if (title) {
+          title.classList.remove('text-navy/80');
+          title.classList.add('text-navy');
+        }
+        if (progressLine) progressLine.classList.remove('opacity-0');
+        if (progressFill) progressFill.style.width = '100%';
+      } else {
+        if (num) {
+          num.classList.add('text-ink/40');
+          num.classList.remove('text-ocean');
+        }
+        if (title) {
+          title.classList.add('text-navy/80');
+          title.classList.remove('text-navy');
+        }
+        if (progressLine) progressLine.classList.add('opacity-0');
+        if (progressFill) progressFill.style.width = '0%';
+      }
+    });
+
+    // 2. Update visual layers
+    visualLayers.forEach((layer, idx) => {
+      if (idx === index) {
+        layer.classList.add('is-active');
+        layer.classList.remove('opacity-0', 'scale-105', 'pointer-events-none');
+        layer.classList.add('opacity-100', 'scale-100');
+      } else {
+        layer.classList.remove('is-active', 'opacity-100', 'scale-100');
+        layer.classList.add('opacity-0', 'scale-105', 'pointer-events-none');
+      }
+    });
+
+    // 3. Update Text with subtle kinetic fade
+    const data = SERVICES_DATA[index];
+    if (data) {
+      if (showcaseTag) {
+        showcaseTag.innerHTML = `<span class="w-2 h-2 rounded-full bg-aqua animate-ping"></span>${data.tag}`;
+      }
+      if (showcaseCounter) {
+        showcaseCounter.textContent = `${data.num} / 05`;
+      }
+      if (showcaseTitle) {
+        showcaseTitle.style.opacity = '0';
+        showcaseTitle.style.transform = 'translateY(6px)';
+        setTimeout(() => {
+          showcaseTitle.textContent = data.heading;
+          showcaseTitle.style.opacity = '1';
+          showcaseTitle.style.transform = 'translateY(0)';
+        }, 120);
+      }
+      if (showcaseDesc) {
+        showcaseDesc.style.opacity = '0';
+        showcaseDesc.style.transform = 'translateY(6px)';
+        setTimeout(() => {
+          showcaseDesc.textContent = data.desc;
+          showcaseDesc.style.opacity = '1';
+          showcaseDesc.style.transform = 'translateY(0)';
+        }, 150);
+      }
+    }
+  };
+
+  // Bind row events
+  rows.forEach((row, idx) => {
+    row.addEventListener('pointerenter', () => {
+      setActiveService(idx);
+    });
+    row.addEventListener('click', () => {
+      setActiveService(idx);
+    });
+    row.addEventListener('focus', () => {
+      setActiveService(idx);
+    });
+  });
+
+  // 3D Micro-Tilt Parallax on Showcase Panel
+  if (showcasePanel && !prefersReduced) {
+    let tiltTicking = false;
+
+    showcasePanel.addEventListener('pointermove', (e) => {
+      if (tiltTicking) return;
+      tiltTicking = true;
+      requestAnimationFrame(() => {
+        const rect = showcasePanel.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        const y = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+        const tiltX = -y * 3;
+        const tiltY = x * 3;
+        showcasePanel.style.transform = `perspective(1000px) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg)`;
+        tiltTicking = false;
+      });
+    });
+
+    showcasePanel.addEventListener('pointerleave', () => {
+      showcasePanel.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
+    });
+  }
+
+  // CTA button click: smooth scroll & prefill quote form
+  if (showcaseCtaBtn) {
+    showcaseCtaBtn.addEventListener('click', () => {
+      const data = SERVICES_DATA[currentIndex];
+      if (window.prefillQuote) {
+        window.prefillQuote({ product: data ? data.productQuote : 'Thi công trọn gói' });
+      } else {
+        const target = document.getElementById('bao-gia');
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  }
+
+  // Auto-cycle every 4.5 seconds with pause on hover
+  let autoCycleTimer = null;
+  let isPaused = false;
+
+  const startAutoCycle = () => {
+    if (prefersReduced) return;
+    if (autoCycleTimer) clearInterval(autoCycleTimer);
+    autoCycleTimer = setInterval(() => {
+      if (!isPaused) {
+        const next = (currentIndex + 1) % count;
+        setActiveService(next);
+      }
+    }, 4500);
+  };
+
+  indexContainer.addEventListener('pointerenter', () => { isPaused = true; });
+  indexContainer.addEventListener('pointerleave', () => { isPaused = false; });
+
+  // Keyboard Navigation: Up/Down arrow keys
+  indexContainer.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      const next = (currentIndex + 1) % count;
+      setActiveService(next);
+      rows[next]?.focus();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      const prev = (currentIndex - 1 + count) % count;
+      setActiveService(prev);
+      rows[prev]?.focus();
+    }
+  });
+
+  // Reposition Gliding Pill on window resize
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      const activeRow = rows[currentIndex];
+      if (activeRow) updateGlidingPill(activeRow);
+    }, 100);
+  });
+
+  // Initial positioning
+  setTimeout(() => {
+    const firstRow = rows[0];
+    if (firstRow) updateGlidingPill(firstRow);
+    startAutoCycle();
+  }, 150);
+}
+
+/* ==========================================================================
+   MODULE 8: MOBILE CAROUSEL CONTROLLER
+   Scroll-snap pagination dots for product list & project showcase on mobile
+   ========================================================================== */
+function initCarousels() {
+  const carousels = document.querySelectorAll('[data-carousel]');
+
+  carousels.forEach(carousel => {
+    const dotsContainer = document.querySelector(carousel.getAttribute('data-dots-target'));
+    if (!dotsContainer) return;
+
+    const items = carousel.querySelectorAll('.carousel-card');
+    dotsContainer.innerHTML = '';
+
+    // Create pagination dots
+    items.forEach((_, idx) => {
+      const dot = document.createElement('button');
+      dot.className = `carousel-dot ${idx === 0 ? 'is-active' : ''}`;
+      dot.setAttribute('aria-label', `Xem trang ${idx + 1}`);
+      dot.addEventListener('click', () => {
+        const targetItem = items[idx];
+        if (targetItem) {
+          carousel.scrollTo({
+            left: targetItem.offsetLeft - 16,
+            behavior: 'smooth'
+          });
+        }
+      });
+      dotsContainer.appendChild(dot);
+    });
+
+    const dots = dotsContainer.querySelectorAll('.carousel-dot');
+
+    // Update active dot on scroll
+    carousel.addEventListener('scroll', () => {
+      const scrollPos = carousel.scrollLeft;
+      const cardWidth = items[0] ? items[0].offsetWidth + 16 : 280;
+      const activeIdx = Math.round(scrollPos / cardWidth);
+
+      dots.forEach((dot, idx) => {
+        if (idx === activeIdx) {
+          dot.classList.add('is-active');
+        } else {
+          dot.classList.remove('is-active');
+        }
+      });
+    }, { passive: true });
+  });
+}
+
+/* ==========================================================================
+   MODULE 9: NUMERICAL STAT COUNTERS
+   Animates numeric values (e.g. 5+ provinces); respects placeholders ('--')
+   ========================================================================== */
+function initCounters() {
+  const counters = document.querySelectorAll('.stat-counter');
+  if (!counters.length) return;
+
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const counter = entry.target;
+        const targetValue = parseInt(counter.getAttribute('data-target'), 10);
+
+        // If target is not numeric (e.g. placeholder '--'), skip
+        if (isNaN(targetValue)) {
+          obs.unobserve(counter);
+          return;
+        }
+
+        const duration = 1600; // ms
+        const startTime = performance.now();
+
+        const updateCount = (currentTime) => {
+          const elapsed = currentTime - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          // Ease out expo
+          const easeOut = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+          const current = Math.floor(easeOut * targetValue);
+
+          counter.textContent = current.toLocaleString('vi-VN') + (counter.getAttribute('data-suffix') || '');
+
+          if (progress < 1) {
+            requestAnimationFrame(updateCount);
+          } else {
+            counter.textContent = targetValue.toLocaleString('vi-VN') + (counter.getAttribute('data-suffix') || '');
+          }
+        };
+
+        requestAnimationFrame(updateCount);
+        obs.unobserve(counter);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  counters.forEach(c => observer.observe(c));
+}
+
+/* ==========================================================================
+   MODULE 10: INTERACTIVE WESTERN REGION MAP (SIGNATURE ELEMENT 4)
+   Stylized network map connecting Central An Giang to provincial hubs
+   ========================================================================== */
+function initRegionMap() {
+  const nodes = document.querySelectorAll('.map-province-node');
+  const panel = document.getElementById('map-info-panel');
+  const panelTitle = document.getElementById('map-panel-title');
+  const panelStatus = document.getElementById('map-panel-status');
+  const panelNote = document.getElementById('map-panel-note');
+  const panelQuoteBtn = document.getElementById('map-panel-quote-btn');
+
+  if (!nodes.length || !panel) return;
+
+  const provinceData = {
+    'An Giang': {
+      title: 'Tỉnh An Giang (Xưởng Sản Xuất Trung Tâm)',
+      status: 'Xưởng sản xuất chính tại An Giang',
+      note: 'Giao hàng hỏa tốc trong ngày, trực tiếp khảo sát và thi công mọi công trình tại Long Xuyên, Châu Đốc, Tri Tôn, Thoại Sơn...',
+      prefill: 'An Giang'
+    },
+    'Rạch Giá': {
+      title: 'TP. Rạch Giá (Khu vực Kiên Giang)',
+      status: 'Dự án tại đây: [Đang cập nhật]',
+      note: 'Tuyến vận chuyển trực tiếp kết nối An Giang – Rạch Giá. Cung cấp nhanh ống gió cho nhà hàng, khách sạn, nhà xưởng ven biển.',
+      prefill: 'An Giang' // thuộc thị trường An Giang mở rộng
+    },
+    'Phú Quốc': {
+      title: 'Đảo Phú Quốc (Khu vực Kiên Giang)',
+      status: 'Dự án tại đây: [Đang cập nhật]',
+      note: 'Đóng gói kiện hàng chống va đập tiêu chuẩn vận chuyển tàu biển. Đáp ứng vật tư inox/tôn mạ kẽm cho resort & khách sạn.',
+      prefill: 'An Giang'
+    },
+    'Cần Thơ': {
+      title: 'TP. Cần Thơ (Trung tâm Miền Tây)',
+      status: 'Dự án tại đây: [Đang cập nhật]',
+      note: 'Tuyến Quốc lộ 91 thông suốt, giao hàng trong 2–3 giờ. Đội thợ cơ động sẵn sàng có mặt tại công trình.',
+      prefill: 'Cần Thơ'
+    },
+    'Đồng Tháp': {
+      title: 'Tỉnh Đồng Tháp (Sa Đéc, Cao Lãnh)',
+      status: 'Dự án tại đây: [Đang cập nhật]',
+      note: 'Kết nối qua phà/cầu Vàm Cống & Cao Lãnh thuận tiện. Phù hợp các nhà máy chế biến nông thủy sản, kho lạnh.',
+      prefill: 'Đồng Tháp'
+    },
+    'Vĩnh Long': {
+      title: 'Tỉnh Vĩnh Long',
+      status: 'Dự án tại đây: [Đang cập nhật]',
+      note: 'Cung cấp ống gió công nghiệp cho các khu công nghiệp Hòa Phú, Bình Minh và các công trình dân dụng cao tầng.',
+      prefill: 'Vĩnh Long'
+    },
+    'Cà Mau': {
+      title: 'Tỉnh Cà Mau',
+      status: 'Dự án tại đây: [Đang cập nhật]',
+      note: 'Hỗ trợ xe tải chở hàng khối lượng lớn tận công trình. Chuyên dụng ống gió bảo ôn chống đọng sương kho lạnh thủy hải sản.',
+      prefill: 'Cà Mau'
+    }
+  };
+
+  const selectProvince = (provName) => {
+    const data = provinceData[provName];
+    if (!data) return;
+
+    // Highlight node
+    nodes.forEach(n => {
+      if (n.getAttribute('data-province') === provName) {
+        n.classList.add('is-active');
+        n.setAttribute('aria-pressed', 'true');
+      } else {
+        n.classList.remove('is-active');
+        n.setAttribute('aria-pressed', 'false');
+      }
+    });
+
+    // Update panel
+    if (panelTitle) panelTitle.textContent = data.title;
+    if (panelStatus) panelStatus.textContent = data.status;
+    if (panelNote) panelNote.textContent = data.note;
+    if (panelQuoteBtn) {
+      panelQuoteBtn.textContent = `Báo giá cho công trình tại ${provName}`;
+      panelQuoteBtn.onclick = () => {
+        window.prefillQuote({ province: data.prefill });
+      };
+    }
+
+    panel.classList.add('ring-2', 'ring-ocean/30');
+    setTimeout(() => panel.classList.remove('ring-2', 'ring-ocean/30'), 500);
+  };
+
+  nodes.forEach(node => {
+    const prov = node.getAttribute('data-province');
+    // Support click, hover (mouseenter), and keyboard
+    node.addEventListener('click', () => selectProvince(prov));
+    node.addEventListener('mouseenter', () => selectProvince(prov));
+    node.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        selectProvince(prov);
+      }
+    });
+  });
+
+  const hub = document.querySelector('.map-central-hub');
+  if (hub) {
+    hub.addEventListener('click', () => selectProvince('An Giang'));
+    hub.addEventListener('mouseenter', () => selectProvince('An Giang'));
+    hub.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        selectProvince('An Giang');
+      }
+    });
+  }
+}
+
+/* ==========================================================================
+   MODULE 11: 30-SECOND QUICK QUOTE FORM (SIGNATURE ELEMENT 5)
+   Multi-step form wizard with progress bar, validation, Zalo copy & submit
+   ========================================================================== */
+function initQuoteForm() {
+  const form = document.getElementById('quick-quote-form');
+  if (!form) return;
+
+  const successState = document.getElementById('quote-success-state');
+  const btnSendZalo = document.getElementById('btn-send-zalo');
+  const btnSubmitDirect = document.getElementById('btn-submit-quote');
+  const btnReset = document.getElementById('btn-reset-quote');
+
+  const chips = document.querySelectorAll('.chip-select-btn');
+  const provinceSelect = document.getElementById('quote-province');
+  const volumeInput = document.getElementById('quote-volume');
+  const notesInput = document.getElementById('quote-notes');
+  const fileInput = document.getElementById('quote-file');
+  const fileNameDisplay = document.getElementById('quote-file-name');
+  const nameInput = document.getElementById('quote-name');
+  const phoneInput = document.getElementById('quote-phone');
+  const companyInput = document.getElementById('quote-company');
+
+  // Toggle selection on product chips
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      chip.classList.toggle('is-selected');
+      const errorMsg = document.getElementById('step1-error');
+      if (errorMsg) errorMsg.style.display = 'none';
+    });
+  });
+
+  // Display chosen filename
+  if (fileInput && fileNameDisplay) {
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files.length > 0) {
+        fileNameDisplay.textContent = `📎 Đã chọn: ${fileInput.files[0].name}`;
+        fileNameDisplay.classList.remove('hidden');
+      } else {
+        fileNameDisplay.classList.add('hidden');
+      }
+    });
+  }
+
+  // Phone Validation helper for Vietnam: 10 digits starting with 0
+  const validatePhone = (val) => {
+    const clean = val.replace(/\s+/g, '');
+    const regex = /^0\d{9}$/;
+    return regex.test(clean);
+  };
+
+  // Comprehensive Form Validation for Single-Step Form
+  const validateForm = () => {
+    let isValid = true;
+    let firstErrorField = null;
+
+    // Validate Name
+    if (nameInput) {
+      if (!nameInput.value.trim()) {
+        nameInput.classList.add('is-invalid');
+        nameInput.setAttribute('aria-invalid', 'true');
+        isValid = false;
+        if (!firstErrorField) firstErrorField = nameInput;
+      } else {
+        nameInput.classList.remove('is-invalid');
+        nameInput.removeAttribute('aria-invalid');
+      }
+    }
+
+    // Validate Phone
+    if (phoneInput) {
+      if (!phoneInput.value.trim() || !validatePhone(phoneInput.value)) {
+        phoneInput.classList.add('is-invalid');
+        phoneInput.setAttribute('aria-invalid', 'true');
+        isValid = false;
+        if (!firstErrorField) firstErrorField = phoneInput;
+      } else {
+        phoneInput.classList.remove('is-invalid');
+        phoneInput.removeAttribute('aria-invalid');
+      }
+    }
+
+    if (firstErrorField) {
+      firstErrorField.focus();
+    }
+
+    return isValid;
+  };
+
+  // Collect form summary
+  const getFormData = () => {
+    return {
+      products: (volumeInput && volumeInput.value.trim()) ? volumeInput.value.trim() : 'Hệ thống ống gió & Phụ kiện HVAC',
+      province: provinceSelect ? provinceSelect.value : 'An Giang',
+      volume: volumeInput ? volumeInput.value.trim() : '',
+      notes: notesInput ? notesInput.value.trim() : '',
+      fileName: fileInput && fileInput.files.length > 0 ? fileInput.files[0].name : '',
+      name: nameInput ? nameInput.value.trim() : '',
+      phone: phoneInput ? phoneInput.value.trim() : '',
+      company: companyInput ? companyInput.value.trim() : ''
+    };
+  };
+
+  // Action 1: Send via Zalo
+  if (btnSendZalo) {
+    btnSendZalo.addEventListener('click', () => {
+      if (!validateForm()) return;
+
+      const data = getFormData();
+      const messageText = 
+`KÍNH GỬI PHÚC THỊNH KG - YÊU CẦU BÁO GIÁ
+------------------------------------
+• Sản phẩm cần: ${data.products}
+• Tỉnh/Công trình: ${data.province}
+• Khối lượng/Kích thước: ${data.volume || 'Theo bản vẽ'}
+• Ghi chú: ${data.notes || 'Không'}
+${data.fileName ? '• File bản vẽ đính kèm: ' + data.fileName : ''}
+• Người liên hệ: ${data.name}
+• Số điện thoại: ${data.phone}
+------------------------------------
+(Yêu cầu gửi từ website phucthinhkg)`;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(messageText).then(() => {
+          showToast('Đã sao chép nội dung báo giá! Đang mở Zalo Phúc Thịnh KG...');
+        }).catch(() => {
+          showToast('Đang chuyển hướng tới Zalo Phúc Thịnh KG...');
+        });
+      } else {
+        showToast('Đang mở Zalo Phúc Thịnh KG...');
+      }
+
+      setTimeout(() => {
+        window.open('https://zalo.me/0903995595', '_blank');
+      }, 700);
+    });
+  }
+
+  // Action 2: Direct Submit (Show Success State in Form)
+  if (btnSubmitDirect) {
+    btnSubmitDirect.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (!validateForm()) return;
+
+      const data = getFormData();
+      console.log('--- DỮ LIỆU YÊU CẦU BÁO GIÁ PHÚC THỊNH KG ---', data);
+
+      const successClientName = document.getElementById('success-client-name');
+      const successClientPhone = document.getElementById('success-client-phone');
+      if (successClientName) successClientName.textContent = data.name;
+      if (successClientPhone) successClientPhone.textContent = data.phone;
+
+      // Hide form input fields, show success state
+      Array.from(form.children).forEach(child => {
+        if (child.id !== 'quote-success-state') {
+          child.style.display = 'none';
+        }
+      });
+
+      if (successState) {
+        successState.classList.remove('hidden');
+        successState.style.display = 'block';
+      }
+
+      showToast('Yêu cầu báo giá đã gửi thành công!');
+    });
+  }
+
+  // Reset form
+  if (btnReset) {
+    btnReset.addEventListener('click', () => {
+      form.reset();
+      if (fileNameDisplay) fileNameDisplay.classList.add('hidden');
+
+      if (successState) {
+        successState.classList.add('hidden');
+        successState.style.display = 'none';
+      }
+
+      Array.from(form.children).forEach(child => {
+        if (child.id !== 'quote-success-state') {
+          child.style.display = '';
+        }
+      });
+    });
+  }
+
+  // Expose Global Prefill API
+  window.prefillQuote = function({ product, province }) {
+    // If in success state, reset first
+    if (successState && !successState.classList.contains('hidden')) {
+      if (btnReset) btnReset.click();
+    }
+
+    // Prefill product name directly into Volume/Product input
+    if (product && volumeInput) {
+      volumeInput.value = product;
+    }
+
+    // Select matching province if supplied
+    if (province && provinceSelect) {
+      for (let i = 0; i < provinceSelect.options.length; i++) {
+        if (provinceSelect.options[i].text.includes(province) || provinceSelect.options[i].value === province) {
+          provinceSelect.selectedIndex = i;
+          break;
+        }
+      }
+    }
+
+    // Smooth scroll to quote section
+    const quoteSection = document.getElementById('bao-gia');
+    if (quoteSection) {
+      const headerOffset = window.innerWidth >= 1024 ? 80 : 64;
+      const elementPosition = quoteSection.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth'
+      });
+      const selectedItemText = product ? `sản phẩm "${product}"` : `khu vực "${province}"`;
+      showToast(`Đã tự động chọn ${selectedItemText} vào biểu mẫu báo giá!`);
+    }
+  };
+}
+
+/* ==========================================================================
+   MODULE 12: FLOATING UI & GLOBAL TOAST
+   Scroll progress indicator, Back to Top button, and toast message queue
+   ========================================================================== */
+function initFloatingUI() {
+  const progressBar = document.getElementById('scroll-progress-bar');
+  const backToTopBtn = document.getElementById('back-to-top-btn');
+
+  const onScroll = () => {
+    const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+    if (totalHeight > 0 && progressBar) {
+      const progress = (window.scrollY / totalHeight) * 100;
+      progressBar.style.width = `${progress}%`;
+    }
+
+    if (backToTopBtn) {
+      if (window.scrollY > 350) {
+        backToTopBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+        backToTopBtn.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
+      } else {
+        backToTopBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+        backToTopBtn.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+      }
+    }
+  };
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  if (backToTopBtn) {
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+}
+
+/* ==========================================================================
+   MODULE 13: 3D CATALOG MOCKUP INTERACTION & TOAST NOTIFICATION
+   ========================================================================== */
+function initCatalogMockup() {
+  const downloadPdfBtn = document.getElementById('btn-download-catalog-pdf');
+  if (downloadPdfBtn) {
+    downloadPdfBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      // Show required notification
+      showToast('Hồ sơ năng lực đang được cập nhật. Vui lòng liên hệ Zalo để nhận bản thảo!');
+    });
+  }
+}
+
+/**
+ * Global Toast Notification Utility
+ * @param {string} message Text to display
+ */
+function showToast(message) {
+  let toast = document.getElementById('global-toast');
+  let toastMsg = document.getElementById('global-toast-message');
+
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'global-toast';
+    toast.className = 'glass-dark text-white text-sm px-5 py-3 rounded-full flex items-center gap-3 shadow-2xl';
+    toast.setAttribute('role', 'status');
+    toast.setAttribute('aria-live', 'polite');
+    toast.innerHTML = `
+      <span class="w-2.5 h-2.5 rounded-full bg-aqua animate-ping"></span>
+      <span id="global-toast-message"></span>
+    `;
+    document.body.appendChild(toast);
+    toastMsg = document.getElementById('global-toast-message');
+  }
+
+  if (toastMsg) toastMsg.textContent = message;
+
+  toast.classList.add('show');
+
+  // Clear previous timer if exists
+  if (window.toastTimer) clearTimeout(window.toastTimer);
+
+  window.toastTimer = setTimeout(() => {
+    toast.classList.remove('show');
+  }, 3200);
+}
