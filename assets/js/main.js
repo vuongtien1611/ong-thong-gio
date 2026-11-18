@@ -11,6 +11,39 @@ const PAGE = document.body.dataset.page || 'home';
 const SECTION = document.body.dataset.section || 'home';
 const HEADER_MODE = document.body.dataset.header || (PAGE === 'home' ? 'transparent' : 'solid');
 
+// Master Site Data Dictionary
+const SITE = {
+  company: {
+    name: 'CÔNG TY TNHH PHÚC THỊNH KG',
+    brand: 'Xưởng sản xuất ống gió An Giang',
+    hotline: '0903 995 595',
+    hotlineTel: '0903995595',
+    zaloUrl: 'https://zalo.me/0903995595',
+    email: 'chờ xác nhận',
+    factoryAddress: 'Chờ xác nhận - An Giang'
+  },
+  products: [
+    { slug: 'ong-gio-vuong', name: 'Ống gió vuông bích TDC' },
+    { slug: 'ong-gio-tron', name: 'Ống gió tròn xoắn' },
+    { slug: 'ong-gio-ton', name: 'Ống gió tôn tráng kẽm' },
+    { slug: 'ong-gio-cach-nhiet', name: 'Ống gió dán cách nhiệt' },
+    { slug: 'ong-gio-chong-chay', name: 'Ống gió chống cháy EI' },
+    { slug: 'ong-gio-mem', name: 'Ống gió mềm nhôm' },
+    { slug: 'van-gio', name: 'Van gió cơ điện VCD, FD' },
+    { slug: 'mieng-gio', name: 'Miệng gió nhôm khuếch tán' },
+    { slug: 'mang-cap', name: 'Máng cáp & thang cáp' }
+  ],
+  services: [
+    { slug: 'ong-gio-dieu-hoa', name: 'Thi công ống gió điều hòa trung tâm' },
+    { slug: 'thong-gio-hut-khoi', name: 'Hệ thống thông gió & hút khói nhà xưởng' },
+    { slug: 'chong-chay-tao-ap', name: 'Chống cháy tạo áp cầu thang thoát hiểm' },
+    { slug: 'ong-gio-kho-lanh', name: 'Ống gió kho lạnh & chế biến thủy hải sản' },
+    { slug: 'bao-tri-cai-tao', name: 'Bảo trì, cải tạo & cân chỉnh TAB hệ thống' }
+  ],
+  provinces: ['An Giang', 'Cần Thơ', 'Đồng Tháp', 'Vĩnh Long', 'Cà Mau', 'Rạch Giá', 'Phú Quốc']
+};
+
+
 document.addEventListener('DOMContentLoaded', () => {
   // Initialize all modules in designated order
   initHeader();
@@ -136,11 +169,31 @@ function initDropdowns() {
     const menu = wrapper.querySelector('.dropdown-menu-panel');
     if (!toggle || !menu) return;
 
+    const openMenu = () => {
+      menu.classList.remove('is-closed');
+      menu.classList.add('is-open');
+      toggle.setAttribute('aria-expanded', 'true');
+    };
+
+    const closeMenu = () => {
+      menu.classList.remove('is-open');
+      menu.classList.add('is-closed');
+      toggle.setAttribute('aria-expanded', 'false');
+    };
+
+    wrapper.addEventListener('mouseenter', () => {
+      menu.classList.remove('is-closed');
+    });
+
     toggle.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
+        openMenu();
         const firstLink = menu.querySelector('a');
         if (firstLink) firstLink.focus();
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        closeMenu();
       }
     });
 
@@ -157,7 +210,15 @@ function initDropdowns() {
         items[prevIndex].focus();
       } else if (e.key === 'Escape') {
         e.preventDefault();
+        closeMenu();
         toggle.focus();
+      }
+    });
+
+    // Close on click outside
+    document.addEventListener('click', (e) => {
+      if (!wrapper.contains(e.target)) {
+        closeMenu();
       }
     });
   });
@@ -1019,13 +1080,13 @@ function initRegionMap() {
       prefill: 'An Giang'
     },
     'Rạch Giá': {
-      title: 'TP. Rạch Giá (Khu vực Kiên Giang)',
+      title: 'TP. Rạch Giá (Khu vực Rạch Giá / Phú Quốc - An Giang)',
       status: 'Dự án tại đây: [Đang cập nhật]',
       note: 'Tuyến vận chuyển trực tiếp kết nối An Giang – Rạch Giá. Cung cấp nhanh ống gió cho nhà hàng, khách sạn, nhà xưởng ven biển.',
       prefill: 'An Giang' // thuộc thị trường An Giang mở rộng
     },
     'Phú Quốc': {
-      title: 'Đảo Phú Quốc (Khu vực Kiên Giang)',
+      title: 'Đảo Phú Quốc (Khu vực Rạch Giá / Phú Quốc - An Giang)',
       status: 'Dự án tại đây: [Đang cập nhật]',
       note: 'Đóng gói kiện hàng chống va đập tiêu chuẩn vận chuyển tàu biển. Đáp ứng vật tư inox/tôn mạ kẽm cho resort & khách sạn.',
       prefill: 'An Giang'
@@ -1115,6 +1176,26 @@ function initRegionMap() {
 // Expose Global Prefill API
 window.prefillQuote = function({ product, service, province } = {}) {
   const chosen = product || service || '';
+  // Slug to Title normalizer
+  const slugMap = {
+    'van-gio': 'Van gió cơ điện VCD, FD',
+    'ong-gio-vuong': 'Ống gió vuông bích TDC',
+    'ong-gio-tron': 'Ống gió tròn xoắn',
+    'ong-gio-ton': 'Ống gió tôn tráng kẽm',
+    'ong-gio-cach-nhiet': 'Ống gió dán cách nhiệt',
+    'ong-gio-chong-chay': 'Ống gió chống cháy EI',
+    'ong-gio-mem': 'Ống gió mềm nhôm',
+    'mieng-gio': 'Miệng gió nhôm khuếch tán',
+    'mang-cap': 'Máng cáp & thang cáp',
+    'can-tho': 'Cần Thơ',
+    'an-giang': 'An Giang',
+    'dong-thap': 'Đồng Tháp',
+    'vinh-long': 'Vĩnh Long',
+    'ca-mau': 'Cà Mau',
+    'kien-giang': 'Kiên Giang'
+  };
+  const normalizedChosen = slugMap[chosen.toLowerCase()] || chosen;
+  const normalizedProvince = slugMap[(province || '').toLowerCase()] || province;
   const form = document.getElementById('quick-quote-form');
   const quoteSection = document.getElementById('bao-gia');
 
@@ -1139,13 +1220,13 @@ window.prefillQuote = function({ product, service, province } = {}) {
 
   // Prefill product name directly into Volume/Product input
   if (chosen && volumeInput) {
-    volumeInput.value = chosen;
+    volumeInput.value = normalizedChosen;
   }
 
   // Select matching province if supplied
   if (province && provinceSelect) {
     for (let i = 0; i < provinceSelect.options.length; i++) {
-      if (provinceSelect.options[i].text.includes(province) || provinceSelect.options[i].value === province) {
+      if (provinceSelect.options[i].text.toLowerCase().includes(normalizedProvince.toLowerCase()) || provinceSelect.options[i].value.toLowerCase().includes(normalizedProvince.toLowerCase())) {
         provinceSelect.selectedIndex = i;
         break;
       }

@@ -1,0 +1,77 @@
+{
+  "test_768px": {
+    "total_pages": 27,
+    "passed": 27,
+    "failed": 0,
+    "failures": [],
+    "header_mobile_toggle_visible_at_768": true
+  },
+  "subpath_crawl": {
+    "total_pages_checked": 27,
+    "total_assets_checked": 296,
+    "broken_count": 0,
+    "broken_details": []
+  },
+  "test_404_subpath": {
+    "lvl1": {
+      "url": "http://127.0.0.1:8101/phuc-thinh-kg/khong-co/",
+      "base_href": "/phuc-thinh-kg/",
+      "css_loaded": true,
+      "logo_loaded": true
+    },
+    "lvl2": {
+      "url": "http://127.0.0.1:8101/phuc-thinh-kg/san-pham/khong-co/",
+      "base_href": "/phuc-thinh-kg/",
+      "css_loaded": true,
+      "logo_loaded": true
+    }
+  },
+  "keyboard_nav": {
+    "san_pham": {
+      "name": "Sản phẩm",
+      "open_on_enter": true,
+      "navigate_down": true,
+      "close_and_refocus_on_esc": true
+    },
+    "thi_cong": {
+      "name": "Thi công",
+      "open_on_enter": true,
+      "navigate_down": true,
+      "close_and_refocus_on_esc": true
+    }
+  },
+  "quote_flows": {
+    "flow_a1_button_click": {
+      "start": "san-pham/van-gio/index.html",
+      "target_url": "http://127.0.0.1:8102/lien-he/?sp=Van+gi%C3%B3+c%C6%A1+%C4%91i%E1%BB%87n+VCD%2C+FD#bao-gia",
+      "volume_value": "Van gió cơ điện VCD, FD",
+      "scroll_y": 286,
+      "section_rect_top": 95
+    },
+    "flow_a2_slug_url": {
+      "target_url": "http://127.0.0.1:8102/lien-he/?sp=van-gio#bao-gia",
+      "volume_value": "Van gió cơ điện VCD, FD",
+      "scroll_y": 286,
+      "section_rect_top": 95
+    },
+    "flow_b_home_params": {
+      "url": "index.html?sp=van-gio&tinh=can-tho#bao-gia",
+      "volume_value": "Van gió cơ điện VCD, FD",
+      "province_value": "Cần Thơ",
+      "scroll_y": 4112,
+      "section_rect_top": 3518.875
+    }
+  },
+  "screenshots": [
+    "home-375px.png",
+    "home-1440px.png",
+    "gioi-thieu-375px.png",
+    "gioi-thieu-1440px.png",
+    "sp-ong-gio-vuong-375px.png",
+    "sp-ong-gio-vuong-1440px.png",
+    "lien-he-375px.png",
+    "lien-he-1440px.png",
+    "404-375px.png",
+    "404-1440px.png"
+  ]
+}

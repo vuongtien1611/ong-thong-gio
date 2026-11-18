@@ -82,3 +82,4 @@ console.log(`\nScaffolding complete: Created ${createdCount} pages, ${existingCo
 // 3. Trigger sync-layout.mjs to populate headers, footers, meta and breadcrumbs
 console.log('\nRunning sync-layout.mjs...');
 execSync('node tools/sync-layout.mjs', { cwd: ROOT_DIR, stdio: 'inherit' });
+

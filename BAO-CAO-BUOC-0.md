@@ -121,3 +121,4 @@ f6340c5 buoc0: T3 – tach cau hinh tailwind dung chung
 ## 5. SẴN SÀNG CHO BƯỚC TIẾP THEO
 
 Toàn bộ khung sườn, menu, header/footer, đường dẫn tương đối, script đồng bộ layout và cấu hình deploy đã hoàn thiện vững chắc. Khi chuyển sang giai đoạn viết nội dung chi tiết cho từng trang con (Giới thiệu, 9 sản phẩm, 5 dịch vụ thi công, Năng lực xưởng, Dự án, Tin tức), lập trình viên chỉ cần thay thế phần ruột bên trong thẻ `<main id="main-content">` của từng trang mà không sợ bị vỡ layout hoặc xung đột hệ thống.
+

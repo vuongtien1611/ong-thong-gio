@@ -23,3 +23,4 @@ tailwind.config = {
     }
   }
 };
+

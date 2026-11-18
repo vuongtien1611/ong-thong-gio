@@ -46,3 +46,4 @@ node tools/scaffold.mjs
 - Quét danh sách 26 trang trong `routes.json`.
 - Tự động tạo thư mục và file `index.html` nếu chưa có trên đĩa dựa trên mẫu `templates/page-shell.html`.
 - Gọi hàm đồng bộ layout sau khi tạo xong.
+

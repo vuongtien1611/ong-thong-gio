@@ -5,12 +5,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- Dynamic Base URL resolver for GitHub Pages & Netlify subpaths -->
+    <!-- Dynamic Base URL resolver for GitHub Pages, Netlify & local subpaths -->
   <script>
     (function () {
-      var segments = window.location.pathname.split('/').filter(Boolean);
+      var path = window.location.pathname;
+      var segments = path.split('/').filter(Boolean);
       var isGitHubPages = window.location.hostname.endsWith('github.io');
-      var basePath = isGitHubPages && segments.length > 0 ? '/' + segments[0] + '/' : '/';
+      var isSubpath = isGitHubPages || (segments.length > 0 && (segments[0] === 'phuc-thinh-kg' || segments[0] === 'test01'));
+      var basePath = (isSubpath && segments.length > 0) ? '/' + segments[0] + '/' : '/';
       var baseEl = document.createElement('base');
       baseEl.href = basePath;
       document.head.prepend(baseEl);
@@ -128,3 +130,4 @@
 </body>
 
 </html>
+

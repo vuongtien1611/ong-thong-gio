@@ -1,69 +1,62 @@
-# BẢNG KHO HÀNG MỤC CHỜ KHÁCH HÀNG XÁC NHẬN (PHÚC THỊNH KG)
+# BẢNG KHO HÀNG MỤC CHỜ KHÁCH HÀNG XÁC NHẬN (CÔNG TY TNHH PHÚC THỊNH KG)
 
 > **Dự án:** Website Đa Trang CÔNG TY TNHH PHÚC THỊNH KG – Xưởng Sản Xuất Ống Gió An Giang  
 > **Hotline:** 0903 995 595 | **Zalo:** https://zalo.me/0903995595  
-> **Tài liệu tạo tại:** Bước 0 – Dựng khung đa trang  
+> **Tài liệu tạo tại:** Bước 0 – Dựng khung đa trang (Đã hoàn thiện & bổ sung toàn diện)  
 > **Trạng thái:** Chờ xác nhận từ Ban Giám Đốc / Kỹ sư phụ trách  
 
 ---
 
 ## 1. MỤC ĐÍCH & NGUYÊN TẮC XỬ LÝ
 
-Toàn bộ thông tin kỹ thuật ngành chung (quy cách tôn Z8 - Z18, bích TDC, tiêu chuẩn hút khói, ống mềm, van gió, miệng gió) đã được đội ngũ lập trình viên biên soạn chuẩn xác. 
+Toàn bộ thông tin kỹ thuật ngành chung (quy cách tôn mạ kẽm Z8 - Z18, bích TDC, tiêu chuẩn hút khói, ống mềm nhôm, van gió cơ điện, miệng gió khuếch tán) đã được đội ngũ lập trình viên biên soạn chuẩn xác theo tài liệu kỹ thuật MEP.
 
-Tuy nhiên, các **thông tin định danh doanh nghiệp**, **số liệu nội bộ**, **chứng chỉ pháp lý** và **dự án thực tế** hiện đang được gắn cờ `<!-- TODO: CHỜ KHÁCH XÁC NHẬN -->` hoặc để nhãn `[Đang cập nhật]`. Bảng dưới đây tổng hợp chi tiết từng hạng mục cần khách hàng cung cấp trước khi website chính thức bàn giao hoặc chạy quảng cáo.
+Tuy nhiên, các **thông tin định danh doanh nghiệp**, **số liệu nội bộ xưởng**, **chứng chỉ pháp lý**, **cam kết thương mại** và **hình ảnh/tên dự án thực tế** hiện đang được gắn comment `<!-- TODO: CHỜ KHÁCH XÁC NHẬN -->` hoặc để nhãn `[Đang cập nhật]`. Bảng dưới đây rà soát toàn bộ 27 file HTML và `main.js` để khách hàng kiểm tra và phản hồi số liệu chính xác.
 
 ---
 
-## 2. BẢNG TỔNG HỢP HẠNG MỤC CẦN XÁC NHẬN
+## 2. BẢNG TỔNG HỢP TOÀN BỘ HẠNG MỤC CẦN XÁC NHẬN
 
-| STT | Hạng mục | Vị trí (File & Section) | Nội dung hiện tại (Placeholder) | Đề xuất giải pháp / Câu hỏi gửi khách | Mức độ ưu tiên |
+| STT | Hạng mục | Vị trí (File & Section) | Nội dung hiện tại trên web (Nguyên văn) | Câu hỏi & Đề xuất giải pháp gửi khách | Mức độ ưu tiên |
 |:---:|:---|:---|:---|:---|:---:|
-| **1** | **Địa chỉ xưởng sản xuất chính thức** | `tools/partials/footer.html`, `index.html` (Schema & Footer), `lien-he/` | `[Đang cập nhật - An Giang]` | Cung cấp số nhà, đường, ấp/khóm, xã/phường, thị xã/thành phố tại An Giang để nhúng Google Maps chính xác. | **Cao** |
-| **2** | **Email nhận báo giá doanh nghiệp** | `tools/partials/footer.html`, `index.html` (#bao-gia, Footer), `lien-he/` | `[Đang cập nhật]` | Cung cấp email chính thức (ví dụ: `onggiophucthinhkg@gmail.com` hoặc `kinhdoanh@phucthinhkg.com`). | **Cao** |
-| **3** | **Mã số thuế & ĐKKD** | `gioi-thieu/`, `lien-he/`, Footer | Chưa hiển thị | Cung cấp Mã số thuế (MST), ngày cấp, nơi cấp của CÔNG TY TNHH PHÚC THỊNH KG để tăng uy tín pháp lý. | **Cao** |
-| **4** | **Số năm kinh nghiệm** | `index.html` (#top Hero Stats: `data-target="8"`) | `8+ Năm kinh nghiệm` | Xác nhận chính xác năm bắt đầu hoạt động của xưởng để hiển thị số năm chuẩn xác. | Trung bình |
-| **5** | **Số lượng công trình hoàn thành** | `index.html` (#top Hero Stats: `data-target="250"`) | `250+ Công trình hoàn thành` | Khách hàng xác nhận con số ước tính (ví dụ: 150+, 300+, 500+) để điều chỉnh con số tin cậy. | Trung bình |
-| **6** | **Diện tích nhà xưởng thực tế** | `index.html` (#nang-luc: `data-target="2500"`), `nang-luc-san-xuat/` | `2.500 m² Diện tích xưởng` | Xác nhận diện tích mặt bằng xưởng thật (m²) tại An Giang. | Trung bình |
-| **7** | **Số lượng & Danh mục máy móc** | `index.html` (#nang-luc: `data-target="15"`), `nang-luc-san-xuat/` | `15+ Máy (CNC Plasma, bẻ bích TDC...)` | Cung cấp danh sách các dòng máy đang có (Máy cắt Plasma CNC, máy bẻ bích TDC đúc liền, máy lốc tròn xoắn, máy chạy mí...). | Trung bình |
-| **8** | **Công suất sản xuất thực tế** | `index.html` (#nang-luc: `data-target="12000"`), `nang-luc-san-xuat/` | `12.000 m² / tháng` | Xác nhận sản lượng trung bình hàng tháng của xưởng (m² ống gió/tháng). | Trung bình |
-| **9** | **Quy mô nhân sự kỹ thuật & thợ** | `index.html` (#nang-luc: `data-target="35"`), `nang-luc-san-xuat/` | `35+ Kỹ sư & thợ cơ điện` | Xác nhận tổng số thợ gia công xưởng và đội ngũ thợ cơ động thi công công trình. | Trung bình |
-| **10** | **Tên & Hình ảnh dự án tiêu biểu thật** | `index.html` (#du-an: 4 thẻ), `du-an/`, `du-an/du-an-mau/` | Demo: Nhà máy chế biến TP, Tòa nhà Cần Thơ, Kho Kiên Giang, Resort Phú Quốc | Cung cấp 3–6 tên công trình thật đã cấp hàng / lắp đặt tại miền Tây kèm 1–2 hình ảnh chụp thực tế. | **Cao** |
-| **11** | **File Hồ sơ năng lực (Catalog PDF)** | `index.html` (#catalog-mockup), `nang-luc-san-xuat/` | Đang hiện Toast: "Hồ sơ đang cập nhật, vui lòng liên hệ Zalo" | Gửi file thiết kế Profile / Catalog PDF nếu có để nhúng nút tải trực tiếp cho các nhà thầu tải về. | Thấp |
-| **12** | **Chứng nhận kiểm định PCCC ống EI** | `san-pham/ong-gio-chong-chay/`, `tin-tuc/` | Đang viện dẫn QCVN 06:2022/BXD | Nếu xưởng đã có giấy chứng nhận mẫu đốt thử nghiệm đạt chuẩn EI30, EI60, EI120 của Cục PCCC thì cung cấp số hiệu/hình ảnh chụp. | **Cao** |
-| **13** | **Bảng giá gia công tham khảo** | `tin-tuc/bang-gia-ong-gio-tham-khao/` | Đang để mức tham khảo ngành chung | Xác nhận đơn giá trung bình (VNĐ/m²) hoặc giữ thông điệp "Báo giá theo bản vẽ dự toán thực tế". | Trung bình |
+| **1** | **Địa chỉ xưởng sản xuất chính thức** | `tools/partials/footer.html`, `index.html` (Schema & Footer), `lien-he/` | `[Đang cập nhật - An Giang]`, Schema: `"streetAddress": "Đang cập nhật"` | Cung cấp số nhà, đường, ấp/khóm, xã/phường, thị xã/thành phố tại An Giang để nhúng Google Maps và xác thực Schema SEO. | **Cao** |
+| **2** | **Email nhận báo giá doanh nghiệp** | `tools/partials/footer.html`, `index.html` (#bao-gia, Footer), `lien-he/` | `[Đang cập nhật]` | Cung cấp email chính thức nhận thông báo dự toán (ví dụ: `onggiophucthinhkg@gmail.com`). | **Cao** |
+| **3** | **Mã số thuế & Đăng ký kinh doanh** | `gioi-thieu/`, `lien-he/`, Footer | Chưa hiển thị mã số thuế | Cung cấp Mã số thuế (MST), ngày cấp, cơ quan cấp của CÔNG TY TNHH PHÚC THỊNH KG để đăng ký chân trang & Schema Organization. | **Cao** |
+| **4** | **Số năm kinh nghiệm** | `index.html` (#top Hero Stats) | `8+ Năm kinh nghiệm` (`data-target="8"`) | Xác nhận năm bắt đầu hoạt động của xưởng để hiển thị số năm kinh nghiệm thật. | Trung bình |
+| **5** | **Số lượng công trình hoàn thành** | `index.html` (#top Hero Stats) | `250+ Công trình hoàn thành` (`data-target="250"`) | Xác nhận con số ước tính (ví dụ: 150+, 250+, 500+) để tạo độ tin cậy chuẩn xác. | Trung bình |
+| **6** | **Tỷ lệ chuẩn xác bản vẽ** | `index.html` (#top Hero Stats) | `99.8% Chuẩn xác bản vẽ kỹ thuật` | Con số định vị năng lực gia công cơ khí. Khách hàng duyệt giữ nguyên hoặc điều chỉnh. | Thấp |
+| **7** | **Diện tích nhà xưởng thực tế** | `index.html` (#nang-luc), `nang-luc-san-xuat/` | `2.500 m² Diện tích xưởng` (`data-target="2500"`) | Xác nhận diện tích mặt bằng sản xuất thật tại An Giang (m²). | Trung bình |
+| **8** | **Số lượng & Dây chuyền máy CNC** | `index.html` (#nang-luc), `nang-luc-san-xuat/` | `15+ Máy Dây chuyền máy (CNC Plasma, bẻ bích TDC)` (`data-target="15"`) | Cung cấp danh mục máy móc chính (máy cắt Plasma CNC, máy bẻ bích TDC, máy lốc tròn xoắn, máy chạy mí...) và số lượng thực tế. | Trung bình |
+| **9** | **Công suất sản xuất / tháng** | `index.html` (#nang-luc), `nang-luc-san-xuat/` | `12.000 m² Công suất / tháng` (`data-target="12000"`) | Xác nhận sản lượng gia công tối đa trung bình mỗi tháng của xưởng (m²). | Trung bình |
+| **10** | **Quy mô đội ngũ kỹ thuật & thợ** | `index.html` (#nang-luc), `nang-luc-san-xuat/` | `35+ Thợ Đội ngũ kỹ thuật` (`data-target="35"`) | Xác nhận tổng số lượng kỹ sư thiết kế bản vẽ và thợ cơ khí trực tiếp làm việc tại xưởng/công trình. | Trung bình |
+| **11** | **Mức tiết kiệm chi phí trung gian** | `index.html` (#vi-sao), `gioi-thieu/` | `"tiết kiệm 15 - 20% chi phí vật tư đường ống gió"` | Xác nhận tuyên bố giá gốc tận xưởng tối ưu 15–20% chi phí trung gian so với các đại lý phân phối. | Trung bình |
+| **12** | **Bộ huy hiệu năng lực (#ho-so)** | `index.html` (#ho-so) | `"Chứng nhận ISO 9001"`, `"Tiêu chuẩn TCVN"`, `"Thử nghiệm PCCC"` | Nếu xưởng đã có chứng chỉ ISO 9001 hoặc biên bản thí nghiệm PCCC chính thức, cung cấp bản scan. Nếu chưa có, sẽ điều chỉnh thành "Quy trình kiểm soát chất lượng ISO" và "Tiêu chuẩn cơ sở TCVN". | **Cao** |
+| **13** | **Cam kết thời gian & Tiến độ giao hàng** | `index.html` (#du-an Region Map), `assets/js/main.js` (`provinceData`) | `"Giao hàng hỏa tốc trong ngày"`, `"giao hàng trong 2–3 giờ"`, `"tiến độ 24h–48h"` | Khách hàng chốt cam kết thời gian giao hàng thực tế cho từng tuyến tỉnh (An Giang: trong ngày; Cần Thơ: 2–4h; Cà Mau: 24h...). | Trung bình |
+| **14** | **Thương hiệu tôn nguyên liệu đang dùng** | `san-pham/`, `tin-tuc/`, `CHO-XAC-NHAN.md` | Hiện chỉ ghi chung `"Tôn mạ kẽm Z8 - Z18"` | Khách hàng xác nhận xưởng dùng phôi tôn của hãng nào (Hoa Sen, Đông Á, Nam Kim, Phương Nam...) để bổ sung logo tăng độ uy tín vật liệu. | Thấp |
+| **15** | **Tên KCN trong ghi chú vùng phục vụ** | `assets/js/main.js` (`provinceData` Vĩnh Long) | `"các khu công nghiệp Hòa Phú, Bình Minh"` | Khách hàng xác nhận có từng cấp hàng cho KCN Hòa Phú, Bình Minh hay công trình nào khác tại Vĩnh Long không. | Thấp |
+| **16** | **Tên 4 công trình tiêu biểu trên trang chủ** | `index.html` (#du-an: 4 thẻ) | Demo: Nhà máy Chế biến Thực phẩm (An Giang), Tòa nhà VP Cần Thơ, Kho Kiên Giang, Resort Phú Quốc | Cung cấp tên 4 dự án thật (ví dụ: Bệnh viện Đa khoa..., Nhà máy chế biến thủy sản Minh Phú...) kèm hình ảnh chụp thực tế tại công trình. | **Cao** |
+| **17** | **Nội dung trang chi tiết dự án mẫu** | `du-an/du-an-mau/index.html` | `"Dự án Nhà máy Chế biến Thực phẩm"` | Cung cấp 1 dự án mẫu hoàn chỉnh (chủ đầu tư, quy mô diện tích, khối lượng ống gió m², hệ thống điều hòa/hút khói đã lắp đặt) để dựng trang Portfolio mẫu. | **Cao** |
+| **18** | **File Hồ sơ năng lực (Catalog PDF)** | `index.html` (#ho-so), `nang-luc-san-xuat/` | Đang hiện Toast: `"Hồ sơ năng lực đang được cập nhật..."` | Cung cấp file Profile/Catalog PDF nếu có để nhúng link tải trực tiếp. | Thấp |
+| **19** | **Chứng nhận kiểm định PCCC ống gió EI** | `san-pham/ong-gio-chong-chay/`, `tin-tuc/` | Đang trích dẫn theo QCVN 06:2022/BXD | Cung cấp số hiệu kết quả thử nghiệm đốt mẫu chịu lửa (EI 30, EI 45, EI 60, EI 120) nếu xưởng đã thực hiện tại Viện IBST/Cục PCCC. | **Cao** |
+| **20** | **Bảng giá gia công tham khảo** | `tin-tuc/bang-gia-ong-gio-tham-khao/` | Mức giá tham khảo ngành tôn mạ kẽm 0.58mm - 1.15mm | Khách hàng xác nhận có công khai đơn giá ước tính theo m² tôn không, hay giữ định hướng "Báo giá theo bóc tách bản vẽ kỹ thuật". | Trung bình |
 
 ---
 
-## 3. CHI TIẾT TỪNG NHÓM HẠNG MỤC
+## 3. CẬP NHẬT ĐỒNG BỘ ĐỊA BÀN KIÊN GIANG (T9.5)
 
-### Nhóm 1: Thông tin pháp lý & Liên hệ
-- **Vấn đề hiện tại:** Trụ sở xưởng chỉ ghi chung chung `An Giang`. Email liên hệ đang để `[Đang cập nhật]`.
-- **Đề xuất:** Cung cấp thông tin đăng ký kinh doanh chính xác.
-  - Tên đầy đủ: CÔNG TY TNHH PHÚC THỊNH KG
-  - Địa chỉ xưởng: ...
-  - Văn phòng giao dịch (nếu có): ...
-  - Mã số doanh nghiệp: ...
-  - Email kinh doanh: ...
-
-### Nhóm 2: Năng lực xưởng & Thiết bị gia công
-- **Vấn đề hiện tại:** Các con số (2.500m², 15+ máy, 12.000m²/tháng, 35+ thợ) là số liệu ước tính để hiển thị giao diện.
-- **Đề xuất:** Khách hàng chốt thông số thực tế để khi đối tác cơ điện lớn (nhà thầu Coteccons, Ricons, Vingroup...) khảo sát hồ sơ sẽ hoàn toàn trùng khớp và tăng độ tin cậy.
-
-### Nhóm 3: Tiêu chuẩn chống cháy EI & Vật liệu
-- **Vấn đề hiện tại:** Hiện tại trang sản phẩm ống gió chống cháy EI đang mô tả theo chuẩn quy định QCVN 06:2022/BXD và tiêu chuẩn bọc vữa cách nhiệt / thạch cao.
-- **Đề xuất:** Nếu xưởng có giấy chứng nhận kiểm định hoặc mẫu đốt thử nghiệm thực tế, vui lòng scan hoặc chụp ảnh để lập trình viên tạo khu vực "Chứng chỉ kiểm định thực tế".
-
-### Nhóm 4: Danh mục công trình tiêu biểu
-- **Vấn đề hiện tại:** Hình ảnh đang sử dụng ảnh thực tế chất lượng cao của xưởng nhưng tên dự án là tên mô phỏng đại diện cho 4 tỉnh: An Giang, Cần Thơ, Kiên Giang, Phú Quốc.
-- **Đề xuất:** Khách hàng chọn 4 đến 8 công trình tâm đắc nhất đã cấp hàng (ví dụ: Bệnh viện Đa khoa..., Nhà máy chế biến thủy sản Minh Phú..., Khách sạn Đông Xuyên...) kèm vị trí để cập nhật bản đồ mạng lưới.
+Theo định hướng thống nhất với bản đồ mạng lưới:
+- **Đã cập nhật thống nhất:** Đổi toàn bộ các văn bản tham chiếu từ `"Kiên Giang"` thành `"Rạch Giá / Phú Quốc (An Giang)"` hoặc `"Rạch Giá / Phú Quốc (Khu vực mở rộng An Giang)"`.
+- **Vị trí đã cập nhật:**
+  - `index.html` (Mục giới thiệu mạng lưới `#du-an`, Alt ảnh công trình, Menu chọn tỉnh form `#bao-gia`).
+  - `lien-he/index.html` (Menu chọn tỉnh form `#bao-gia`).
+  - `tools/partials/footer.html` (Dải địa bàn phục vụ: `Long Xuyên · Châu Đốc · Cần Thơ · Đồng Tháp · Vĩnh Long · Cà Mau · Rạch Giá / Phú Quốc (An Giang)`).
+  - `assets/js/main.js` (`provinceData`: Rạch Giá và Phú Quốc được ghi nhận thuộc thị trường mở rộng giao hàng trực tiếp từ xưởng An Giang).
 
 ---
 
-## 4. HƯỚNG DẪN BÀN GIAO THÔNG TIN
-Quý khách có thể phản hồi các nội dung trên qua một trong các hình thức thuận tiện nhất:
-1. Gửi trực tiếp qua Zalo Kỹ thuật: **0903 995 595**
-2. Soạn email gửi danh sách thông tin kèm ảnh chụp xưởng/công trình.
-3. Cung cấp file Word / Excel tổng hợp.
+## 4. HIỆU ỨNG DÒNG GIÓ (AIRFLOW LINE) TRÊN TRANG CHỦ
 
-Lập trình viên sẽ tiến hành nạp ngay các thông tin chính thức vào toàn bộ 26 trang chỉ trong một lệnh đồng bộ `node tools/sync-layout.mjs`.
+- **Trạng thái:** **ĐÃ KHÔI PHỤC VÀ HOẠT ĐỘNG HOÀN TOÀN.**
+- **Cấu trúc kỹ thuật:** Đã thêm thẻ `<svg id="airflow-svg">` chứa `<linearGradient id="airflow-gradient">`, `<path id="airflow-path">`, và `<circle id="airflow-head-dot">` vào vùng chứa `#airflow-zone`.
+- **Hành vi thực tế:** Khi người dùng cuộn chuột qua các section Giới thiệu, Năng lực, Dịch vụ thi công, hàm `initAirflowLine()` trong `main.js` tự động tính toán tọa độ đường cong mượt mà theo kích thước thực tế của vùng chứa (`flowContainer.offsetWidth`, `flowContainer.offsetHeight`) và di chuyển điểm sáng đầu luồng khí (`#airflow-head-dot`) tương ứng với vị trí cuộn trang.
+- **Kiểm thử tự động:** Script kiểm tra `tools/test-suite.py` xác nhận đường dẫn SVG được gán thuộc tính tọa độ `d` hợp lệ và không gây bất kỳ lỗi console nào.

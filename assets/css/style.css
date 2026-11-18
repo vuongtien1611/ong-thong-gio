@@ -1227,3 +1227,17 @@ textarea:focus-visible {
     stroke-dashoffset: 0 !important;
   }
 }
+
+/* Dropdown Accessibility & State Controls */
+.dropdown-menu-panel.is-open {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transform: translateY(0) !important;
+}
+.dropdown-menu-panel.is-closed {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: translateY(-4px) !important;
+}
