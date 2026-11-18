@@ -1,0 +1,84 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { execSync } from 'node:child_process';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const ROOT_DIR = path.resolve(__dirname, '..');
+
+// 1. Load routes.json
+const routesPath = path.join(ROOT_DIR, 'tools', 'routes.json');
+const routes = JSON.parse(fs.readFileSync(routesPath, 'utf8'));
+
+// 2. Load template
+const templatePath = path.join(ROOT_DIR, 'tools', 'templates', 'page-shell.html');
+const template = fs.readFileSync(templatePath, 'utf8');
+
+function renderBreadcrumbs(route, root) {
+  if (!route.breadcrumb || !route.breadcrumb.length) return '';
+  const items = route.breadcrumb.map((b, idx) => {
+    const name = b[0];
+    const subUrl = b[1];
+    const isLast = idx === route.breadcrumb.length - 1;
+    if (isLast) {
+      return `<span class="text-aqua font-medium" aria-current="page">${name}</span>`;
+    }
+    const targetUrl = subUrl === '' ? (root || './') : `${root}${subUrl}`;
+    return `<a href="${targetUrl}" class="hover:text-aqua transition-colors">${name}</a><span class="text-white/30">/</span>`;
+  });
+
+  return `<nav class="flex items-center gap-2 text-xs text-ice/70 mb-4 flex-wrap" aria-label="Breadcrumb">
+          <a href="${root || './'}" class="hover:text-aqua transition-colors flex items-center gap-1">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+            </svg>
+          </a>
+          <span class="text-white/30">/</span>
+          ${items.slice(1).join('\n          ')}
+        </nav>`;
+}
+
+let createdCount = 0;
+let existingCount = 0;
+
+for (const route of routes) {
+  if (route.id === 'home') continue;
+
+  const filePath = path.join(ROOT_DIR, route.path);
+  const dirPath = path.dirname(filePath);
+
+  if (!fs.existsSync(dirPath)) {
+    fs.mkdirSync(dirPath, { recursive: true });
+  }
+
+  if (fs.existsSync(filePath)) {
+    existingCount++;
+    continue;
+  }
+
+  const parts = route.path.split('/');
+  const level = parts.length - 1;
+  const root = level === 0 ? '' : (level === 1 ? '../' : '../../');
+  const bcHtml = renderBreadcrumbs(route, root);
+
+  let pageContent = template
+    .replaceAll('{{PAGE}}', route.id)
+    .replaceAll('{{SECTION}}', route.section)
+    .replaceAll('{{ROOT}}', root)
+    .replaceAll('{{H1}}', route.h1)
+    .replaceAll('{{EYEBROW}}', route.eyebrow)
+    .replaceAll('{{LEAD}}', route.lead)
+    .replaceAll('{{TITLE}}', route.h1)
+    .replaceAll('{{BREADCRUMB_HTML}}', bcHtml);
+
+  fs.writeFileSync(filePath, pageContent, 'utf8');
+  console.log(`[CREATED] ${route.path}`);
+  createdCount++;
+}
+
+console.log(`\nScaffolding complete: Created ${createdCount} pages, ${existingCount} already existed.`);
+
+// 3. Trigger sync-layout.mjs to populate headers, footers, meta and breadcrumbs
+console.log('\nRunning sync-layout.mjs...');
+execSync('node tools/sync-layout.mjs', { cwd: ROOT_DIR, stdio: 'inherit' });
