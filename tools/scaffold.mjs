@@ -39,6 +39,35 @@ function renderBreadcrumbs(route, root) {
         </nav>`;
 }
 
+function renderQuoteCta(route, root) {
+  if (route.id.startsWith('sp-')) {
+    const slug = route.id.replace(/^sp-/, '');
+    const cleanName = route.h1 || route.title.split(' | ')[0];
+    return `<button type="button" data-quote-product="${slug}" class="btn-primary flex items-center gap-2 text-xs shadow-md">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+              </svg>
+              <span>Nhận báo giá ${cleanName}</span>
+            </button>`;
+  } else if (route.id.startsWith('dv-')) {
+    const slug = route.id.replace(/^dv-/, '');
+    const cleanName = route.h1 || route.title.split(' | ')[0];
+    return `<button type="button" data-quote-service="${slug}" class="btn-primary flex items-center gap-2 text-xs shadow-md">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+              </svg>
+              <span>Nhận báo giá ${cleanName}</span>
+            </button>`;
+  } else {
+    return `<a href="${root}lien-he/#bao-gia" class="btn-primary flex items-center gap-2 text-xs shadow-md">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+              </svg>
+              <span>Liên hệ nhận báo giá</span>
+            </a>`;
+  }
+}
+
 let createdCount = 0;
 let existingCount = 0;
 
@@ -61,6 +90,7 @@ for (const route of routes) {
   const level = parts.length - 1;
   const root = level === 0 ? '' : (level === 1 ? '../' : '../../');
   const bcHtml = renderBreadcrumbs(route, root);
+  const quoteCta = renderQuoteCta(route, root);
 
   let pageContent = template
     .replaceAll('{{PAGE}}', route.id)
@@ -70,7 +100,8 @@ for (const route of routes) {
     .replaceAll('{{EYEBROW}}', route.eyebrow)
     .replaceAll('{{LEAD}}', route.lead)
     .replaceAll('{{TITLE}}', route.h1)
-    .replaceAll('{{BREADCRUMB_HTML}}', bcHtml);
+    .replaceAll('{{BREADCRUMB_HTML}}', bcHtml)
+    .replaceAll('{{QUOTE_CTA}}', quoteCta);
 
   fs.writeFileSync(filePath, pageContent, 'utf8');
   console.log(`[CREATED] ${route.path}`);

@@ -15,6 +15,7 @@ tools/
 │   └── page-shell.html  # Khung trang con tiêu chuẩn
 ├── sync-layout.mjs      # Script đồng bộ partials, meta, sitemap.xml
 ├── scaffold.mjs         # Script tự động tạo các trang con mới từ routes.json
+├── fix-stub-cta.mjs     # Script sửa nút báo giá và tiêu đề chuẩn cho các trang khung (stub)
 └── README.md            # Hướng dẫn này
 ```
 
@@ -46,4 +47,12 @@ node tools/scaffold.mjs
 - Quét danh sách 26 trang trong `routes.json`.
 - Tự động tạo thư mục và file `index.html` nếu chưa có trên đĩa dựa trên mẫu `templates/page-shell.html`.
 - Gọi hàm đồng bộ layout sau khi tạo xong.
+
+### Chuẩn hóa CTA trên các trang stub
+```bash
+node tools/fix-stub-cta.mjs
+```
+- Quét các trang có `status: "stub"` trong `routes.json`.
+- Thay nút báo giá cũ bằng nút chuẩn `data-quote-product` (cho sản phẩm `sp-*`), `data-quote-service` (cho dịch vụ `dv-*`) hoặc link tới `lien-he/#bao-gia` (cho các trang khác).
+- Chuẩn hóa tiêu đề khung stub thành "Nội dung trang đang được hoàn thiện".
 
