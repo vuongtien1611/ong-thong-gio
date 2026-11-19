@@ -473,7 +473,12 @@
     <!-- COMPONENT: C1-S Hero tuyên ngôn -->
     <section class="hero-slogan relative overflow-hidden bg-mist border-b border-slate-200" aria-labelledby="page-title">
       <div class="hero-slogan-grid" aria-hidden="true"></div>
-      <div class="relative max-w-container mx-auto px-5 md:px-8 pt-10 pb-12 md:pt-16 md:pb-16 lg:pt-20 lg:pb-20">
+      <!-- Media Layer: Ảnh nền bên phải có dải mờ chuyển tiếp êm dịu sang trái -->
+      <div class="hero-slogan-media" aria-hidden="true">
+        <img src="../assets/images/dich-vu-1.webp" alt="" width="1672" height="941" loading="eager" class="hero-slogan-img">
+        <div class="hero-slogan-overlay"></div>
+      </div>
+      <div class="relative z-10 max-w-container mx-auto px-5 md:px-8 pt-10 pb-12 md:pt-16 md:pb-16 lg:pt-20 lg:pb-20">
         <!-- Breadcrumb sáng -->
         <nav aria-label="Breadcrumb" class="text-sm text-ink/65 flex items-center gap-1.5 flex-wrap">
           <a href="../" class="hover:text-ocean transition-colors flex items-center gap-1">

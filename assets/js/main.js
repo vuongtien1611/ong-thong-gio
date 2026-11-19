@@ -57,6 +57,7 @@ const SITE = {
 
 document.addEventListener('DOMContentLoaded', () => {
   // Initialize all modules in designated order
+  initOfflineFallback();
   initHeader();
   initDropdowns();
   initMobileMenu();
@@ -76,6 +77,40 @@ document.addEventListener('DOMContentLoaded', () => {
   initCatalogMockup();
   initLightbox();
 });
+
+/* ==========================================================================
+   MODULE 0: OFFLINE & FILE PROTOCOL COMPATIBILITY
+   Enables seamless local browsing when opened directly via file:/// protocol
+   ========================================================================== */
+function initOfflineFallback() {
+  if (window.location.protocol !== 'file:') return;
+
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a');
+    if (!link) return;
+    const href = link.getAttribute('href');
+    if (!href) return;
+
+    // Ignore anchors, external links, protocols
+    if (href.startsWith('#') || href.startsWith('http://') || href.startsWith('https://') || href.startsWith('tel:') || href.startsWith('mailto:') || href.startsWith('javascript:')) return;
+
+    const [pathAndQuery, hash] = href.split('#');
+    const [pathname, search] = pathAndQuery.split('?');
+    const hashPart = hash !== undefined ? '#' + hash : '';
+    const searchPart = search !== undefined ? '?' + search : '';
+
+    if (pathname.endsWith('/')) {
+      e.preventDefault();
+      window.location.href = pathname + 'index.html' + searchPart + hashPart;
+    } else if (pathname === '.' || pathname === './') {
+      e.preventDefault();
+      window.location.href = './index.html' + searchPart + hashPart;
+    } else if (pathname === '..' || pathname === '../') {
+      e.preventDefault();
+      window.location.href = '../index.html' + searchPart + hashPart;
+    }
+  });
+}
 
 /* ==========================================================================
    MODULE 1: HEADER CONTROLLER

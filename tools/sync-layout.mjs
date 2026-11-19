@@ -103,7 +103,9 @@ ${breadcrumbJson ? '\n' + breadcrumbJson : ''}`;
 }
 
 function processHeaderForRoute(template, route) {
-  let res = template.replaceAll('{{ROOT}}', route.root);
+  const rootHref = route.level === 0 ? './' : route.root;
+  let res = template.replaceAll('href="{{ROOT}}"', `href="${rootHref}"`);
+  res = res.replaceAll('{{ROOT}}', route.root);
   // Mark active nav with aria-current="page"
   if (route.section) {
     const navRegex = new RegExp(`(<a[^>]*data-nav="${route.section}"[^>]*)>`, 'g');
@@ -118,11 +120,15 @@ function processHeaderForRoute(template, route) {
 }
 
 function processFooterForRoute(template, route) {
-  return template.replaceAll('{{ROOT}}', route.root);
+  const rootHref = route.level === 0 ? './' : route.root;
+  let res = template.replaceAll('href="{{ROOT}}"', `href="${rootHref}"`);
+  return res.replaceAll('{{ROOT}}', route.root);
 }
 
 function processFloatingForRoute(template, route) {
-  return template.replaceAll('{{ROOT}}', route.root);
+  const rootHref = route.level === 0 ? './' : route.root;
+  let res = template.replaceAll('href="{{ROOT}}"', `href="${rootHref}"`);
+  return res.replaceAll('{{ROOT}}', route.root);
 }
 
 let driftCount = 0;

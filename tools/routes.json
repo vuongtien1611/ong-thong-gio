@@ -44,7 +44,8 @@
     ],
     "status": "done",
     "h1Highlight": "của người miền Tây",
-    "hero": "slogan"
+    "hero": "slogan",
+    "heroImage": "assets/images/background-xuong.webp"
   },
   {
     "id": "san-pham",
@@ -357,7 +358,8 @@
     ],
     "status": "stub",
     "h1Highlight": "trọn gói",
-    "hero": "slogan"
+    "hero": "slogan",
+    "heroImage": "assets/images/dich-vu-1.webp"
   },
   {
     "id": "dv-ong-gio-dieu-hoa",
@@ -529,7 +531,8 @@
     ],
     "status": "stub",
     "h1Highlight": "ngay tại xưởng",
-    "hero": "slogan"
+    "hero": "slogan",
+    "heroImage": "assets/images/bento-day-chuyen.webp"
   },
   {
     "id": "du-an",
@@ -556,7 +559,8 @@
     ],
     "status": "stub",
     "h1Highlight": "công trình miền Tây",
-    "hero": "slogan"
+    "hero": "slogan",
+    "heroImage": "assets/images/du-an-1.webp"
   },
   {
     "id": "da-du-an-mau",

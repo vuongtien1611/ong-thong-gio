@@ -50,10 +50,17 @@ function renderHero(route, root, bcHtml) {
     }
     const navLinksHtml = `<li><a href="${root}lien-he/#bao-gia" class="text-ink/70 hover:text-navy transition-colors inline-flex items-center gap-1.5"><span>Liên hệ báo giá</span><svg class="w-4 h-4 text-ocean" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></a></li>`;
 
+    const mediaHtml = route.heroImage ? `
+      <!-- Media Layer: Ảnh nền bên phải có dải mờ chuyển tiếp êm dịu sang trái -->
+      <div class="hero-slogan-media" aria-hidden="true">
+        <img src="${root}${route.heroImage}" alt="" width="1672" height="941" loading="eager" class="hero-slogan-img">
+        <div class="hero-slogan-overlay"></div>
+      </div>` : '';
+
     return `<!-- COMPONENT: C1-S Hero tuyên ngôn -->
     <section class="hero-slogan relative overflow-hidden bg-mist border-b border-slate-200" aria-labelledby="page-title">
-      <div class="hero-slogan-grid" aria-hidden="true"></div>
-      <div class="relative max-w-container mx-auto px-5 md:px-8 pt-10 pb-12 md:pt-16 md:pb-16 lg:pt-20 lg:pb-20">
+      <div class="hero-slogan-grid" aria-hidden="true"></div>${mediaHtml}
+      <div class="relative z-10 max-w-container mx-auto px-5 md:px-8 pt-10 pb-12 md:pt-16 md:pb-16 lg:pt-20 lg:pb-20">
         <!-- Breadcrumb sáng -->
         ${bcHtml}
         <!-- Nhãn trang -->

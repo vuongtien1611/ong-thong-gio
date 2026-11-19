@@ -1404,5 +1404,74 @@ details[open] .faq-icon {
   }
 }
 
+/* Hero Slogan Media & Left-Feathering Gradient Overlay */
+.hero-slogan-media {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 100%;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+@media (min-width: 768px) {
+  .hero-slogan-media {
+    width: 58%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-slogan-media {
+    width: 52%;
+  }
+}
+
+@media (min-width: 1280px) {
+  .hero-slogan-media {
+    width: 48%;
+  }
+}
+
+.hero-slogan-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  image-rendering: auto;
+  opacity: 0.95;
+}
+
+.hero-slogan-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    #F4FAFD 0%,
+    rgba(244, 250, 253, 0.94) 15%,
+    rgba(244, 250, 253, 0.60) 35%,
+    rgba(244, 250, 253, 0.12) 60%,
+    transparent 100%
+  );
+}
+
+@media (max-width: 767px) {
+  .hero-slogan-media {
+    width: 100%;
+    opacity: 0.22;
+  }
+  .hero-slogan-overlay {
+    background: linear-gradient(
+      to bottom,
+      rgba(244, 250, 253, 0.85) 0%,
+      rgba(244, 250, 253, 0.95) 60%,
+      #F4FAFD 100%
+    );
+  }
+}
+
+
 
 
