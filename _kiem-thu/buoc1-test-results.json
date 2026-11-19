@@ -1,0 +1,176 @@
+{
+  "viewports": [
+    {
+      "viewport": "375x812",
+      "errors": 0,
+      "overflow": false,
+      "scroll_width": 375,
+      "inner_width": 375
+    },
+    {
+      "viewport": "768x1024",
+      "errors": 0,
+      "overflow": false,
+      "scroll_width": 753,
+      "inner_width": 768
+    },
+    {
+      "viewport": "1280x800",
+      "errors": 0,
+      "overflow": false,
+      "scroll_width": 1265,
+      "inner_width": 1280
+    },
+    {
+      "viewport": "1440x900",
+      "errors": 0,
+      "overflow": false,
+      "scroll_width": 1425,
+      "inner_width": 1440
+    }
+  ],
+  "prefill": [
+    {
+      "query": "sp=ong-gio-vuong",
+      "vol_val": "Ống gió vuông bích TDC",
+      "prov_val": "An Giang",
+      "clearance": {
+        "clearance": 20.5,
+        "headerHeight": 79,
+        "pageYOffset": 947,
+        "top": 99.5
+      }
+    },
+    {
+      "query": "sp=van-gio",
+      "vol_val": "Van gió cơ điện VCD, FD",
+      "prov_val": "An Giang",
+      "clearance": {
+        "clearance": 27.5,
+        "headerHeight": 79,
+        "pageYOffset": 940,
+        "top": 106.5
+      }
+    },
+    {
+      "query": "dv=ong-gio-kho-lanh",
+      "vol_val": "Ống gió kho lạnh & chế biến thủy hải sản",
+      "prov_val": "An Giang",
+      "clearance": {
+        "clearance": 21.5,
+        "headerHeight": 79,
+        "pageYOffset": 946,
+        "top": 100.5
+      }
+    },
+    {
+      "query": "tinh=an-giang",
+      "vol_val": "",
+      "prov_val": "An Giang",
+      "clearance": {
+        "clearance": 21.5,
+        "headerHeight": 79,
+        "pageYOffset": 946,
+        "top": 100.5
+      }
+    },
+    {
+      "query": "sp=ong-gio-tron&tinh=can-tho",
+      "vol_val": "Ống gió tròn xoắn",
+      "prov_val": "Cần Thơ",
+      "clearance": {
+        "clearance": 21.5,
+        "headerHeight": 79,
+        "pageYOffset": 946,
+        "top": 100.5
+      }
+    }
+  ],
+  "cross_page": [
+    {
+      "page": "san-pham/van-gio/",
+      "target_url": "http://127.0.0.1:8108/lien-he/?sp=van-gio#bao-gia",
+      "volume": "Van gió cơ điện VCD, FD",
+      "success": true
+    },
+    {
+      "page": "thi-cong/ong-gio-kho-lanh/",
+      "target_url": "http://127.0.0.1:8108/lien-he/?dv=ong-gio-kho-lanh#bao-gia",
+      "volume": "Ống gió kho lạnh & chế biến thủy hải sản",
+      "success": true
+    },
+    {
+      "page": "gioi-thieu/",
+      "target_url": "http://127.0.0.1:8108/lien-he/#bao-gia",
+      "volume": "",
+      "success": true
+    }
+  ],
+  "chips": [
+    {
+      "slug": "can-tho",
+      "selected_value": "Cần Thơ",
+      "toast": "Đã chọn khu vực Cần Thơ trong form báo giá",
+      "success": true
+    },
+    {
+      "slug": "an-giang",
+      "selected_value": "An Giang",
+      "toast": "Đã chọn khu vực An Giang trong form báo giá",
+      "success": true
+    },
+    {
+      "slug": "dong-thap",
+      "selected_value": "Đồng Tháp",
+      "toast": "Đã chọn khu vực Đồng Tháp trong form báo giá",
+      "success": true
+    }
+  ],
+  "form": {
+    "validation_pass": true,
+    "zalo_pass": true,
+    "submit_pass": true,
+    "reset_pass": true
+  },
+  "faq": [
+    {
+      "index": 1,
+      "question": "Xưởng có nhận bóc tách khối lượng từ bản vẽ không?",
+      "toggle_works": true
+    },
+    {
+      "index": 2,
+      "question": "Thời gian báo giá thường mất bao lâu?",
+      "toggle_works": true
+    },
+    {
+      "index": 3,
+      "question": "Phúc Thịnh KG có giao hàng tận công trình không?",
+      "toggle_works": true
+    },
+    {
+      "index": 4,
+      "question": "Có nhận gia công theo quy cách phi tiêu chuẩn không?",
+      "toggle_works": true
+    },
+    {
+      "index": 5,
+      "question": "Đơn hàng nhỏ hoặc bổ sung công trình có nhận không?",
+      "toggle_works": true
+    },
+    {
+      "index": 6,
+      "question": "Hình thức thanh toán và đặt cọc như thế nào?",
+      "toggle_works": true
+    }
+  ],
+  "regression_all_pages": {
+    "total": 27,
+    "passed": 27,
+    "failed": []
+  },
+  "subpath": {
+    "errors": 0,
+    "overflow": false
+  }
+}
