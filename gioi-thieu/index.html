@@ -496,44 +496,49 @@
 
   <main id="main-content" class="pt-[68px] md:pt-[76px] min-h-[75vh]">
 
-    <!-- S1: Page Hero Banner -->
-    <section class="bg-gradient-to-b from-slate-950 via-navy to-slate-900 text-white py-10 md:py-14 relative overflow-hidden border-b border-ocean/20">
-      <!-- Ambient Glow (1 vệt mờ duy nhất) -->
-      <div class="absolute -top-24 -right-24 w-96 h-96 bg-ocean/10 rounded-full blur-3xl pointer-events-none"></div>
-
-      <div class="max-w-container mx-auto px-5 md:px-8 relative z-10">
-        <!-- Breadcrumb Navigation -->
-        <nav class="flex items-center gap-2 text-xs text-ice/70 mb-4 flex-wrap" aria-label="Breadcrumb">
-          <a href="../" class="hover:text-aqua transition-colors flex items-center gap-1">
+    <!-- COMPONENT: C1-S Hero tuyên ngôn -->
+    <section class="hero-slogan relative overflow-hidden bg-mist border-b border-slate-200" aria-labelledby="page-title">
+      <div class="hero-slogan-grid" aria-hidden="true"></div>
+      <div class="relative max-w-container mx-auto px-5 md:px-8 pt-10 pb-12 md:pt-16 md:pb-16 lg:pt-20 lg:pb-20">
+        <!-- Breadcrumb sáng -->
+        <nav aria-label="Breadcrumb" class="text-sm text-ink/65 flex items-center gap-1.5 flex-wrap">
+          <a href="../" class="hover:text-ocean transition-colors flex items-center gap-1">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
             </svg>
-            <span class="sr-only">Trang chủ</span>
+            <span>Trang chủ</span>
           </a>
-          <span class="text-white/30" aria-hidden="true">/</span>
-          <span class="text-aqua font-medium" aria-current="page">Giới thiệu</span>
+          <span class="text-ink/40" aria-hidden="true">/</span>
+          <span aria-current="page" class="text-navy font-medium">Giới thiệu</span>
         </nav>
 
-        <!-- Eyebrow Badge -->
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ocean/20 border border-aqua/30 text-aqua text-xs font-bold uppercase tracking-wider mb-3">
-          <span class="w-1.5 h-1.5 rounded-full bg-aqua"></span>
-          <span>GIỚI THIỆU</span>
-        </div>
+        <!-- Nhãn trang -->
+        <p class="mt-8 text-xs font-bold uppercase tracking-[.2em] text-ink/65">GIỚI THIỆU · CÔNG TY TNHH PHÚC THỊNH KG</p>
 
-        <!-- H1 Heading -->
-        <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-4 leading-tight">
-          Công ty TNHH Phúc Thịnh KG
+        <!-- Slogan = H1 -->
+        <h1 id="page-title" class="mt-4 max-w-[20ch] text-[32px] sm:text-[42px] lg:text-[56px] xl:text-[60px] leading-[1.1] font-extrabold tracking-tight text-navy [text-wrap:balance]">
+          Xưởng ống gió <span class="hl-slogan">của người miền Tây</span>
         </h1>
 
-        <!-- Lead Paragraph -->
-        <p class="text-sm sm:text-base text-ice/85 max-w-2xl leading-relaxed">
-          Xưởng sản xuất ống gió tại An Giang – gia công theo bản vẽ, cung cấp và thi công hệ thống ống gió cho công trình khắp miền Tây.
+        <p class="mt-6 max-w-2xl text-base md:text-lg leading-relaxed text-ink/70">
+          Sản xuất, cung cấp và thi công hệ thống ống gió tại An Giang – gia công theo bản vẽ, phục vụ công trình khắp miền Tây.
         </p>
+
+        <!-- Link nhảy nhanh trong trang -->
+        <nav aria-label="Nội dung trang" class="mt-10 pt-6 border-t border-slate-200">
+          <ul class="flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold">
+            <li><a href="#ve-chung-toi" class="text-ink/70 hover:text-navy transition-colors">Về chúng tôi</a></li>
+            <li><a href="#dinh-huong" class="text-ink/70 hover:text-navy transition-colors">Định hướng</a></li>
+            <li><a href="#phat-trien" class="text-ink/70 hover:text-navy transition-colors">Phát triển</a></li>
+            <li><a href="#hinh-anh" class="text-ink/70 hover:text-navy transition-colors">Hình ảnh</a></li>
+            <li><a href="#the-manh" class="text-ink/70 hover:text-navy transition-colors">Thế mạnh</a></li>
+          </ul>
+        </nav>
       </div>
     </section>
 
     <!-- S2: Về chúng tôi (Nền trắng) -->
-    <section id="ve-chung-toi" class="py-14 md:py-20 bg-white" aria-labelledby="ve-chung-toi-title">
+    <section id="ve-chung-toi" class="py-14 md:py-20 bg-white scroll-mt-20 md:scroll-mt-24" aria-labelledby="ve-chung-toi-title">
       <div class="max-w-container mx-auto px-5 md:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           
@@ -548,7 +553,7 @@
           <div class="lg:col-span-7 min-w-0">
             <span class="text-xs uppercase tracking-[.18em] font-bold text-ocean block mb-2">VỀ PHÚC THỊNH KG</span>
             <h2 id="ve-chung-toi-title" class="text-[22px] md:text-[28px] lg:text-[32px] font-extrabold text-navy leading-tight mb-4">
-              Xưởng ống gió của người miền Tây
+              Về Công ty TNHH Phúc Thịnh KG
             </h2>
             <div class="space-y-3.5 text-[15px] md:text-base text-ink/80 leading-relaxed max-w-2xl">
               <p>
@@ -623,7 +628,7 @@
 
     <!-- TODO: CHỜ KHÁCH DUYỆT NỘI DUNG – demo -->
     <!-- S3: Tầm nhìn · Sứ mệnh · Giá trị (bg-mist) -->
-    <section id="dinh-huong" class="py-14 md:py-20 bg-mist border-t border-slate-200" aria-labelledby="dinh-huong-title">
+    <section id="dinh-huong" class="py-14 md:py-20 bg-mist border-t border-slate-200 scroll-mt-20 md:scroll-mt-24" aria-labelledby="dinh-huong-title">
       <div class="max-w-container mx-auto px-5 md:px-8">
         <div>
           <span class="text-xs uppercase tracking-[.18em] font-bold text-ocean block mb-2">ĐỊNH HƯỚNG</span>
@@ -635,7 +640,7 @@
         <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200 border-y border-slate-200 mt-10 md:mt-12">
           <!-- Col 1: Tầm nhìn -->
           <div class="py-8 md:px-8 first:md:pl-0 last:md:pr-0 min-w-0">
-            <span class="text-xs tracking-[.18em] text-ink/55 uppercase font-bold block mb-2">TẦM NHÌN</span>
+            <span class="text-xs tracking-[.18em] text-ink/65 uppercase font-bold block mb-2">TẦM NHÌN</span>
             <h3 class="text-[17px] md:text-lg font-bold text-navy mb-3">Xưởng ống gió tin cậy miền Tây</h3>
             <p class="text-[15px] md:text-base text-ink/80 leading-relaxed">
               Trở thành xưởng ống gió được nhà thầu miền Tây tin chọn nhờ chất lượng gia công ổn định và phục vụ sát công trình.
@@ -644,7 +649,7 @@
 
           <!-- Col 2: Sứ mệnh -->
           <div class="py-8 md:px-8 first:md:pl-0 last:md:pr-0 min-w-0">
-            <span class="text-xs tracking-[.18em] text-ink/55 uppercase font-bold block mb-2">SỨ MỆNH</span>
+            <span class="text-xs tracking-[.18em] text-ink/65 uppercase font-bold block mb-2">SỨ MỆNH</span>
             <h3 class="text-[17px] md:text-lg font-bold text-navy mb-3">Đúng bản vẽ · Đúng tiến độ</h3>
             <p class="text-[15px] md:text-base text-ink/80 leading-relaxed">
               Cung cấp ống gió đúng bản vẽ, đúng tiến độ, giúp công trình vận hành hiệu quả và bền lâu.
@@ -653,7 +658,7 @@
 
           <!-- Col 3: Giá trị -->
           <div class="py-8 md:px-8 first:md:pl-0 last:md:pr-0 min-w-0">
-            <span class="text-xs tracking-[.18em] text-ink/55 uppercase font-bold block mb-2">GIÁ TRỊ CỐT LÕI</span>
+            <span class="text-xs tracking-[.18em] text-ink/65 uppercase font-bold block mb-2">GIÁ TRỊ CỐT LÕI</span>
             <h3 class="text-[17px] md:text-lg font-bold text-navy mb-3">Trách nhiệm &amp; Kỹ thuật</h3>
             <p class="text-[15px] md:text-base text-ink/80 leading-relaxed">
               Làm đúng kỹ thuật · Rõ ràng trong báo giá · Đồng hành đến khi bàn giao.
@@ -665,7 +670,7 @@
 
     <!-- TODO: CHỜ KHÁCH DUYỆT NỘI DUNG – demo -->
     <!-- S4: Định hướng phát triển (Nền trắng) -->
-    <section id="phat-trien" class="py-14 md:py-20 bg-white border-t border-slate-200" aria-labelledby="phat-trien-title">
+    <section id="phat-trien" class="py-14 md:py-20 bg-white border-t border-slate-200 scroll-mt-20 md:scroll-mt-24" aria-labelledby="phat-trien-title">
       <div class="max-w-container mx-auto px-5 md:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
           
@@ -722,7 +727,7 @@
     </section>
 
     <!-- S5: Nhà xưởng & đội ngũ (bg-mist) -->
-    <section id="hinh-anh" class="py-14 md:py-20 bg-mist border-t border-slate-200" aria-labelledby="hinh-anh-title">
+    <section id="hinh-anh" class="py-14 md:py-20 bg-mist border-t border-slate-200 scroll-mt-20 md:scroll-mt-24" aria-labelledby="hinh-anh-title">
       <div class="max-w-container mx-auto px-5 md:px-8">
         <div>
           <span class="text-xs uppercase tracking-[.18em] font-bold text-ocean block mb-2">HÌNH ẢNH</span>
@@ -852,7 +857,7 @@
     </section>
 
     <!-- S6: Thế mạnh (Nền trắng) -->
-    <section id="the-manh" class="py-14 md:py-20 bg-white border-t border-slate-200" aria-labelledby="the-manh-title">
+    <section id="the-manh" class="py-14 md:py-20 bg-white border-t border-slate-200 scroll-mt-20 md:scroll-mt-24" aria-labelledby="the-manh-title">
       <div class="max-w-container mx-auto px-5 md:px-8">
         <div>
           <span class="text-xs uppercase tracking-[.18em] font-bold text-ocean block mb-2">THẾ MẠNH</span>
