@@ -421,15 +421,15 @@
     "path": "lien-he/index.html",
     "section": "lien-he",
     "title": "Liên Hệ Báo Giá Xưởng Ống Gió An Giang | CTY Phúc Thịnh KG",
-    "description": "Liên hệ xưởng sản xuất ống gió An Giang – CTY TNHH Phúc Thịnh KG. Hotline 0903 995 595, tư vấn kỹ thuật bóc tách bản vẽ và gửi báo giá cạnh tranh sớm nhất.",
+    "description": "Liên hệ xưởng sản xuất ống gió An Giang – CTY TNHH Phúc Thịnh KG. Hotline 0903 995 595, tư vấn kỹ thuật bóc tách bản vẽ và gửi báo giá chi tiết sớm nhất.",
     "h1": "Liên hệ & nhận báo giá trực tiếp từ xưởng",
     "eyebrow": "LIÊN HỆ & BÁO GIÁ",
-    "lead": "Gửi nhu cầu, khối lượng hoặc bản vẽ CAD/PDF. Kỹ thuật xưởng Phúc Thịnh KG bóc tách khối lượng và phản hồi báo giá sớm nhất.",
+    "lead": "Gửi nhu cầu hoặc bản vẽ CAD/PDF – kỹ thuật xưởng Phúc Thịnh KG bóc tách khối lượng và phản hồi báo giá sớm nhất.",
     "breadcrumb": [
       ["Trang chủ", ""],
       ["Liên hệ", null]
     ],
-    "schema": ["ContactPage", "LocalBusiness", "FAQPage", "BreadcrumbList"],
+    "schema": ["ContactPage", "LocalBusiness", "BreadcrumbList"],
     "status": "done"
   }
 ]
