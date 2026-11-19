@@ -40,7 +40,18 @@ const SITE = {
     { slug: 'ong-gio-kho-lanh', name: 'Ống gió kho lạnh & chế biến thủy hải sản' },
     { slug: 'bao-tri-cai-tao', name: 'Bảo trì, cải tạo & cân chỉnh TAB hệ thống' }
   ],
-  provinces: ['An Giang', 'Cần Thơ', 'Đồng Tháp', 'Vĩnh Long', 'Cà Mau', 'Rạch Giá', 'Phú Quốc']
+  provinces: ['An Giang', 'Cần Thơ', 'Đồng Tháp', 'Vĩnh Long', 'Cà Mau', 'Rạch Giá', 'Phú Quốc'],
+  provinceSlugs: {
+    'an-giang': 'An Giang',
+    'rach-gia': 'Kiên Giang',
+    'phu-quoc': 'Kiên Giang',
+    'kien-giang': 'Kiên Giang',
+    'can-tho': 'Cần Thơ',
+    'dong-thap': 'Đồng Tháp',
+    'vinh-long': 'Vĩnh Long',
+    'ca-mau': 'Cà Mau',
+    'khac': 'Khác'
+  }
 };
 
 
@@ -59,6 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCarousels();
   initCounters();
   initRegionMap();
+  initQuoteTriggers();
   initQuoteForm();
   initFloatingUI();
   initCatalogMockup();
@@ -1174,37 +1186,125 @@ function initRegionMap() {
 }
 
 // Expose Global Prefill API
-window.prefillQuote = function({ product, service, province } = {}) {
-  const chosen = product || service || '';
-  // Slug to Title normalizer
-  const slugMap = {
-    'van-gio': 'Van gió cơ điện VCD, FD',
-    'ong-gio-vuong': 'Ống gió vuông bích TDC',
-    'ong-gio-tron': 'Ống gió tròn xoắn',
-    'ong-gio-ton': 'Ống gió tôn tráng kẽm',
-    'ong-gio-cach-nhiet': 'Ống gió dán cách nhiệt',
-    'ong-gio-chong-chay': 'Ống gió chống cháy EI',
-    'ong-gio-mem': 'Ống gió mềm nhôm',
-    'mieng-gio': 'Miệng gió nhôm khuếch tán',
-    'mang-cap': 'Máng cáp & thang cáp',
-    'can-tho': 'Cần Thơ',
-    'an-giang': 'An Giang',
-    'dong-thap': 'Đồng Tháp',
-    'vinh-long': 'Vĩnh Long',
-    'ca-mau': 'Cà Mau',
-    'kien-giang': 'Kiên Giang'
-  };
-  const normalizedChosen = slugMap[chosen.toLowerCase()] || chosen;
-  const normalizedProvince = slugMap[(province || '').toLowerCase()] || province;
+window.prefillQuote = function({ product, service, province, fromProvinceTrigger } = {}) {
+  // 1. Build lookup tables dynamically from SITE
+  const productMap = {};
+  const productReverseMap = {};
+  (SITE.products || []).forEach(p => {
+    productMap[p.slug.toLowerCase()] = p.name;
+    productReverseMap[p.name.toLowerCase()] = p.slug;
+  });
+
+  const serviceMap = {};
+  const serviceReverseMap = {};
+  (SITE.services || []).forEach(s => {
+    serviceMap[s.slug.toLowerCase()] = s.name;
+    serviceReverseMap[s.name.toLowerCase()] = s.slug;
+  });
+
+  const provinceSlugMap = SITE.provinceSlugs || {};
+  const provinceReverseMap = {};
+  Object.entries(provinceSlugMap).forEach(([slug, val]) => {
+    provinceReverseMap[slug.toLowerCase()] = val;
+    provinceReverseMap[val.toLowerCase()] = slug;
+  });
+
+  // Resolve Product
+  let resolvedProductName = '';
+  let resolvedProductSlug = '';
+  if (product) {
+    const rawP = String(product).trim();
+    const lowerP = rawP.toLowerCase();
+    if (productMap[lowerP]) {
+      resolvedProductName = productMap[lowerP];
+      resolvedProductSlug = lowerP;
+    } else if (productReverseMap[lowerP]) {
+      resolvedProductName = rawP;
+      resolvedProductSlug = productReverseMap[lowerP];
+    } else {
+      const foundEntry = Object.entries(productMap).find(([k, v]) => v.toLowerCase().includes(lowerP) || lowerP.includes(k));
+      if (foundEntry) {
+        resolvedProductName = foundEntry[1];
+        resolvedProductSlug = foundEntry[0];
+      } else {
+        resolvedProductName = rawP;
+        resolvedProductSlug = '';
+      }
+    }
+  }
+
+  // Resolve Service
+  let resolvedServiceName = '';
+  let resolvedServiceSlug = '';
+  if (service) {
+    const rawS = String(service).trim();
+    const lowerS = rawS.toLowerCase();
+    if (serviceMap[lowerS]) {
+      resolvedServiceName = serviceMap[lowerS];
+      resolvedServiceSlug = lowerS;
+    } else if (serviceReverseMap[lowerS]) {
+      resolvedServiceName = rawS;
+      resolvedServiceSlug = serviceReverseMap[lowerS];
+    } else {
+      const foundEntry = Object.entries(serviceMap).find(([k, v]) => v.toLowerCase().includes(lowerS) || lowerS.includes(k));
+      if (foundEntry) {
+        resolvedServiceName = foundEntry[1];
+        resolvedServiceSlug = foundEntry[0];
+      } else {
+        resolvedServiceName = rawS;
+        resolvedServiceSlug = '';
+      }
+    }
+  }
+
+  // Resolve Province
+  let resolvedProvinceValue = '';
+  let resolvedProvinceSlug = '';
+  if (province) {
+    const rawProv = String(province).trim();
+    const lowerProv = rawProv.toLowerCase();
+    if (provinceSlugMap[lowerProv]) {
+      resolvedProvinceValue = provinceSlugMap[lowerProv];
+      resolvedProvinceSlug = lowerProv;
+    } else {
+      const matchingSlug = Object.keys(provinceSlugMap).find(k => provinceSlugMap[k].toLowerCase() === lowerProv);
+      if (matchingSlug) {
+        resolvedProvinceValue = provinceSlugMap[matchingSlug];
+        resolvedProvinceSlug = matchingSlug;
+      } else {
+        resolvedProvinceValue = rawProv;
+        resolvedProvinceSlug = lowerProv.replace(/\s+/g, '-');
+      }
+    }
+  }
+
+  const chosenName = resolvedProductName || resolvedServiceName;
   const form = document.getElementById('quick-quote-form');
   const quoteSection = document.getElementById('bao-gia');
 
   if (!form || !quoteSection) {
-    // Redirect to contact page
+    // Subpage -> Redirect to contact page using clean slugs
     const params = new URLSearchParams();
-    if (chosen) params.set('sp', chosen);
-    if (province) params.set('tinh', province);
-    window.location.href = `${ROOT}lien-he/?${params.toString()}#bao-gia`;
+    if (resolvedProductSlug) {
+      params.set('sp', resolvedProductSlug);
+    } else if (resolvedProductName) {
+      params.set('sp', resolvedProductName);
+    }
+
+    if (resolvedServiceSlug) {
+      params.set('dv', resolvedServiceSlug);
+    } else if (resolvedServiceName) {
+      params.set('dv', resolvedServiceName);
+    }
+
+    if (resolvedProvinceSlug) {
+      params.set('tinh', resolvedProvinceSlug);
+    } else if (resolvedProvinceValue) {
+      params.set('tinh', resolvedProvinceValue);
+    }
+
+    const query = params.toString() ? '?' + params.toString() : '';
+    window.location.href = `${ROOT}lien-he/${query}#bao-gia`;
     return;
   }
 
@@ -1218,22 +1318,26 @@ window.prefillQuote = function({ product, service, province } = {}) {
     if (btnReset) btnReset.click();
   }
 
-  // Prefill product name directly into Volume/Product input
-  if (chosen && volumeInput) {
-    volumeInput.value = normalizedChosen;
+  // Prefill product or service name directly into Volume/Product input
+  if (chosenName && volumeInput) {
+    volumeInput.value = chosenName;
   }
 
   // Select matching province if supplied
-  if (province && provinceSelect) {
+  let selectedProvinceDisplayText = '';
+  if (resolvedProvinceValue && provinceSelect) {
     for (let i = 0; i < provinceSelect.options.length; i++) {
-      if (provinceSelect.options[i].text.toLowerCase().includes(normalizedProvince.toLowerCase()) || provinceSelect.options[i].value.toLowerCase().includes(normalizedProvince.toLowerCase())) {
+      const opt = provinceSelect.options[i];
+      if (opt.value.toLowerCase() === resolvedProvinceValue.toLowerCase() ||
+          opt.text.toLowerCase().includes(resolvedProvinceValue.toLowerCase())) {
         provinceSelect.selectedIndex = i;
+        selectedProvinceDisplayText = opt.text;
         break;
       }
     }
   }
 
-  // Smooth scroll to quote section
+  // Smooth scroll to quote section with header offset clearance
   const header = document.getElementById('main-header');
   const headerOffset = header ? header.offsetHeight + 16 : (window.innerWidth >= 1280 ? 80 : 64);
   const elementPosition = quoteSection.getBoundingClientRect().top;
@@ -1243,9 +1347,50 @@ window.prefillQuote = function({ product, service, province } = {}) {
     top: offsetPosition,
     behavior: 'smooth'
   });
-  const selectedItemText = chosen ? `sản phẩm "${chosen}"` : `khu vực "${province}"`;
-  showToast(`Đã tự động chọn ${selectedItemText} vào biểu mẫu báo giá!`);
+
+  // Toast feedback
+  if (fromProvinceTrigger) {
+    const dispName = selectedProvinceDisplayText ? selectedProvinceDisplayText.split(' (')[0] : resolvedProvinceValue;
+    showToast(`Đã chọn khu vực ${dispName} trong form báo giá`);
+  } else if (chosenName) {
+    showToast(`Đã tự động chọn "${chosenName}" vào biểu mẫu báo giá!`);
+  } else if (resolvedProvinceValue) {
+    const dispName = selectedProvinceDisplayText ? selectedProvinceDisplayText.split(' (')[0] : resolvedProvinceValue;
+    showToast(`Đã chọn khu vực ${dispName} trong form báo giá`);
+  }
 };
+
+/* ==========================================================================
+   MODULE 10D: QUOTE TRIGGERS (DATA ATTRIBUTE DELEGATION)
+   Delegated click handler for [data-quote-product], [data-quote-service], [data-quote-province]
+   ========================================================================== */
+function initQuoteTriggers() {
+  document.addEventListener('click', (e) => {
+    const productBtn = e.target.closest('[data-quote-product]');
+    if (productBtn) {
+      e.preventDefault();
+      const slug = productBtn.getAttribute('data-quote-product');
+      window.prefillQuote({ product: slug });
+      return;
+    }
+
+    const serviceBtn = e.target.closest('[data-quote-service]');
+    if (serviceBtn) {
+      e.preventDefault();
+      const slug = serviceBtn.getAttribute('data-quote-service');
+      window.prefillQuote({ service: slug });
+      return;
+    }
+
+    const provinceBtn = e.target.closest('[data-quote-province]');
+    if (provinceBtn) {
+      e.preventDefault();
+      const prov = provinceBtn.getAttribute('data-quote-province');
+      window.prefillQuote({ province: prov, fromProvinceTrigger: true });
+      return;
+    }
+  });
+}
 
 /* ==========================================================================
    MODULE 11: 30-SECOND QUICK QUOTE FORM (SIGNATURE ELEMENT 5)
@@ -1436,11 +1581,12 @@ ${data.fileName ? '• File bản vẽ đính kèm: ' + data.fileName : ''}
 
   // Read URL parameters on load for pre-filling quote form
   const urlParams = new URLSearchParams(window.location.search);
-  const spParam = urlParams.get('sp') || urlParams.get('dv') || urlParams.get('product');
+  const spParam = urlParams.get('sp') || urlParams.get('product');
+  const dvParam = urlParams.get('dv') || urlParams.get('service');
   const tinhParam = urlParams.get('tinh') || urlParams.get('province');
-  if (spParam || tinhParam) {
+  if (spParam || dvParam || tinhParam) {
     setTimeout(() => {
-      window.prefillQuote({ product: spParam, province: tinhParam });
+      window.prefillQuote({ product: spParam, service: dvParam, province: tinhParam });
     }, 250);
   }
 }
