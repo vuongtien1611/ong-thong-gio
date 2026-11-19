@@ -1370,4 +1370,39 @@ details[open] .faq-icon {
   }
 }
 
+/* === C1-S HERO TUYÊN NGÔN === */
+.hero-slogan-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(rgba(3, 4, 94, 0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(3, 4, 94, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 80% at 80% 20%, #000 30%, transparent 75%);
+          mask-image: radial-gradient(ellipse 70% 80% at 80% 20%, #000 30%, transparent 75%);
+}
+
+.hl-slogan {
+  color: var(--ocean, #0277B6);
+  background-image: linear-gradient(rgba(2, 119, 182, 0.14), rgba(2, 119, 182, 0.14));
+  background-repeat: no-repeat;
+  background-position: 0 88%;
+  background-size: 100% 0.32em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 0 0.06em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hl-slogan {
+    background-size: 0% 0.32em;
+    animation: hlSloganDraw 0.9s 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  @keyframes hlSloganDraw {
+    to {
+      background-size: 100% 0.32em;
+    }
+  }
+}
+
+
 
