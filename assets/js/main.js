@@ -137,6 +137,17 @@ function initHeader() {
     if (logoDark) logoDark.classList.remove('hidden');
     if (legacyLogo && !logoWhite && !logoDark) legacyLogo.src = `${ROOT}assets/images/logo.png`;
 
+    const brandName = document.querySelector('.header-brand-name');
+    const brandDesc = document.querySelector('.header-brand-desc');
+    if (brandName) {
+      brandName.classList.remove('text-white');
+      brandName.classList.add('text-navy');
+    }
+    if (brandDesc) {
+      brandDesc.classList.remove('text-slate-300');
+      brandDesc.classList.add('text-ink/65');
+    }
+
     if (mobileToggleIcon) {
       mobileToggleIcon.classList.remove('text-white');
       mobileToggleIcon.classList.add('text-navy');
@@ -163,6 +174,17 @@ function initHeader() {
     if (logoWhite) logoWhite.classList.remove('hidden');
     if (logoDark) logoDark.classList.add('hidden');
     if (legacyLogo && !logoWhite && !logoDark) legacyLogo.src = `${ROOT}assets/images/logo-white.png`;
+
+    const brandName = document.querySelector('.header-brand-name');
+    const brandDesc = document.querySelector('.header-brand-desc');
+    if (brandName) {
+      brandName.classList.add('text-white');
+      brandName.classList.remove('text-navy');
+    }
+    if (brandDesc) {
+      brandDesc.classList.add('text-slate-300');
+      brandDesc.classList.remove('text-ink/65');
+    }
 
     if (mobileToggleIcon) {
       mobileToggleIcon.classList.add('text-white');

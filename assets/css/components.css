@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap');
 /* ==========================================================================
    ASSETS/CSS/COMPONENTS.CSS
    Dự án: Xưởng Sản Xuất Ống Gió An Giang (CÔNG TY TNHH PHÚC THỊNH KG)
@@ -17,14 +18,24 @@
 }
 
 .hl-slogan {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 700;
   color: var(--ocean, #0277B6);
-  background-image: linear-gradient(rgba(2, 119, 182, 0.14), rgba(2, 119, 182, 0.14));
+  background-image: linear-gradient(rgba(2, 119, 182, 0.12), rgba(2, 119, 182, 0.12));
   background-repeat: no-repeat;
   background-position: 0 88%;
   background-size: 100% 0.32em;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
-  padding: 0 0.06em;
+  padding: 0 0.12em;
+  letter-spacing: -0.01em;
+}
+
+.hl-display {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  letter-spacing: -0.01em;
 }
 
 @media (prefers-reduced-motion: no-preference) {

@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap');
 /* ==========================================================================
    CTY TNHH PHÚC THỊNH KG - XƯỞNG SẢN XUẤT ỐNG GIÓ AN GIANG
    Custom Stylesheet: Design System, Pipeline Flow, Milestone Timeline, Glass
@@ -1382,14 +1383,24 @@ details[open] .faq-icon {
 }
 
 .hl-slogan {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 700;
   color: var(--ocean, #0277B6);
-  background-image: linear-gradient(rgba(2, 119, 182, 0.14), rgba(2, 119, 182, 0.14));
+  background-image: linear-gradient(rgba(2, 119, 182, 0.12), rgba(2, 119, 182, 0.12));
   background-repeat: no-repeat;
   background-position: 0 88%;
   background-size: 100% 0.32em;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
-  padding: 0 0.06em;
+  padding: 0 0.12em;
+  letter-spacing: -0.01em;
+}
+
+.hl-display {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  letter-spacing: -0.01em;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1407,39 +1418,20 @@ details[open] .faq-icon {
 /* Hero Slogan Media & Left-Feathering Gradient Overlay */
 .hero-slogan-media {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  right: 0;
+  inset: 0;
   width: 100%;
+  height: 100%;
   pointer-events: none;
   user-select: none;
   overflow: hidden;
   z-index: 1;
 }
 
-@media (min-width: 768px) {
-  .hero-slogan-media {
-    width: 58%;
-  }
-}
-
-@media (min-width: 1024px) {
-  .hero-slogan-media {
-    width: 52%;
-  }
-}
-
-@media (min-width: 1280px) {
-  .hero-slogan-media {
-    width: 48%;
-  }
-}
-
 .hero-slogan-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: 70% center;
   image-rendering: auto;
   opacity: 0.95;
 }
@@ -1449,29 +1441,21 @@ details[open] .faq-icon {
   inset: 0;
   background: linear-gradient(
     to right,
-    #F4FAFD 0%,
-    rgba(244, 250, 253, 0.94) 15%,
-    rgba(244, 250, 253, 0.60) 35%,
-    rgba(244, 250, 253, 0.12) 60%,
+    rgba(244, 250, 253, 0.92) 0%,
+    rgba(244, 250, 253, 0.84) 30%,
+    rgba(244, 250, 253, 0.55) 60%,
+    rgba(244, 250, 253, 0.15) 85%,
     transparent 100%
   );
 }
 
 @media (max-width: 767px) {
-  .hero-slogan-media {
-    width: 100%;
-    opacity: 0.22;
-  }
   .hero-slogan-overlay {
     background: linear-gradient(
       to bottom,
-      rgba(244, 250, 253, 0.85) 0%,
-      rgba(244, 250, 253, 0.95) 60%,
-      #F4FAFD 100%
+      rgba(244, 250, 253, 0.92) 0%,
+      rgba(244, 250, 253, 0.86) 60%,
+      rgba(244, 250, 253, 0.65) 100%
     );
   }
 }
-
-
-
-
