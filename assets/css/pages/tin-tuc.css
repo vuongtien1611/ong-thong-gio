@@ -1,0 +1,57 @@
+/* ==========================================================================
+   TIN-TUC.CSS – CSS CHUYÊN BIỆT CHO TRANG TIN TỨC & KIẾN THỨC (DANH SÁCH)
+   Dự án: Xưởng Sản Xuất Ống Gió An Giang - CTY TNHH PHÚC THỊNH KG
+   (Các component rail, pager đã được gộp vào components.css)
+   ========================================================================== */
+
+/* == TIỆN ÍCH RIÊNG TRANG TIN TỨC == */
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Category Desktop Buttons Active */
+.category-btn[aria-pressed="true"] {
+  color: #0277B6;
+  font-weight: 700;
+  background-color: rgba(2, 119, 182, 0.08);
+  border-color: rgba(2, 119, 182, 0.2);
+}
+
+.category-btn[aria-pressed="true"] .category-count {
+  background-color: #0277B6;
+  color: #ffffff;
+}
+
+/* Mobile Category Chips Active */
+.chip-btn[aria-pressed="true"] {
+  background-color: #03045E;
+  color: #ffffff;
+  border-color: #03045E;
+  font-weight: 700;
+}
+
+.chip-btn:not([aria-pressed="true"]) {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #e2e8f0;
+}
+
+.chip-btn:not([aria-pressed="true"]):hover {
+  border-color: #0277B6;
+  color: #0277B6;
+}
+
+/* Hero Search Clear Button Animation */
+#hero-search-clear {
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+/* Anchor Scroll Margin Offset */
+#tat-ca {
+  scroll-margin-top: 96px;
+}

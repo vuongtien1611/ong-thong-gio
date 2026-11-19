@@ -1,0 +1,43 @@
+/* ==========================================================================
+   CSS TRANG CHI TIẾT DỰ ÁN (page-id: chi-tiet-du-an)
+   CÔNG TY TNHH PHÚC THỊNH KG - Xưởng sản xuất ống gió An Giang
+   (Các component hero-detail, prose-pt, toc, rail đã được gộp vào components.css)
+   ========================================================================== */
+
+/* == CUSTOM FOR CHI TIET DU AN == */
+/* Bảng thông tin dự án chống tràn mobile */
+.table-du-an {
+  display: table !important;
+  width: 100% !important;
+  table-layout: fixed;
+}
+.table-du-an th {
+  width: 38%;
+  white-space: normal;
+  word-break: break-word;
+}
+.table-du-an td {
+  width: 62%;
+  word-break: break-word;
+}
+@media (max-width: 480px) {
+  .table-du-an th {
+    width: 42%;
+    padding: 8px 10px;
+    font-size: 13.5px;
+  }
+  .table-du-an td {
+    width: 58%;
+    padding: 8px 10px;
+    font-size: 13.5px;
+  }
+}
+
+/* Lưới ảnh thi công */
+.gallery-grid-item {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.gallery-grid-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -4px rgba(3, 4, 94, 0.1);
+}

@@ -1,79 +1,8 @@
 /* ==========================================================================
    CTY TNHH PHÚC THỊNH KG - XƯỞNG SẢN XUẤT ỐNG GIÓ AN GIANG
    Trang Dự án (Danh sách) - CSS riêng: assets/css/pages/du-an.css
+   (Component pager đã được gộp vào components.css)
    ========================================================================== */
-
-/* == COMPONENT: pager == */
-.pager {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.375rem;
-}
-
-@media (min-width: 640px) {
-  .pager {
-    gap: 0.5rem;
-  }
-}
-
-.pager-btn {
-  width: 40px;
-  height: 40px;
-  min-width: 40px;
-  min-height: 40px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 0.5rem;
-  border: 1px solid #e2e8f0;
-  background-color: #ffffff;
-  color: #0B1B33;
-  font-size: 0.875rem;
-  font-weight: 600;
-  transition: all 0.2s ease;
-  user-select: none;
-  cursor: pointer;
-}
-
-.pager-btn:hover:not(:disabled):not(.active) {
-  background-color: #f8fafc;
-  border-color: #cbd5e1;
-  color: #03045E;
-}
-
-.pager-btn.active {
-  background-color: #03045E;
-  color: #ffffff;
-  border-color: #03045E;
-  cursor: default;
-}
-
-.pager-btn:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-  pointer-events: none;
-}
-
-.pager-ellipsis {
-  width: 40px;
-  height: 40px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: rgba(11, 27, 51, 0.4);
-  font-weight: 700;
-  font-size: 0.875rem;
-  user-select: none;
-}
-
-/* Ẩn nút nhảy đầu/cuối « » trên màn hình hẹp < 400px để không bị vỡ dòng */
-@media (max-width: 399px) {
-  .pager-btn-jump {
-    display: none !important;
-  }
-}
-/* == END == */
 
 /* --------------------------------------------------------------------------
    BỘ LỌC CHIP & SCROLLBAR

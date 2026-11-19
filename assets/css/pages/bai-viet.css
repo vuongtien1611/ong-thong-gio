@@ -1,0 +1,31 @@
+/* ==========================================================================
+   CSS TRANG CHI TIẾT BÀI VIẾT (page-id: bai-viet)
+   CÔNG TY TNHH PHÚC THỊNH KG - Xưởng sản xuất ống gió An Giang
+   (Các component hero-detail, prose-pt, toc, rail, share-btn đã được gộp vào components.css)
+   ========================================================================== */
+
+/* Bảng phân tích chi phí & so sánh */
+.table-so-sanh {
+  display: table !important;
+  width: 100% !important;
+  table-layout: fixed;
+}
+.table-so-sanh th {
+  width: 32%;
+}
+.table-so-sanh td {
+  width: 68%;
+  word-break: break-word;
+}
+@media (max-width: 480px) {
+  .table-so-sanh th {
+    width: 38%;
+    padding: 8px 10px;
+    font-size: 13.5px;
+  }
+  .table-so-sanh td {
+    width: 62%;
+    padding: 8px 10px;
+    font-size: 13.5px;
+  }
+}

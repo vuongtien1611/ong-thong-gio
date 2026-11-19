@@ -1,0 +1,183 @@
+{
+  "viewports": [
+    {
+      "viewport": "375x812",
+      "errors": 0,
+      "error_details": [],
+      "overflow": false,
+      "scroll_w": 375,
+      "inner_w": 375,
+      "buttons": {
+        "tallCount": 0,
+        "tallItems": [],
+        "total": 18
+      },
+      "passed": true
+    },
+    {
+      "viewport": "768x1024",
+      "errors": 0,
+      "error_details": [],
+      "overflow": false,
+      "scroll_w": 753,
+      "inner_w": 768,
+      "buttons": {
+        "tallCount": 0,
+        "tallItems": [],
+        "total": 18
+      },
+      "passed": true
+    },
+    {
+      "viewport": "1024x768",
+      "errors": 0,
+      "error_details": [],
+      "overflow": false,
+      "scroll_w": 1009,
+      "inner_w": 1024,
+      "buttons": {
+        "tallCount": 0,
+        "tallItems": [],
+        "total": 18
+      },
+      "passed": true
+    },
+    {
+      "viewport": "1280x800",
+      "errors": 0,
+      "error_details": [],
+      "overflow": false,
+      "scroll_w": 1265,
+      "inner_w": 1280,
+      "buttons": {
+        "tallCount": 0,
+        "tallItems": [],
+        "total": 14
+      },
+      "passed": true
+    },
+    {
+      "viewport": "1440x900",
+      "errors": 0,
+      "error_details": [],
+      "overflow": false,
+      "scroll_w": 1425,
+      "inner_w": 1440,
+      "buttons": {
+        "tallCount": 0,
+        "tallItems": [],
+        "total": 14
+      },
+      "passed": true
+    }
+  ],
+  "quick_links_scroll": [
+    {
+      "target": "#nha-xuong",
+      "data": {
+        "gapFromHeader": 16,
+        "headerHeight": 79,
+        "isNotCovered": true,
+        "top": 95
+      }
+    },
+    {
+      "target": "#may-moc",
+      "data": {
+        "gapFromHeader": 15.5,
+        "headerHeight": 79,
+        "isNotCovered": true,
+        "top": 94.5
+      }
+    },
+    {
+      "target": "#quy-trinh-san-xuat",
+      "data": {
+        "gapFromHeader": 28.15625,
+        "headerHeight": 79,
+        "isNotCovered": true,
+        "top": 107.15625
+      }
+    },
+    {
+      "target": "#chat-luong",
+      "data": {
+        "gapFromHeader": 28.65625,
+        "headerHeight": 79,
+        "isNotCovered": true,
+        "top": 107.65625
+      }
+    },
+    {
+      "target": "#ho-so",
+      "data": {
+        "gapFromHeader": 15.65625,
+        "headerHeight": 79,
+        "isNotCovered": true,
+        "top": 94.65625
+      }
+    }
+  ],
+  "toast_test": {
+    "data": {
+      "messageText": "H\u1ed3 s\u01a1 \u0111ang \u0111\u01b0\u1ee3c c\u1eadp nh\u1eadt, vui l\u00f2ng li\u00ean h\u1ec7 Zalo \u0111\u1ec3 nh\u1eadn b\u1ea3n m\u1edbi nh\u1ea5t.",
+      "toastExists": true,
+      "toastIsShow": true,
+      "toastRole": "status"
+    },
+    "passed": true
+  },
+  "book_3d": {
+    "default": {
+      "perspective": "1200px",
+      "transform": "matrix3d(0.951057, 0, 0.309017, 0, -0.0107845, 0.999391, 0.0331914, 0, -0.308829, -0.0348995, 0.950477, 0, 0, 0, 0, 1)"
+    },
+    "reduced_motion": {
+      "transform": "none",
+      "transition": "none"
+    },
+    "passed": true
+  },
+  "images": {
+    "total": 5,
+    "broken": 0,
+    "details": [
+      {
+        "alt": "",
+        "loaded": true,
+        "naturalHeight": 768,
+        "naturalWidth": 1376,
+        "src": "http://127.0.0.1:8122/assets/images/bento-day-chuyen.webp"
+      },
+      {
+        "alt": "Khu v\u1ef1c nh\u00e0 x\u01b0\u1edfng gia c\u00f4ng \u1ed1ng gi\u00f3 Ph\u00fac Th\u1ecbnh KG t\u1ea1i An Giang",
+        "loaded": true,
+        "naturalHeight": 896,
+        "naturalWidth": 1200,
+        "src": "http://127.0.0.1:8122/assets/images/anh-nha-xuong-lon.webp"
+      },
+      {
+        "alt": "D\u00e2y chuy\u1ec1n s\u1ea3n xu\u1ea5t \u1ed1ng gi\u00f3 t\u1ef1 \u0111\u1ed9ng t\u1ea1i x\u01b0\u1edfng Ph\u00fac Th\u1ecbnh KG",
+        "loaded": true,
+        "naturalHeight": 576,
+        "naturalWidth": 1024,
+        "src": "http://127.0.0.1:8122/assets/images/nang-luc-day-chuyen.webp"
+      },
+      {
+        "alt": "M\u00e1y c\u1eaft plasma CNC l\u1eadp tr\u00ecnh ph\u00f4i \u1ed1ng gi\u00f3",
+        "loaded": true,
+        "naturalHeight": 1024,
+        "naturalWidth": 1024,
+        "src": "http://127.0.0.1:8122/assets/images/nang-luc-may-cat.webp"
+      },
+      {
+        "alt": "B\u00eca h\u1ed3 s\u01a1 n\u0103ng l\u1ef1c C\u00f4ng ty TNHH Ph\u00fac Th\u1ecbnh KG",
+        "loaded": true,
+        "naturalHeight": 1448,
+        "naturalWidth": 1086,
+        "src": "http://127.0.0.1:8122/assets/images/ho-so-nang-luc.webp"
+      }
+    ],
+    "passed": true
+  }
+}

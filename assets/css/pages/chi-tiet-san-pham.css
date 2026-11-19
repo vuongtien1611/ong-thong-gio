@@ -1,0 +1,181 @@
+/* ==========================================================================
+   PAGE: CHI TIẾT SẢN PHẨM (9 TRANG)
+   File: assets/css/pages/chi-tiet-san-pham.css
+   Công ty TNHH Phúc Thịnh KG – Xưởng sản xuất ống gió An Giang
+   (Các component prose-pt, rail đã được gộp vào components.css)
+   ========================================================================== */
+
+#chi-tiet,
+#lien-quan {
+  scroll-margin-top: 96px;
+}
+
+/* Gallery Controls */
+.gallery-main-box {
+  cursor: zoom-in;
+}
+.gallery-nav-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.92);
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #03045E;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+.gallery-nav-btn:hover {
+  background-color: #ffffff;
+  color: #0277B6;
+  border-color: #0277B6;
+  transform: scale(1.05);
+}
+.gallery-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Thumbnail Items */
+.thumb-btn {
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  overflow: hidden;
+  padding: 4px;
+  position: relative;
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+.thumb-btn:hover {
+  border-color: #0277B6;
+}
+.thumb-btn.is-active {
+  border-color: #0277B6;
+  box-shadow: 0 0 0 2px #0277B6;
+}
+.thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.thumb-more-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(3, 4, 94, 0.65);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+}
+
+/* ==========================================================================
+   TABS (Desktop >= 1024px) & STACKED ACCORDION (Mobile/Tablet < 1024px)
+   ========================================================================== */
+
+/* Desktop Mode (>= 1024px) */
+@media (min-width: 1024px) {
+  .details-tab-nav {
+    display: flex !important;
+  }
+  .stacked-section-header {
+    display: none !important;
+  }
+  .stacked-toggle-wrap {
+    display: none !important;
+  }
+  .stacked-content {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  .stacked-fade {
+    display: none !important;
+  }
+  .tab-panel {
+    display: none;
+  }
+  .tab-panel.is-active {
+    display: block;
+  }
+}
+
+/* Mobile & Tablet Mode (< 1024px) */
+@media (max-width: 1023.98px) {
+  .details-tab-nav {
+    display: none !important;
+  }
+  .stacked-section-header {
+    display: block !important;
+  }
+  .tab-panel {
+    display: block !important;
+  }
+  .stacked-content {
+    position: relative;
+    max-height: 320px;
+    overflow: hidden;
+    transition: max-height 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .stacked-content.is-expanded {
+    max-height: none !important;
+  }
+  .stacked-fade {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background: linear-gradient(to top, #ffffff 15%, rgba(255, 255, 255, 0));
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+  .stacked-content.is-expanded .stacked-fade {
+    opacity: 0;
+  }
+  .stacked-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 16px;
+    background-color: #f8fafc;
+    border-top: 1px solid #f1f5f9;
+    color: #0277B6;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background-color 0.15s ease;
+  }
+  .stacked-toggle-btn:hover {
+    background-color: #f1f5f9;
+  }
+}
+
+/* Desktop Tab Buttons */
+.tab-trigger {
+  padding: 14px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #64748b;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  user-select: none;
+}
+.tab-trigger:hover {
+  color: #03045E;
+}
+.tab-trigger.is-active {
+  color: #03045E;
+  border-bottom-color: #0277B6;
+  font-weight: 700;
+}

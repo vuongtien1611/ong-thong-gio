@@ -47,6 +47,37 @@
   }
   </script>
 <!-- META END -->
+  <link rel="stylesheet" href="../../assets/css/components.css">
+
+  <!-- Page Specific Stylesheet -->
+  <link rel="stylesheet" href="../../assets/css/pages/chi-tiet-san-pham.css">
+
+  <!-- Schema.org Product Structured Data (Strictly without offers/reviews) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Van gió cơ điện VCD, FD",
+  "image": [
+    "https://phucthinhkg.com/assets/images/van-gio.webp",
+    "https://phucthinhkg.com/assets/images/thuc-te/ong-gio-vuong-bich-tdc.webp",
+    "https://phucthinhkg.com/assets/images/thuc-te/hop-mieng-gio-nhieu-co-tron.webp",
+    "https://phucthinhkg.com/assets/images/nang-luc-may-cat.webp",
+    "https://phucthinhkg.com/assets/images/nang-luc-day-chuyen.webp",
+    "https://phucthinhkg.com/assets/images/anh-nha-xuong-lon.webp"
+  ],
+  "description": "Gia công các loại van điều chỉnh lưu lượng VCD, van dập lửa cầu chì nhiệt FD, van một chiều NRD bằng tôn mạ kẽm và inox cho hệ thống đường ống gió HVAC.",
+  "brand": {
+    "@type": "Brand",
+    "name": "Phúc Thịnh KG"
+  },
+  "manufacturer": {
+    "@type": "Organization",
+    "name": "CÔNG TY TNHH PHÚC THỊNH KG",
+    "url": "https://phucthinhkg.com/"
+  }
+}
+  </script>
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="../../assets/images/favicon.png">
@@ -476,90 +507,472 @@
 
   <main id="main-content" class="pt-[68px] md:pt-[76px] min-h-[75vh]">
 
-    <!-- Page Hero Banner -->
-    <section class="bg-gradient-to-b from-slate-950 via-navy to-slate-900 text-white py-12 md:py-16 relative overflow-hidden border-b border-ocean/20">
-      <!-- Background Ambient Glow -->
-      <div class="absolute -top-24 -right-24 w-96 h-96 bg-ocean/15 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-aqua/10 rounded-full blur-3xl pointer-events-none"></div>
-
-      <div class="max-w-container mx-auto px-4 sm:px-6 md:px-8 relative z-10">
-        <!-- Breadcrumb Navigation -->
-        <nav class="flex items-center gap-2 text-xs text-ice/70 mb-4 flex-wrap" aria-label="Breadcrumb">
-          <a href="../../" class="hover:text-aqua transition-colors flex items-center gap-1">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <!-- Breadcrumb Bar (Thanh sáng bg-mist, không hero to) -->
+    <div class="bg-mist border-b border-slate-200 py-3.5 md:py-4">
+      <div class="max-w-container mx-auto px-5 md:px-8">
+        <nav class="flex items-center gap-2 text-xs text-ink/60 flex-wrap" aria-label="Breadcrumb">
+          <a href="../../" class="hover:text-ocean transition-colors flex items-center gap-1">
+            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
             </svg>
+            <span>Trang chủ</span>
           </a>
-          <span class="text-white/30">/</span>
-          <a href="../../san-pham/" class="hover:text-aqua transition-colors">Sản phẩm</a><span class="text-white/30">/</span>
-          <span class="text-aqua font-medium" aria-current="page">Van gió cơ điện</span>
+          <span class="text-slate-300">/</span>
+          <a href="../" class="hover:text-ocean transition-colors">Sản phẩm</a>
+          <span class="text-slate-300">/</span>
+          <a href="../?nhom=Van%20%26%20mi%E1%BB%87ng%20gi%C3%B3" class="hover:text-ocean transition-colors">Van & miệng gió</a>
+          <span class="text-slate-300">/</span>
+          <span class="text-navy font-semibold truncate max-w-[60vw]" aria-current="page">Van gió cơ điện VCD, FD</span>
         </nav>
+      </div>
+    </div>
 
-        <!-- Eyebrow Badge -->
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ocean/20 border border-aqua/30 text-aqua text-xs font-bold uppercase tracking-wider mb-3">
-          <span class="w-1.5 h-1.5 rounded-full bg-aqua animate-pulse"></span>
-          <span>PHỤ KIỆN CƠ ĐIỆN</span>
+    <!-- Product Overview Main Block (Khối chính) -->
+    <section class="py-8 md:py-12 bg-white" aria-labelledby="product-title">
+      <div class="max-w-container mx-auto px-5 md:px-8">
+        <div class="grid lg:grid-cols-10 gap-8 lg:gap-12 items-start">
+
+          <!-- Left Column: Gallery (lg:col-span-4) -->
+          <div class="lg:col-span-4 min-w-0">
+            <!-- Main Large Image Box -->
+            <div id="gallery-main-box" class="gallery-main-box aspect-square rounded-2xl border border-slate-200 bg-white p-6 relative group overflow-hidden flex items-center justify-center" tabindex="0" role="button" aria-label="Xem ảnh phóng to: Van gió cơ điện VCD, FD">
+              <!-- TODO: DỮ LIỆU MẪU – ảnh minh họa chờ ảnh sản phẩm thật -->
+              <img id="gallery-main-img" src="../../assets/images/van-gio.webp" alt="Van gió cơ điện VCD, FD - Xưởng Phúc Thịnh KG An Giang" width="500" height="500" class="w-full h-full object-contain mx-auto select-none pointer-events-none transition-transform duration-300 group-hover:scale-105">
+              
+              <!-- Hidden Lightbox Triggers for all gallery images -->
+              <div class="sr-only" aria-hidden="true">
+                
+    <a href="../../assets/images/van-gio.webp" data-lightbox="sp" data-src="../../assets/images/van-gio.webp" data-caption="Van gió cơ điện VCD, FD - Ảnh sản phẩm tiêu chuẩn" aria-label="Xem ảnh 1: Van gió cơ điện VCD, FD - Ảnh sản phẩm tiêu chuẩn">
+      <img src="../../assets/images/van-gio.webp" alt="Van gió cơ điện VCD, FD - Ảnh sản phẩm tiêu chuẩn" loading="lazy">
+    </a>
+  
+    <a href="../../assets/images/thuc-te/ong-gio-vuong-bich-tdc.webp" data-lightbox="sp" data-src="../../assets/images/thuc-te/ong-gio-vuong-bich-tdc.webp" data-caption="Thân khung van gia công tôn mạ kẽm bích TDC" aria-label="Xem ảnh 2: Thân khung van gia công tôn mạ kẽm bích TDC">
+      <img src="../../assets/images/thuc-te/ong-gio-vuong-bich-tdc.webp" alt="Thân khung van gia công tôn mạ kẽm bích TDC" loading="lazy">
+    </a>
+  
+    <a href="../../assets/images/thuc-te/hop-mieng-gio-nhieu-co-tron.webp" data-lightbox="sp" data-src="../../assets/images/thuc-te/hop-mieng-gio-nhieu-co-tron.webp" data-caption="Cụm thiết bị phụ kiện đường ống gió hoàn thiện" aria-label="Xem ảnh 3: Cụm thiết bị phụ kiện đường ống gió hoàn thiện">
+      <img src="../../assets/images/thuc-te/hop-mieng-gio-nhieu-co-tron.webp" alt="Cụm thiết bị phụ kiện đường ống gió hoàn thiện" loading="lazy">
+    </a>
+  
+    <a href="../../assets/images/nang-luc-may-cat.webp" data-lightbox="sp" data-src="../../assets/images/nang-luc-may-cat.webp" data-caption="Cắt CNC chi tiết cánh van và trục xoay" aria-label="Xem ảnh 4: Cắt CNC chi tiết cánh van và trục xoay">
+      <img src="../../assets/images/nang-luc-may-cat.webp" alt="Cắt CNC chi tiết cánh van và trục xoay" loading="lazy">
+    </a>
+  
+    <a href="../../assets/images/nang-luc-day-chuyen.webp" data-lightbox="sp" data-src="../../assets/images/nang-luc-day-chuyen.webp" data-caption="Lắp ráp cơ cấu tay gạt và cầu chì nhiệt" aria-label="Xem ảnh 5: Lắp ráp cơ cấu tay gạt và cầu chì nhiệt">
+      <img src="../../assets/images/nang-luc-day-chuyen.webp" alt="Lắp ráp cơ cấu tay gạt và cầu chì nhiệt" loading="lazy">
+    </a>
+  
+    <a href="../../assets/images/anh-nha-xuong-lon.webp" data-lightbox="sp" data-src="../../assets/images/anh-nha-xuong-lon.webp" data-caption="Kiểm tra độ êm và kín khít trước khi xuất xưởng" aria-label="Xem ảnh 6: Kiểm tra độ êm và kín khít trước khi xuất xưởng">
+      <img src="../../assets/images/anh-nha-xuong-lon.webp" alt="Kiểm tra độ êm và kín khít trước khi xuất xưởng" loading="lazy">
+    </a>
+  
+              </div>
+
+              <!-- Prev / Next Navigation Buttons (Only if > 1 image) -->
+              <button type="button" id="gallery-prev-btn" class="gallery-nav-btn absolute left-3 top-1/2 -translate-y-1/2" aria-label="Ảnh trước">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+              </button>
+              <button type="button" id="gallery-next-btn" class="gallery-nav-btn absolute right-3 top-1/2 -translate-y-1/2" aria-label="Ảnh tiếp theo">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+              </button>
+
+              <!-- Counter Pill -->
+              <span id="gallery-counter" class="absolute bottom-3 right-3 bg-navy/70 backdrop-blur-sm text-white text-xs px-2.5 py-1 rounded-full font-mono font-medium pointer-events-none">
+                1 / 6
+              </span>
+            </div>
+
+            <!-- Thumbnail Strip (5 columns) -->
+            <div class="mt-3 grid grid-cols-5 gap-2">
+              
+      <button type="button" class="thumb-btn is-active" data-thumb-index="0" aria-label="Xem ảnh 1">
+        <img src="../../assets/images/van-gio.webp" alt="Van gió cơ điện VCD, FD - Ảnh sản phẩm tiêu chuẩn" width="80" height="80" loading="lazy">
+        
+      </button>
+    
+      <button type="button" class="thumb-btn " data-thumb-index="1" aria-label="Xem ảnh 2">
+        <img src="../../assets/images/thuc-te/ong-gio-vuong-bich-tdc.webp" alt="Thân khung van gia công tôn mạ kẽm bích TDC" width="80" height="80" loading="lazy">
+        
+      </button>
+    
+      <button type="button" class="thumb-btn " data-thumb-index="2" aria-label="Xem ảnh 3">
+        <img src="../../assets/images/thuc-te/hop-mieng-gio-nhieu-co-tron.webp" alt="Cụm thiết bị phụ kiện đường ống gió hoàn thiện" width="80" height="80" loading="lazy">
+        
+      </button>
+    
+      <button type="button" class="thumb-btn " data-thumb-index="3" aria-label="Xem ảnh 4">
+        <img src="../../assets/images/nang-luc-may-cat.webp" alt="Cắt CNC chi tiết cánh van và trục xoay" width="80" height="80" loading="lazy">
+        
+      </button>
+    
+      <button type="button" class="thumb-btn " data-thumb-index="4" aria-label="Xem ảnh 5">
+        <img src="../../assets/images/nang-luc-day-chuyen.webp" alt="Lắp ráp cơ cấu tay gạt và cầu chì nhiệt" width="80" height="80" loading="lazy">
+        <span class="thumb-more-overlay">+2</span>
+      </button>
+    
+            </div>
+
+            <p class="text-[11px] text-ink/45 mt-2.5 text-center flex items-center justify-center gap-1">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+              <span>Bấm vào ảnh để phóng to lightbox (Esc để đóng)</span>
+            </p>
+          </div>
+
+          <!-- Right Column: Product Meta, Details & CTA (lg:col-span-6) -->
+          <div class="lg:col-span-6 min-w-0 flex flex-col">
+            <p class="text-xs font-bold uppercase tracking-[.16em] text-ink/55 mb-2">Van & miệng gió</p>
+            <h1 id="product-title" class="text-[26px] md:text-[34px] font-extrabold text-navy leading-tight [text-wrap:balance]">
+              Van gió cơ điện VCD, FD
+            </h1>
+
+            <!-- Meta Table dl -->
+            <dl class="mt-5 border-y border-slate-200 divide-y divide-slate-100 text-sm">
+              <div class="flex justify-between py-2.5">
+                <dt class="text-ink/55 font-medium">Mã sản phẩm</dt>
+                <dd class="text-navy font-semibold">[Đang cập nhật]</dd>
+              </div>
+              <div class="flex justify-between py-2.5">
+                <dt class="text-ink/55 font-medium">Thương hiệu</dt>
+                <dd class="text-navy font-semibold">Phúc Thịnh KG <!-- TODO: CHỜ KHÁCH XÁC NHẬN – Thương hiệu gia công Phúc Thịnh KG --></dd>
+              </div>
+              <div class="flex justify-between py-2.5">
+                <dt class="text-ink/55 font-medium">Xuất xứ</dt>
+                <dd class="text-navy font-semibold">Gia công tại xưởng An Giang</dd>
+              </div>
+              <div class="flex justify-between py-2.5">
+                <dt class="text-ink/55 font-medium">Tình trạng</dt>
+                <dd class="text-emerald-700 font-semibold flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                  <span>Gia công theo đơn</span>
+                </dd>
+              </div>
+            </dl>
+
+            <!-- Short Description -->
+            <p class="mt-5 text-sm md:text-base text-ink/70 leading-relaxed">
+              Gia công các loại van điều chỉnh lưu lượng VCD, van dập lửa cầu chì nhiệt FD, van một chiều NRD bằng tôn mạ kẽm và inox cho hệ thống đường ống gió HVAC.
+            </p>
+
+            <!-- Key Feature Highlights -->
+            <div class="mt-5 p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+              <p class="text-xs font-bold text-navy uppercase tracking-wider mb-2.5">Ưu điểm &amp; Đặc tính kỹ thuật nổi bật:</p>
+              <ul class="space-y-2 text-sm text-ink/80">
+                
+    <li class="flex items-start gap-2.5">
+      <svg class="w-4 h-4 text-ocean shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+      </svg>
+      <span>Trục van quay êm ái trên bạc lót đồng hoặc teflon, cánh van đóng mở nhẹ nhàng.</span>
+    </li>
+  
+    <li class="flex items-start gap-2.5">
+      <svg class="w-4 h-4 text-ocean shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+      </svg>
+      <span>Cầu chì nhiệt của van dập lửa tự ngắt chốt sập nhanh chóng khi nhiệt độ đạt ngưỡng 72°C.</span>
+    </li>
+  
+    <li class="flex items-start gap-2.5">
+      <svg class="w-4 h-4 text-ocean shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+      </svg>
+      <span>Khung bích TDC hoặc bích tròn đồng bộ, dễ dàng lắp ghép vào tuyến ống gió hiện hữu.</span>
+    </li>
+  
+    <li class="flex items-start gap-2.5">
+      <svg class="w-4 h-4 text-ocean shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+      </svg>
+      <span>Điều chỉnh lưu lượng chính xác, phục vụ hiệu quả công tác cân chỉnh lưu lượng (TAB).</span>
+    </li>
+  
+              </ul>
+            </div>
+
+            <!-- CTA Group -->
+            <div class="mt-6 grid sm:grid-cols-2 gap-3">
+              <a href="tel:0903995595" class="btn-primary min-h-[48px] w-full flex items-center justify-center gap-2 text-sm font-bold shadow-md" aria-label="Gọi 0903 995 595">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                <span>Gọi 0903 995 595</span>
+              </a>
+
+              <a href="https://zalo.me/0903995595" target="_blank" rel="noopener noreferrer" class="min-h-[48px] w-full rounded-full border border-slate-300 bg-white hover:bg-slate-50 text-navy font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition-all">
+                <img src="../../assets/images/zalo-icon.svg" alt="Zalo" class="w-5 h-5" width="20" height="20">
+                <span>Chat Zalo</span>
+              </a>
+
+              <div class="sm:col-span-2">
+                <a href="../../lien-he/?sp=van-gio#bao-gia" data-quote-product="van-gio" class="min-h-[48px] w-full rounded-full border-2 border-ocean text-ocean hover:bg-ocean hover:text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition-all">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                  <span>Nhận báo giá theo bản vẽ</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Delivery Footnote -->
+            <p class="text-xs text-ink/55 mt-4 flex items-center gap-2">
+              <svg class="w-4 h-4 text-ocean shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path></svg>
+              <span>Giao hàng tận chân công trình khu vực An Giang &amp; các tỉnh miền Tây.</span>
+            </p>
+          </div>
+
         </div>
-
-        <!-- H1 Heading -->
-        <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-4 leading-tight">
-          Van gió cơ điện VCD, FD
-        </h1>
-
-        <!-- Lead Paragraph -->
-        <p class="text-sm sm:text-base text-ice/85 max-w-3xl leading-relaxed">
-          Van điều chỉnh lưu lượng cánh gạt tay VCD, van một chiều, van chặn lửa cầu chì nhiệt tự ngắt khi có sự cố hỏa hoạn, gia công theo kích thước yêu cầu.
-        </p>
       </div>
     </section>
 
-    <!-- Content Stub Container -->
-    <section class="py-12 md:py-16 bg-slate-50">
-      <div class="max-w-container mx-auto px-4 sm:px-6 md:px-8">
-        
-        <div class="bg-white rounded-2xl border border-slate-200/90 p-8 sm:p-12 shadow-sm text-center max-w-2xl mx-auto">
-          <div class="w-16 h-16 rounded-2xl bg-ocean/10 text-ocean flex items-center justify-center mx-auto mb-5">
-            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
-            </svg>
+    <!-- Details & Specs Section (#chi-tiet) -->
+    <section id="chi-tiet" class="pb-14 md:pb-20 bg-white" aria-labelledby="chi-tiet-heading">
+      <div class="max-w-container mx-auto px-5 md:px-8">
+        <h2 id="chi-tiet-heading" class="sr-only">Mô tả sản phẩm &amp; Thông số kỹ thuật</h2>
+
+        <div id="chi-tiet-container" class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+          
+          <!-- Desktop Tab Bar (>= 1024px) -->
+          <div class="details-tab-nav border-b border-slate-200 bg-slate-50/70 px-6 hidden lg:flex items-center gap-2" role="tablist" aria-label="Nội dung chi tiết sản phẩm">
+            <button type="button" class="tab-trigger is-active" role="tab" id="tab-btn-mo-ta" data-tab-target="panel-mo-ta" aria-selected="true" aria-controls="panel-mo-ta">
+              Mô tả sản phẩm
+            </button>
+            <button type="button" class="tab-trigger" role="tab" id="tab-btn-thong-so" data-tab-target="panel-thong-so" aria-selected="false" aria-controls="panel-thong-so">
+              Thông số kỹ thuật
+            </button>
           </div>
 
-          <span class="inline-block px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-xs font-bold uppercase tracking-wider mb-3">
-            Đang hoàn thiện nội dung
-          </span>
+          <!-- Section 1: Mô tả sản phẩm -->
+          <div class="stacked-section border-b border-slate-200 lg:border-b-0">
+            <!-- Stacked Header for Mobile/Tablet (< 1024px) -->
+            <p class="stacked-section-header text-base font-bold text-navy p-5 pb-2 border-b border-slate-100 lg:hidden">
+              Mô tả sản phẩm
+            </p>
 
-          <h2 class="text-lg sm:text-xl font-bold text-navy mb-3">
-            Nội dung trang đang được hoàn thiện
-          </h2>
+            <!-- Panel Body -->
+            <div id="panel-mo-ta" class="tab-panel is-active p-5 sm:p-6 md:p-8" role="tabpanel" aria-labelledby="tab-btn-mo-ta">
+              <div class="stacked-content">
+                <div class="prose-pt">
+                  
+      <h3>Thiết bị điều tiết và an toàn đường ống</h3>
+      <p>
+        Trong một mạng lưới thông gió điều hòa, lưu lượng khí tại các nhánh ống thường không đồng đều do độ dài tuyến ống và trở lực cục bộ khác nhau. Van gió (Air Damper) là phụ kiện cơ khí thiết yếu giúp kỹ sư kiểm soát phân bổ lưu lượng và bảo vệ công trình khi có sự cố.
+      </p>
+      <h3>Các chủng loại van gió chính</h3>
+      <ul>
+        <li><strong>Van điều chỉnh lưu lượng (Volume Control Damper - VCD):</strong> Dùng tay gạt khóa góc hoặc bánh răng vít me để điều chỉnh độ mở cánh van, cân bằng gió lạnh cho từng khu vực phòng.</li>
+        <li><strong>Van dập lửa (Fire Damper - FD):</strong> Lắp tại vị trí ống gió xuyên qua tường hoặc sàn ngăn cháy. Khi nhiệt độ luồng khí vượt quá 72°C (hoặc 280°C), cầu chì nhiệt (Fuse Link) sẽ chảy đứt, lò xo kéo sập các cánh van lại để cô lập lửa và khói độc.</li>
+        <li><strong>Van một chiều (Non-Return Damper - NRD):</strong> Cánh van tự do mở ra khi có áp lực quạt gió thổi qua và tự động sập kín nhờ trọng lực khi quạt tắt, chống dòng khí thổi ngược.</li>
+        <li><strong>Van gắn động cơ điện (Motorized Damper):</strong> Tích hợp mô-tơ điều khiển (on/off hoặc tỷ lệ) kết nối hệ thống quản lý tòa nhà BMS hoặc tủ báo cháy.</li>
+      </ul>
+      <h3>Độ hoàn thiện cơ khí tại xưởng</h3>
+      <p>
+        Thân van và cánh van được gia công từ tôn mạ kẽm hoặc inox có độ dày từ 0.8mm – 1.5mm. Các mép cánh được chấn gân tăng cứng, gối lên nhau kín khít để hạn chế rò rỉ gió khi đóng hoàn toàn.
+      </p>
+    
+                </div>
+                <div class="stacked-fade" aria-hidden="true"></div>
+              </div>
+              <!-- Mobile Read More Toggle Button -->
+              <div class="stacked-toggle-wrap lg:hidden mt-2">
+                <button type="button" class="stacked-toggle-btn rounded-xl" aria-expanded="false" aria-controls="panel-mo-ta">
+                  <span class="stacked-toggle-text">Xem thêm</span>
+                  <span class="stacked-toggle-icon" aria-hidden="true">▾</span>
+                </button>
+              </div>
+            </div>
+          </div>
 
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
-            Nội dung chi tiết, thông số kỹ thuật chuẩn và hình ảnh gia công thực tế tại xưởng An Giang đang được cập nhật. Quý khách có nhu cầu tư vấn hoặc nhận bảng dự toán khối lượng xin vui lòng liên hệ ngay với chúng tôi.
-          </p>
+          <!-- Section 2: Thông số kỹ thuật -->
+          <div class="stacked-section">
+            <!-- Stacked Header for Mobile/Tablet (< 1024px) -->
+            <p class="stacked-section-header text-base font-bold text-navy p-5 pb-2 border-b border-slate-100 lg:hidden">
+              Thông số kỹ thuật
+            </p>
 
-          <div class="flex flex-wrap items-center justify-center gap-3">
-            <button type="button" data-quote-product="van-gio"
-              class="btn-primary flex items-center gap-2 text-xs shadow-md">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
-              </svg>
-              <span>Nhận báo giá Van gió cơ điện VCD, FD</span>
-            </button>
+            <!-- Panel Body -->
+            <div id="panel-thong-so" class="tab-panel p-5 sm:p-6 md:p-8" role="tabpanel" aria-labelledby="tab-btn-thong-so">
+              <div class="stacked-content">
+                <div class="prose-pt">
+                  <div class="table-responsive">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th class="w-1/3">Chỉ tiêu kỹ thuật</th>
+                          <th class="w-2/3">Quy cách &amp; Giá trị tiêu chuẩn</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        
+    <tr>
+      <td class="font-semibold text-navy whitespace-nowrap">Chủng loại van</td>
+      <td class="text-ink/80">VCD (lưu lượng), FD (chặn lửa), NRD (một chiều), OBD (miệng gió)</td>
+    </tr>
+  
+    <tr>
+      <td class="font-semibold text-navy whitespace-nowrap">Vật liệu khung & cánh</td>
+      <td class="text-ink/80">Tôn mạ kẽm Z8 – Z18 hoặc Inox theo yêu cầu</td>
+    </tr>
+  
+    <tr>
+      <td class="font-semibold text-navy whitespace-nowrap">Cơ cấu vận hành</td>
+      <td class="text-ink/80">Tay gạt cơ học, cầu chì nhiệt 72°C, hoặc gắn mô-tơ điện actuator</td>
+    </tr>
+  
+    <tr>
+      <td class="font-semibold text-navy whitespace-nowrap">Trục & bạc xoay</td>
+      <td class="text-ink/80">Trục thép mạ kẽm / inox, bạc xoay đồng thau hoặc teflon</td>
+    </tr>
+  
+    <tr>
+      <td class="font-semibold text-navy whitespace-nowrap">Kiểu kết nối ống</td>
+      <td class="text-ink/80">Bích vuông TDC, bích V, hoặc cổ tròn kết nối măng-xông</td>
+    </tr>
+  
+    <tr>
+      <td class="font-semibold text-navy whitespace-nowrap">Kích thước gia công</td>
+      <td class="text-ink/80">Sản xuất theo kích thước tiết diện đường ống thực tế</td>
+    </tr>
+  
+    <tr>
+      <td class="font-semibold text-navy whitespace-nowrap">Ứng dụng chính</td>
+      <td class="text-ink/80">Cân chỉnh lưu lượng gió, ngăn cháy lan, chống dòng khí ngược</td>
+    </tr>
+  
+                      </tbody>
+                    </table>
+                  </div>
+                  <p class="text-xs text-ink/55 italic mt-3">
+                    * Thông số chi tiết theo bản vẽ và yêu cầu kỹ thuật của từng công trình.
+                  </p>
+                </div>
+                <div class="stacked-fade" aria-hidden="true"></div>
+              </div>
+              <!-- Mobile Read More Toggle Button -->
+              <div class="stacked-toggle-wrap lg:hidden mt-2">
+                <button type="button" class="stacked-toggle-btn rounded-xl" aria-expanded="false" aria-controls="panel-thong-so">
+                  <span class="stacked-toggle-text">Xem thêm</span>
+                  <span class="stacked-toggle-icon" aria-hidden="true">▾</span>
+                </button>
+              </div>
+            </div>
+          </div>
 
-            <a href="https://zalo.me/0903995595" target="_blank" rel="noopener noreferrer"
-              class="bg-[#0068FF] hover:bg-[#0052cc] text-white rounded-full font-bold text-xs flex items-center gap-2 px-5 py-3 shadow-md transition-all">
-              <span>Chat Zalo tư vấn kỹ thuật</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Products Rail Section (#lien-quan) -->
+    <section id="lien-quan" class="bg-mist py-12 md:py-16 border-t border-slate-200" aria-labelledby="lien-quan-heading">
+      <div class="max-w-container mx-auto px-5 md:px-8">
+        <div class="flex items-center justify-between mb-6 sm:mb-8 flex-wrap gap-4">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[.2em] text-ink/55 mb-1">GIA CÔNG ĐỒNG BỘ</p>
+            <h2 id="lien-quan-heading" class="text-2xl sm:text-3xl font-extrabold text-navy tracking-tight [text-wrap:balance]">
+              Sản phẩm liên quan
+            </h2>
+          </div>
+          <div class="flex items-center gap-3">
+            <a href="../" class="text-sm font-bold text-ocean hover:underline inline-flex items-center gap-1">
+              <span>Xem tất cả sản phẩm</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
             </a>
-
-            <a href="tel:0903995595"
-              class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-slate-100 hover:bg-slate-200 text-navy font-bold text-xs transition-colors">
-              <svg class="w-3.5 h-3.5 text-ocean" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
-              </svg>
-              <span>Hotline 0903 995 595</span>
-            </a>
+            <div class="hidden md:flex items-center gap-2">
+              <button type="button" class="rail-btn" data-rail-prev aria-label="Sản phẩm trước">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+              </button>
+              <button type="button" class="rail-btn" data-rail-next aria-label="Sản phẩm tiếp theo">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+              </button>
+            </div>
           </div>
         </div>
 
+        <!-- Rail Wrap -->
+        <div class="rail-wrap">
+          <div class="rail">
+            
+    <article class="rail-item bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col hover:border-slate-300 transition-colors">
+      <a href="../../san-pham/mieng-gio/" class="block aspect-square bg-white p-4 border-b border-slate-100 overflow-hidden" aria-label="Xem chi tiết Miệng gió nhôm khuếch tán">
+        <img src="../../assets/images/mieng-gio.webp" alt="Miệng gió nhôm khuếch tán - Xưởng Phúc Thịnh KG" width="280" height="280" loading="lazy" class="w-full h-full object-contain mx-auto">
+      </a>
+      <div class="p-4 flex flex-col flex-1 min-w-0">
+        <p class="text-xs text-ink/55 font-medium mb-1 truncate">Van & miệng gió</p>
+        <h3 class="text-[15px] md:text-[17px] font-bold text-navy line-clamp-2 mb-3 leading-snug">
+          <a href="../../san-pham/mieng-gio/" class="hover:text-ocean transition-colors">Miệng gió nhôm khuếch tán</a>
+        </h3>
+        <div class="mt-auto pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+          <a href="../../san-pham/mieng-gio/" class="text-sm font-semibold text-ocean hover:underline whitespace-nowrap inline-flex items-center gap-1">
+            <span>Xem chi tiết</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+          </a>
+          <a href="../../lien-he/?sp=mieng-gio#bao-gia" data-quote-product="mieng-gio" class="w-9 h-9 rounded-xl border border-slate-200 hover:border-ocean hover:bg-ocean/10 text-ink/70 hover:text-ocean flex items-center justify-center transition-colors shrink-0" aria-label="Báo giá Miệng gió nhôm khuếch tán" title="Báo giá Miệng gió nhôm khuếch tán">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+          </a>
+        </div>
+      </div>
+    </article>
+  
+    <article class="rail-item bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col hover:border-slate-300 transition-colors">
+      <a href="../../san-pham/ong-gio-vuong/" class="block aspect-square bg-white p-4 border-b border-slate-100 overflow-hidden" aria-label="Xem chi tiết Ống gió vuông bích TDC">
+        <img src="../../assets/images/ong-gio-vuong.webp" alt="Ống gió vuông bích TDC - Xưởng Phúc Thịnh KG" width="280" height="280" loading="lazy" class="w-full h-full object-contain mx-auto">
+      </a>
+      <div class="p-4 flex flex-col flex-1 min-w-0">
+        <p class="text-xs text-ink/55 font-medium mb-1 truncate">Ống gió</p>
+        <h3 class="text-[15px] md:text-[17px] font-bold text-navy line-clamp-2 mb-3 leading-snug">
+          <a href="../../san-pham/ong-gio-vuong/" class="hover:text-ocean transition-colors">Ống gió vuông bích TDC</a>
+        </h3>
+        <div class="mt-auto pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+          <a href="../../san-pham/ong-gio-vuong/" class="text-sm font-semibold text-ocean hover:underline whitespace-nowrap inline-flex items-center gap-1">
+            <span>Xem chi tiết</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+          </a>
+          <a href="../../lien-he/?sp=ong-gio-vuong#bao-gia" data-quote-product="ong-gio-vuong" class="w-9 h-9 rounded-xl border border-slate-200 hover:border-ocean hover:bg-ocean/10 text-ink/70 hover:text-ocean flex items-center justify-center transition-colors shrink-0" aria-label="Báo giá Ống gió vuông bích TDC" title="Báo giá Ống gió vuông bích TDC">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+          </a>
+        </div>
+      </div>
+    </article>
+  
+    <article class="rail-item bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col hover:border-slate-300 transition-colors">
+      <a href="../../san-pham/ong-gio-tron/" class="block aspect-square bg-white p-4 border-b border-slate-100 overflow-hidden" aria-label="Xem chi tiết Ống gió tròn xoắn">
+        <img src="../../assets/images/ong-gio-tron.webp" alt="Ống gió tròn xoắn - Xưởng Phúc Thịnh KG" width="280" height="280" loading="lazy" class="w-full h-full object-contain mx-auto">
+      </a>
+      <div class="p-4 flex flex-col flex-1 min-w-0">
+        <p class="text-xs text-ink/55 font-medium mb-1 truncate">Ống gió</p>
+        <h3 class="text-[15px] md:text-[17px] font-bold text-navy line-clamp-2 mb-3 leading-snug">
+          <a href="../../san-pham/ong-gio-tron/" class="hover:text-ocean transition-colors">Ống gió tròn xoắn</a>
+        </h3>
+        <div class="mt-auto pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+          <a href="../../san-pham/ong-gio-tron/" class="text-sm font-semibold text-ocean hover:underline whitespace-nowrap inline-flex items-center gap-1">
+            <span>Xem chi tiết</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+          </a>
+          <a href="../../lien-he/?sp=ong-gio-tron#bao-gia" data-quote-product="ong-gio-tron" class="w-9 h-9 rounded-xl border border-slate-200 hover:border-ocean hover:bg-ocean/10 text-ink/70 hover:text-ocean flex items-center justify-center transition-colors shrink-0" aria-label="Báo giá Ống gió tròn xoắn" title="Báo giá Ống gió tròn xoắn">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+          </a>
+        </div>
+      </div>
+    </article>
+  
+    <article class="rail-item bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col hover:border-slate-300 transition-colors">
+      <a href="../../san-pham/ong-gio-chong-chay/" class="block aspect-square bg-white p-4 border-b border-slate-100 overflow-hidden" aria-label="Xem chi tiết Ống gió chống cháy EI">
+        <img src="../../assets/images/ong-gio-chong-chay.webp" alt="Ống gió chống cháy EI - Xưởng Phúc Thịnh KG" width="280" height="280" loading="lazy" class="w-full h-full object-contain mx-auto">
+      </a>
+      <div class="p-4 flex flex-col flex-1 min-w-0">
+        <p class="text-xs text-ink/55 font-medium mb-1 truncate">Ống gió</p>
+        <h3 class="text-[15px] md:text-[17px] font-bold text-navy line-clamp-2 mb-3 leading-snug">
+          <a href="../../san-pham/ong-gio-chong-chay/" class="hover:text-ocean transition-colors">Ống gió chống cháy EI</a>
+        </h3>
+        <div class="mt-auto pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+          <a href="../../san-pham/ong-gio-chong-chay/" class="text-sm font-semibold text-ocean hover:underline whitespace-nowrap inline-flex items-center gap-1">
+            <span>Xem chi tiết</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+          </a>
+          <a href="../../lien-he/?sp=ong-gio-chong-chay#bao-gia" data-quote-product="ong-gio-chong-chay" class="w-9 h-9 rounded-xl border border-slate-200 hover:border-ocean hover:bg-ocean/10 text-ink/70 hover:text-ocean flex items-center justify-center transition-colors shrink-0" aria-label="Báo giá Ống gió chống cháy EI" title="Báo giá Ống gió chống cháy EI">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+          </a>
+        </div>
+      </div>
+    </article>
+  
+          </div>
+        </div>
       </div>
     </section>
 
@@ -764,7 +1177,7 @@
       </div>
       <div class="flex flex-col text-left">
         <span class="text-xs font-bold text-navy">Hotline Xưởng Phúc Thịnh</span>
-        <span class="text-[10px] text-ocean font-bold leading-tight">0903 995 595 (24/7)</span>
+        <span class="text-[10px] text-ocean font-bold leading-tight">0903 995 595</span>
       </div>
     </div>
     <a href="tel:0903995595"
@@ -829,6 +1242,10 @@
 </div>
 <!-- PARTIAL:floating END -->
 
+  <!-- Page Specific JavaScript Engine (Deferred) -->
+  <script src="../../assets/js/pages/chi-tiet-san-pham.js" defer></script>
+
+  <script src="../../assets/js/components.js" defer></script>
 </body>
 
 </html>
