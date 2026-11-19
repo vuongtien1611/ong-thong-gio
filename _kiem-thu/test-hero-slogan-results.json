@@ -1,0 +1,344 @@
+{
+  "pages_vp": {
+    "gioi-thieu": [
+      {
+        "viewport": "375x812",
+        "errors": 0,
+        "overflow": false,
+        "scroll_w": 375,
+        "inner_w": 375,
+        "passed": true,
+        "h1_mobile": {
+          "h1Height": 70,
+          "h1Width": 335,
+          "text": "X\u01b0\u1edfng \u1ed1ng gi\u00f3 c\u1ee7a ng\u01b0\u1eddi mi\u1ec1n T\u00e2y"
+        }
+      },
+      {
+        "viewport": "768x1024",
+        "errors": 0,
+        "overflow": false,
+        "scroll_w": 753,
+        "inner_w": 768,
+        "passed": true
+      },
+      {
+        "viewport": "1024x768",
+        "errors": 0,
+        "overflow": false,
+        "scroll_w": 1009,
+        "inner_w": 1024,
+        "passed": true
+      },
+      {
+        "viewport": "1280x800",
+        "errors": 0,
+        "overflow": false,
+        "scroll_w": 1265,
+        "inner_w": 1280,
+        "passed": true
+      },
+      {
+        "viewport": "1440x900",
+        "errors": 0,
+        "overflow": false,
+        "scroll_w": 1425,
+        "inner_w": 1440,
+        "passed": true
+      }
+    ],
+    "thi-cong": [
+      {
+        "viewport": "375x812",
+        "errors": 0,
+        "overflow": false,
+        "scroll_w": 375,
+        "inner_w": 375,
+        "passed": true,
+        "h1_mobile": {
+          "h1Height": 106,
+          "h1Width": 335,
+          "text": "Thi c\u00f4ng \u1ed1ng gi\u00f3 tr\u1ecdn g\u00f3i, t\u1eeb b\u1ea3n v\u1ebd \u0111\u1ebfn b\u00e0n giao"
+        }
+      },
+      {
+        "viewport": "768x1024",
+        "errors": 0,
+        "overflow": false,
+        "scroll_w": 753,
+        "inner_w": 768,
+        "passed": true
+      },
+      {
+        "viewport": "1024x768",
+        "errors": 0,
+        "overflow": false,
+        "scroll_w": 1009,
+        "inner_w": 1024,
+        "passed": true
+      },
+      {
+        "viewport": "1280x800",
+        "errors": 0,
+        "overflow": false,
+        "scroll_w": 1265,
+        "inner_w": 1280,
+        "passed": true
+      },
+      {
+        "viewport": "1440x900",
+        "errors": 0,
+        "overflow": false,
+        "scroll_w": 1425,
+        "inner_w": 1440,
+        "passed": true
+      }
+    ],
+    "nang-luc-san-xuat": [
+      {
+        "viewport": "375x812",
+        "errors": 0,
+        "overflow": false,
+        "scroll_w": 375,
+        "inner_w": 375,
+        "passed": true,
+        "h1_mobile": {
+          "h1Height": 106,
+          "h1Width": 335,
+          "text": "Gia c\u00f4ng \u1ed1ng gi\u00f3 ngay t\u1ea1i x\u01b0\u1edfng An Giang"
+        }
+      },
+      {
+        "viewport": "768x1024",
+        "errors": 0,
+        "overflow": false,
+        "scroll_w": 753,
+        "inner_w": 768,
+        "passed": true
+      },
+      {
+        "viewport": "1024x768",
+        "errors": 0,
+        "overflow": false,
+        "scroll_w": 1009,
+        "inner_w": 1024,
+        "passed": true
+      },
+      {
+        "viewport": "1280x800",
+        "errors": 0,
+        "overflow": false,
+        "scroll_w": 1265,
+        "inner_w": 1280,
+        "passed": true
+      },
+      {
+        "viewport": "1440x900",
+        "errors": 0,
+        "overflow": false,
+        "scroll_w": 1425,
+        "inner_w": 1440,
+        "passed": true
+      }
+    ],
+    "du-an": [
+      {
+        "viewport": "375x812",
+        "errors": 0,
+        "overflow": false,
+        "scroll_w": 375,
+        "inner_w": 375,
+        "passed": true,
+        "h1_mobile": {
+          "h1Height": 70,
+          "h1Width": 335,
+          "text": "\u0110\u1ed3ng h\u00e0nh c\u00f9ng c\u00f4ng tr\u00ecnh mi\u1ec1n T\u00e2y"
+        }
+      },
+      {
+        "viewport": "768x1024",
+        "errors": 0,
+        "overflow": false,
+        "scroll_w": 753,
+        "inner_w": 768,
+        "passed": true
+      },
+      {
+        "viewport": "1024x768",
+        "errors": 0,
+        "overflow": false,
+        "scroll_w": 1009,
+        "inner_w": 1024,
+        "passed": true
+      },
+      {
+        "viewport": "1280x800",
+        "errors": 0,
+        "overflow": false,
+        "scroll_w": 1265,
+        "inner_w": 1280,
+        "passed": true
+      },
+      {
+        "viewport": "1440x900",
+        "errors": 0,
+        "overflow": false,
+        "scroll_w": 1425,
+        "inner_w": 1440,
+        "passed": true
+      }
+    ]
+  },
+  "quick_links_scroll": [
+    {
+      "target": "#ve-chung-toi",
+      "data": {
+        "gapFromHeader": 16,
+        "headerHeight": 79,
+        "isNotCovered": true,
+        "top": 95
+      }
+    },
+    {
+      "target": "#dinh-huong",
+      "data": {
+        "gapFromHeader": 16.25,
+        "headerHeight": 79,
+        "isNotCovered": true,
+        "top": 95.25
+      }
+    },
+    {
+      "target": "#phat-trien",
+      "data": {
+        "gapFromHeader": 16.25,
+        "headerHeight": 79,
+        "isNotCovered": true,
+        "top": 95.25
+      }
+    },
+    {
+      "target": "#hinh-anh",
+      "data": {
+        "gapFromHeader": 16,
+        "headerHeight": 79,
+        "isNotCovered": true,
+        "top": 95
+      }
+    },
+    {
+      "target": "#the-manh",
+      "data": {
+        "gapFromHeader": 16,
+        "headerHeight": 79,
+        "isNotCovered": true,
+        "top": 95
+      }
+    }
+  ],
+  "reduced_motion": {
+    "data": {
+      "animationName": "none",
+      "backgroundSize": "100% 19.2px"
+    },
+    "passed": true
+  },
+  "header_hotline": [
+    {
+      "viewport_width": 1280,
+      "metrics": {
+        "btnRight": 1233,
+        "containerPaddingRight": 32,
+        "containerRight": 1265,
+        "distToContainerRight": 32,
+        "distToVpRight": 47,
+        "isPillIntact": true,
+        "vpWidth": 1280
+      },
+      "passed": true
+    },
+    {
+      "viewport_width": 1366,
+      "metrics": {
+        "btnRight": 1284,
+        "containerPaddingRight": 32,
+        "containerRight": 1316,
+        "distToContainerRight": 32,
+        "distToVpRight": 83,
+        "isPillIntact": true,
+        "vpWidth": 1366
+      },
+      "passed": true
+    },
+    {
+      "viewport_width": 1440,
+      "metrics": {
+        "btnRight": 1321,
+        "containerPaddingRight": 32,
+        "containerRight": 1353,
+        "distToContainerRight": 32,
+        "distToVpRight": 120,
+        "isPillIntact": true,
+        "vpWidth": 1440
+      },
+      "passed": true
+    },
+    {
+      "viewport_width": 1536,
+      "metrics": {
+        "btnRight": 1369,
+        "containerPaddingRight": 32,
+        "containerRight": 1401,
+        "distToContainerRight": 32,
+        "distToVpRight": 168,
+        "isPillIntact": true,
+        "vpWidth": 1536
+      },
+      "passed": true
+    },
+    {
+      "viewport_width": 1600,
+      "metrics": {
+        "btnRight": 1401,
+        "containerPaddingRight": 32,
+        "containerRight": 1433,
+        "distToContainerRight": 32,
+        "distToVpRight": 200,
+        "isPillIntact": true,
+        "vpWidth": 1600
+      },
+      "passed": true
+    },
+    {
+      "viewport_width": 1920,
+      "metrics": {
+        "btnRight": 1561,
+        "containerPaddingRight": 32,
+        "containerRight": 1593,
+        "distToContainerRight": 32,
+        "distToVpRight": 360,
+        "isPillIntact": true,
+        "vpWidth": 1920
+      },
+      "passed": true
+    }
+  ],
+  "screenshots": {
+    "files": [
+      "hero-slogan-gioi-thieu-375.png",
+      "hero-slogan-gioi-thieu-1440.png",
+      "hero-slogan-thi-cong-375.png",
+      "hero-slogan-thi-cong-1440.png",
+      "hero-slogan-nang-luc-san-xuat-375.png",
+      "hero-slogan-nang-luc-san-xuat-1440.png",
+      "hero-slogan-du-an-375.png",
+      "hero-slogan-du-an-1440.png"
+    ],
+    "all_exist": true
+  },
+  "regression": {
+    "sync_passed": true,
+    "diff_passed": true,
+    "passed": true
+  }
+}
