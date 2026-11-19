@@ -25,9 +25,9 @@
     "section": "gioi-thieu",
     "title": "Giới Thiệu CTY TNHH Phúc Thịnh KG | Xưởng Ống Gió An Giang",
     "description": "Giới thiệu xưởng sản xuất ống gió An Giang – CTY TNHH Phúc Thịnh KG. Gia công theo bản vẽ, cung cấp và thi công hệ thống ống gió uy tín khắp miền Tây.",
-    "h1": "Công ty TNHH Phúc Thịnh KG",
-    "eyebrow": "GIỚI THIỆU",
-    "lead": "Xưởng sản xuất ống gió tại An Giang – gia công theo bản vẽ, cung cấp và thi công hệ thống ống gió cho công trình khắp miền Tây.",
+    "h1": "Xưởng ống gió của người miền Tây",
+    "eyebrow": "GIỚI THIỆU · CÔNG TY TNHH PHÚC THỊNH KG",
+    "lead": "Sản xuất, cung cấp và thi công hệ thống ống gió tại An Giang – gia công theo bản vẽ, phục vụ công trình khắp miền Tây.",
     "breadcrumb": [
       [
         "Trang chủ",
@@ -42,7 +42,9 @@
       "AboutPage",
       "BreadcrumbList"
     ],
-    "status": "done"
+    "status": "done",
+    "h1Highlight": "của người miền Tây",
+    "hero": "slogan"
   },
   {
     "id": "san-pham",
@@ -336,9 +338,9 @@
     "section": "thi-cong",
     "title": "Dịch Vụ Thi Công Lắp Đặt Ống Gió HVAC | Phúc Thịnh KG",
     "description": "Thi công lắp đặt đường ống gió điều hòa không khí, thông gió hút khói nhà xưởng và kho lạnh chuyên nghiệp tại An Giang, Cần Thơ và các tỉnh miền Tây.",
-    "h1": "Giải pháp thi công & lắp đặt hệ thống thông gió",
+    "h1": "Thi công ống gió trọn gói, từ bản vẽ đến bàn giao",
     "eyebrow": "DỊCH VỤ THI CÔNG",
-    "lead": "Trực tiếp đội ngũ thợ cơ điện của xưởng đo đạc hiện trạng, gia công chính xác theo bản vẽ và lắp đặt hoàn thiện, đảm bảo tiêu chuẩn nghiệm thu MEP và PCCC.",
+    "lead": "Khảo sát, gia công tại xưởng và lắp đặt hệ thống ống gió điều hòa, thông gió, hút khói, kho lạnh cho công trình miền Tây.",
     "breadcrumb": [
       [
         "Trang chủ",
@@ -353,7 +355,9 @@
       "Service",
       "BreadcrumbList"
     ],
-    "status": "stub"
+    "status": "stub",
+    "h1Highlight": "trọn gói",
+    "hero": "slogan"
   },
   {
     "id": "dv-ong-gio-dieu-hoa",
@@ -506,9 +510,9 @@
     "section": "nang-luc-san-xuat",
     "title": "Năng Lực Máy Móc & Nhà Xưởng Sản Xuất | Phúc Thịnh KG",
     "description": "Trang thiết bị máy cắt CNC lập trình tự động, máy chấn bích TDC khép kín tại An Giang. Chủ động 100% công suất sản xuất, đáp ứng tiến độ gấp cho công trình.",
-    "h1": "Năng lực sản xuất & máy móc gia công",
-    "eyebrow": "NĂNG LỰC NHÀ XƯỞNG",
-    "lead": "Quy mô xưởng sản xuất trực tiếp tại An Giang với dây chuyền máy cắt CNC, máy bẻ bích tự động, đáp ứng mọi yêu cầu khắt khe về kỹ thuật và tiến độ.",
+    "h1": "Gia công ống gió ngay tại xưởng An Giang",
+    "eyebrow": "NĂNG LỰC SẢN XUẤT",
+    "lead": "Từ cắt tôn, chấn, ghép mí đến kiểm tra và đóng gói – đáp ứng đơn hàng theo bản vẽ của từng công trình.",
     "breadcrumb": [
       [
         "Trang chủ",
@@ -523,7 +527,9 @@
       "AboutPage",
       "BreadcrumbList"
     ],
-    "status": "stub"
+    "status": "stub",
+    "h1Highlight": "ngay tại xưởng",
+    "hero": "slogan"
   },
   {
     "id": "du-an",
@@ -531,9 +537,9 @@
     "section": "du-an",
     "title": "Dự Án Công Trình Cung Cấp & Thi Công | Phúc Thịnh KG",
     "description": "Tổng hợp các dự án cung cấp vật tư ống gió và lắp đặt hệ thống HVAC của Phúc Thịnh KG tại An Giang, Cần Thơ, Đồng Tháp, Vĩnh Long, Cà Mau và Rạch Giá.",
-    "h1": "Mạng lưới cung ứng & thi công công trình",
-    "eyebrow": "DỰ ÁN & ĐỊA BÀN",
-    "lead": "Từ xưởng sản xuất tại An Giang, chúng tôi vận chuyển và lắp đặt ống gió nhanh chóng đến mọi công trình nhà máy, kho lạnh và tòa nhà khu vực phía Nam.",
+    "h1": "Đồng hành cùng công trình miền Tây",
+    "eyebrow": "DỰ ÁN – CÔNG TRÌNH",
+    "lead": "Hình ảnh và thông tin các công trình Phúc Thịnh KG cung cấp ống gió và thi công (đang cập nhật).",
     "breadcrumb": [
       [
         "Trang chủ",
@@ -548,7 +554,9 @@
       "CollectionPage",
       "BreadcrumbList"
     ],
-    "status": "stub"
+    "status": "stub",
+    "h1Highlight": "công trình miền Tây",
+    "hero": "slogan"
   },
   {
     "id": "da-du-an-mau",

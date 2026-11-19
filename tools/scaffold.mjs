@@ -39,6 +39,70 @@ function renderBreadcrumbs(route, root) {
         </nav>`;
 }
 
+function renderHero(route, root, bcHtml) {
+  if (route.hero === 'slogan') {
+    let h1Formatted = route.h1;
+    if (route.h1Highlight && h1Formatted.includes(route.h1Highlight)) {
+      h1Formatted = h1Formatted.replace(
+        route.h1Highlight,
+        `<span class="hl-slogan">${route.h1Highlight}</span>`
+      );
+    }
+    const navLinksHtml = `<li><a href="${root}lien-he/#bao-gia" class="text-ink/70 hover:text-navy transition-colors inline-flex items-center gap-1.5"><span>Liên hệ báo giá</span><svg class="w-4 h-4 text-ocean" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></a></li>`;
+
+    return `<!-- COMPONENT: C1-S Hero tuyên ngôn -->
+    <section class="hero-slogan relative overflow-hidden bg-mist border-b border-slate-200" aria-labelledby="page-title">
+      <div class="hero-slogan-grid" aria-hidden="true"></div>
+      <div class="relative max-w-container mx-auto px-5 md:px-8 pt-10 pb-12 md:pt-16 md:pb-16 lg:pt-20 lg:pb-20">
+        <!-- Breadcrumb sáng -->
+        ${bcHtml}
+        <!-- Nhãn trang -->
+        <p class="mt-8 text-xs font-bold uppercase tracking-[.2em] text-ink/65">${route.eyebrow}</p>
+        <!-- Slogan = H1 -->
+        <h1 id="page-title" class="mt-4 max-w-[20ch] text-[32px] sm:text-[42px] lg:text-[56px] xl:text-[60px] leading-[1.1] font-extrabold tracking-tight text-navy [text-wrap:balance]">
+          ${h1Formatted}
+        </h1>
+        <p class="mt-6 max-w-2xl text-base md:text-lg leading-relaxed text-ink/70">${route.lead}</p>
+        <!-- Link nhảy nhanh trong trang -->
+        <nav aria-label="Nội dung trang" class="mt-10 pt-6 border-t border-slate-200">
+          <ul class="flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold">
+            ${navLinksHtml}
+          </ul>
+        </nav>
+      </div>
+    </section>`;
+  }
+
+  // Default dark hero
+  return `<!-- Page Hero Banner -->
+    <section class="bg-gradient-to-b from-slate-950 via-navy to-slate-900 text-white py-12 md:py-16 relative overflow-hidden border-b border-ocean/20">
+      <!-- Background Ambient Glow -->
+      <div class="absolute -top-24 -right-24 w-96 h-96 bg-ocean/15 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-aqua/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-container mx-auto px-4 sm:px-6 md:px-8 relative z-10">
+        <!-- Breadcrumb Navigation -->
+        ${bcHtml}
+
+        <!-- Eyebrow Badge -->
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ocean/20 border border-aqua/30 text-aqua text-xs font-bold uppercase tracking-wider mb-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-aqua animate-pulse"></span>
+          <span>${route.eyebrow}</span>
+        </div>
+
+        <!-- H1 Heading -->
+        <h1 id="page-title" class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-4 leading-tight">
+          ${route.h1}
+        </h1>
+
+        <!-- Lead Paragraph -->
+        <p class="text-sm sm:text-base text-ice/85 max-w-3xl leading-relaxed">
+          ${route.lead}
+        </p>
+      </div>
+    </section>`;
+}
+
 function renderQuoteCta(route, root) {
   if (route.id.startsWith('sp-')) {
     const slug = route.id.replace(/^sp-/, '');
@@ -91,6 +155,7 @@ for (const route of routes) {
   const root = level === 0 ? '' : (level === 1 ? '../' : '../../');
   const bcHtml = renderBreadcrumbs(route, root);
   const quoteCta = renderQuoteCta(route, root);
+  const heroHtml = renderHero(route, root, bcHtml);
 
   let pageContent = template
     .replaceAll('{{PAGE}}', route.id)
@@ -100,6 +165,7 @@ for (const route of routes) {
     .replaceAll('{{EYEBROW}}', route.eyebrow)
     .replaceAll('{{LEAD}}', route.lead)
     .replaceAll('{{TITLE}}', route.h1)
+    .replaceAll('{{HERO_SECTION}}', heroHtml)
     .replaceAll('{{BREADCRUMB_HTML}}', bcHtml)
     .replaceAll('{{QUOTE_CTA}}', quoteCta);
 
