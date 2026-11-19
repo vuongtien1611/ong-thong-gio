@@ -9,9 +9,14 @@
     "eyebrow": "XƯỞNG GIA CÔNG CƠ KHÍ & HỆ THỐNG HVAC",
     "lead": "Gia công ống gió chuẩn kỹ thuật, đúng tiến độ bản vẽ và cung cấp vật tư trọn gói cho công trình toàn khu vực phía Nam. Sản xuất trực tiếp – giá gốc tận xưởng.",
     "breadcrumb": [
-      ["Trang chủ", null]
+      [
+        "Trang chủ",
+        null
+      ]
     ],
-    "schema": ["LocalBusiness"],
+    "schema": [
+      "LocalBusiness"
+    ],
     "status": "ready"
   },
   {
@@ -24,10 +29,19 @@
     "eyebrow": "GIỚI THIỆU DOANH NGHIỆP",
     "lead": "Xưởng sản xuất trực tiếp tại An Giang, tối ưu 15 - 20% chi phí trung gian, chủ động tiến độ cấp hàng và đồng hành kỹ thuật dài lâu cùng các nhà thầu cơ điện.",
     "breadcrumb": [
-      ["Trang chủ", ""],
-      ["Giới thiệu", null]
+      [
+        "Trang chủ",
+        ""
+      ],
+      [
+        "Giới thiệu",
+        null
+      ]
     ],
-    "schema": ["AboutPage", "BreadcrumbList"],
+    "schema": [
+      "AboutPage",
+      "BreadcrumbList"
+    ],
     "status": "stub"
   },
   {
@@ -40,10 +54,19 @@
     "eyebrow": "SẢN PHẨM GIA CÔNG",
     "lead": "Đáp ứng đa dạng quy cách tôn mạ kẽm, inox, bảo ôn cách nhiệt và chống cháy theo tiêu chuẩn hiện hành cho nhà xưởng, tòa nhà và kho bảo quản.",
     "breadcrumb": [
-      ["Trang chủ", ""],
-      ["Sản phẩm", null]
+      [
+        "Trang chủ",
+        ""
+      ],
+      [
+        "Sản phẩm",
+        null
+      ]
     ],
-    "schema": ["CollectionPage", "BreadcrumbList"],
+    "schema": [
+      "CollectionPage",
+      "BreadcrumbList"
+    ],
     "status": "stub"
   },
   {
@@ -56,11 +79,23 @@
     "eyebrow": "SẢN PHẨM ỐNG GIÓ",
     "lead": "Gia công tôn mạ kẽm Z8 - Z18 theo kích thước bản vẽ thiết kế công trình, bích đúc liền chắc chắn, thi công lắp đặt nhanh chóng.",
     "breadcrumb": [
-      ["Trang chủ", ""],
-      ["Sản phẩm", "san-pham/"],
-      ["Ống gió vuông bích TDC", null]
+      [
+        "Trang chủ",
+        ""
+      ],
+      [
+        "Sản phẩm",
+        "san-pham/"
+      ],
+      [
+        "Ống gió vuông bích TDC",
+        null
+      ]
     ],
-    "schema": ["Product", "BreadcrumbList"],
+    "schema": [
+      "Product",
+      "BreadcrumbList"
+    ],
     "status": "stub"
   },
   {
@@ -73,11 +108,23 @@
     "eyebrow": "SẢN PHẨM ỐNG GIÓ",
     "lead": "Lưu lượng khí ổn định, gân xoắn tăng cứng cơ học vượt trội, mối ghép mí kín khít hạn chế tối đa rò rỉ khí lạnh trong vận hành.",
     "breadcrumb": [
-      ["Trang chủ", ""],
-      ["Sản phẩm", "san-pham/"],
-      ["Ống gió tròn xoắn", null]
+      [
+        "Trang chủ",
+        ""
+      ],
+      [
+        "Sản phẩm",
+        "san-pham/"
+      ],
+      [
+        "Ống gió tròn xoắn",
+        null
+      ]
     ],
-    "schema": ["Product", "BreadcrumbList"],
+    "schema": [
+      "Product",
+      "BreadcrumbList"
+    ],
     "status": "stub"
   },
   {
@@ -90,11 +137,23 @@
     "eyebrow": "SẢN PHẨM ỐNG GIÓ",
     "lead": "Độ dày chuẩn kỹ thuật, lớp mạ kẽm đồng đều chống oxy hóa, đảm bảo tuổi thọ công trình đường ống trên 15 năm vận hành liên tục.",
     "breadcrumb": [
-      ["Trang chủ", ""],
-      ["Sản phẩm", "san-pham/"],
-      ["Ống gió tôn tráng kẽm", null]
+      [
+        "Trang chủ",
+        ""
+      ],
+      [
+        "Sản phẩm",
+        "san-pham/"
+      ],
+      [
+        "Ống gió tôn tráng kẽm",
+        null
+      ]
     ],
-    "schema": ["Product", "BreadcrumbList"],
+    "schema": [
+      "Product",
+      "BreadcrumbList"
+    ],
     "status": "stub"
   },
   {
@@ -107,11 +166,23 @@
     "eyebrow": "SẢN PHẨM BẢO ÔN",
     "lead": "Bảo ôn chống đọng sương chuyên dụng cho hệ lạnh, dán sẵn tại xưởng bằng keo liên kết chuyên dụng, thi công bàn giao nhanh tại công trường.",
     "breadcrumb": [
-      ["Trang chủ", ""],
-      ["Sản phẩm", "san-pham/"],
-      ["Ống gió dán cách nhiệt", null]
+      [
+        "Trang chủ",
+        ""
+      ],
+      [
+        "Sản phẩm",
+        "san-pham/"
+      ],
+      [
+        "Ống gió dán cách nhiệt",
+        null
+      ]
     ],
-    "schema": ["Product", "BreadcrumbList"],
+    "schema": [
+      "Product",
+      "BreadcrumbList"
+    ],
     "status": "stub"
   },
   {
@@ -124,11 +195,23 @@
     "eyebrow": "TIÊU CHUẨN PCCC",
     "lead": "Đạt giới hạn chịu lửa theo quy chuẩn hiện hành, kết cấu tấm bọc chống cháy đồng bộ, hỗ trợ hồ sơ nghiệm thu phòng cháy chữa cháy công trình.",
     "breadcrumb": [
-      ["Trang chủ", ""],
-      ["Sản phẩm", "san-pham/"],
-      ["Ống gió chống cháy EI", null]
+      [
+        "Trang chủ",
+        ""
+      ],
+      [
+        "Sản phẩm",
+        "san-pham/"
+      ],
+      [
+        "Ống gió chống cháy EI",
+        null
+      ]
     ],
-    "schema": ["Product", "BreadcrumbList"],
+    "schema": [
+      "Product",
+      "BreadcrumbList"
+    ],
     "status": "stub"
   },
   {
@@ -141,11 +224,23 @@
     "eyebrow": "PHỤ KIỆN KẾT NỐI",
     "lead": "Linh hoạt, thi công nhanh tại các vị trí đầu kết nối miệng gió, giảm rung động truyền từ máy lạnh đến hệ thống trần thạch cao hoàn thiện.",
     "breadcrumb": [
-      ["Trang chủ", ""],
-      ["Sản phẩm", "san-pham/"],
-      ["Ống gió mềm nhôm", null]
+      [
+        "Trang chủ",
+        ""
+      ],
+      [
+        "Sản phẩm",
+        "san-pham/"
+      ],
+      [
+        "Ống gió mềm nhôm",
+        null
+      ]
     ],
-    "schema": ["Product", "BreadcrumbList"],
+    "schema": [
+      "Product",
+      "BreadcrumbList"
+    ],
     "status": "stub"
   },
   {
@@ -158,11 +253,23 @@
     "eyebrow": "PHỤ KIỆN CƠ ĐIỆN",
     "lead": "Van điều chỉnh lưu lượng cánh gạt tay VCD, van một chiều, van chặn lửa cầu chì nhiệt tự ngắt khi có sự cố hỏa hoạn, gia công theo kích thước yêu cầu.",
     "breadcrumb": [
-      ["Trang chủ", ""],
-      ["Sản phẩm", "san-pham/"],
-      ["Van gió cơ điện", null]
+      [
+        "Trang chủ",
+        ""
+      ],
+      [
+        "Sản phẩm",
+        "san-pham/"
+      ],
+      [
+        "Van gió cơ điện",
+        null
+      ]
     ],
-    "schema": ["Product", "BreadcrumbList"],
+    "schema": [
+      "Product",
+      "BreadcrumbList"
+    ],
     "status": "stub"
   },
   {
@@ -175,11 +282,23 @@
     "eyebrow": "PHỤ KIỆN CỬA GIÓ",
     "lead": "Miệng gió nan đơn, nan đôi, khuếch tán 4 hướng, lá sách chống mưa và khe linear sang trọng, độ hoàn thiện cao cho công trình dân dụng và công nghiệp.",
     "breadcrumb": [
-      ["Trang chủ", ""],
-      ["Sản phẩm", "san-pham/"],
-      ["Miệng gió nhôm", null]
+      [
+        "Trang chủ",
+        ""
+      ],
+      [
+        "Sản phẩm",
+        "san-pham/"
+      ],
+      [
+        "Miệng gió nhôm",
+        null
+      ]
     ],
-    "schema": ["Product", "BreadcrumbList"],
+    "schema": [
+      "Product",
+      "BreadcrumbList"
+    ],
     "status": "stub"
   },
   {
@@ -192,11 +311,23 @@
     "eyebrow": "PHỤ KIỆN CƠ KHÍ",
     "lead": "Nhận sản xuất máng cáp tôn sơn tĩnh điện/mạ kẽm và các chi tiết cơ khí đột dập CNC theo bản vẽ kỹ thuật, chịu tải trọng lớn, kết nối phụ kiện đồng bộ.",
     "breadcrumb": [
-      ["Trang chủ", ""],
-      ["Sản phẩm", "san-pham/"],
-      ["Máng cáp & thang cáp", null]
+      [
+        "Trang chủ",
+        ""
+      ],
+      [
+        "Sản phẩm",
+        "san-pham/"
+      ],
+      [
+        "Máng cáp & thang cáp",
+        null
+      ]
     ],
-    "schema": ["Product", "BreadcrumbList"],
+    "schema": [
+      "Product",
+      "BreadcrumbList"
+    ],
     "status": "stub"
   },
   {
@@ -209,10 +340,19 @@
     "eyebrow": "DỊCH VỤ THI CÔNG",
     "lead": "Trực tiếp đội ngũ thợ cơ điện của xưởng đo đạc hiện trạng, gia công chính xác theo bản vẽ và lắp đặt hoàn thiện, đảm bảo tiêu chuẩn nghiệm thu MEP và PCCC.",
     "breadcrumb": [
-      ["Trang chủ", ""],
-      ["Thi công", null]
+      [
+        "Trang chủ",
+        ""
+      ],
+      [
+        "Thi công",
+        null
+      ]
     ],
-    "schema": ["Service", "BreadcrumbList"],
+    "schema": [
+      "Service",
+      "BreadcrumbList"
+    ],
     "status": "stub"
   },
   {
@@ -225,11 +365,23 @@
     "eyebrow": "HẠNG MỤC THI CÔNG",
     "lead": "Thi công trọn gói đường ống gió cấp lạnh, hồi trần, tiêu âm giảm ồn và bọc bảo ôn chống đọng sương hoàn hảo cho các công trình yêu cầu thẩm mỹ và độ lạnh sâu.",
     "breadcrumb": [
-      ["Trang chủ", ""],
-      ["Thi công", "thi-cong/"],
-      ["Điều hòa trung tâm", null]
+      [
+        "Trang chủ",
+        ""
+      ],
+      [
+        "Thi công",
+        "thi-cong/"
+      ],
+      [
+        "Điều hòa trung tâm",
+        null
+      ]
     ],
-    "schema": ["Service", "BreadcrumbList"],
+    "schema": [
+      "Service",
+      "BreadcrumbList"
+    ],
     "status": "stub"
   },
   {
@@ -242,11 +394,23 @@
     "eyebrow": "HẠNG MỤC THI CÔNG",
     "lead": "Cấp khí tươi áp suất dương lọc sạch bụi, kết hợp quạt hút khí nóng cưỡng bức trên mái giúp giảm nhiệt độ nhà máy may mặc, cơ khí & kho vận logistics.",
     "breadcrumb": [
-      ["Trang chủ", ""],
-      ["Thi công", "thi-cong/"],
-      ["Thông gió & hút khói xưởng", null]
+      [
+        "Trang chủ",
+        ""
+      ],
+      [
+        "Thi công",
+        "thi-cong/"
+      ],
+      [
+        "Thông gió & hút khói xưởng",
+        null
+      ]
     ],
-    "schema": ["Service", "BreadcrumbList"],
+    "schema": [
+      "Service",
+      "BreadcrumbList"
+    ],
     "status": "stub"
   },
   {
@@ -259,11 +423,23 @@
     "eyebrow": "HẠNG MỤC THI CÔNG",
     "lead": "Gia công và lắp đặt ống gió chống cháy chuẩn QCVN 06:2022/BXD, kiểm định chặt chẽ, đảm bảo an toàn tuyệt đối cho người sử dụng khi có sự cố hỏa hoạn.",
     "breadcrumb": [
-      ["Trang chủ", ""],
-      ["Thi công", "thi-cong/"],
-      ["Chống cháy EI & tạo áp", null]
+      [
+        "Trang chủ",
+        ""
+      ],
+      [
+        "Thi công",
+        "thi-cong/"
+      ],
+      [
+        "Chống cháy EI & tạo áp",
+        null
+      ]
     ],
-    "schema": ["Service", "BreadcrumbList"],
+    "schema": [
+      "Service",
+      "BreadcrumbList"
+    ],
     "status": "stub"
   },
   {
@@ -276,11 +452,23 @@
     "eyebrow": "HẠNG MỤC THI CÔNG",
     "lead": "Inox 304, dán cách nhiệt kép kháng muối mặn đặc thù vùng sông nước miền Tây, ngăn ngừa vi khuẩn và bảo toàn nhiệt độ lạnh sâu trong kho bảo quản.",
     "breadcrumb": [
-      ["Trang chủ", ""],
-      ["Thi công", "thi-cong/"],
-      ["Kho lạnh & thủy sản", null]
+      [
+        "Trang chủ",
+        ""
+      ],
+      [
+        "Thi công",
+        "thi-cong/"
+      ],
+      [
+        "Kho lạnh & thủy sản",
+        null
+      ]
     ],
-    "schema": ["Service", "BreadcrumbList"],
+    "schema": [
+      "Service",
+      "BreadcrumbList"
+    ],
     "status": "stub"
   },
   {
@@ -293,11 +481,23 @@
     "eyebrow": "HẠNG MỤC THI CÔNG",
     "lead": "Khắc phục triệt để tình trạng rò rỉ áp suất khí, ồn rung đường ống gió, cân bằng lưu lượng phân phối đồng đều tại tất cả các miệng gió công trình.",
     "breadcrumb": [
-      ["Trang chủ", ""],
-      ["Thi công", "thi-cong/"],
-      ["Bảo trì & cân chỉnh TAB", null]
+      [
+        "Trang chủ",
+        ""
+      ],
+      [
+        "Thi công",
+        "thi-cong/"
+      ],
+      [
+        "Bảo trì & cân chỉnh TAB",
+        null
+      ]
     ],
-    "schema": ["Service", "BreadcrumbList"],
+    "schema": [
+      "Service",
+      "BreadcrumbList"
+    ],
     "status": "stub"
   },
   {
@@ -310,10 +510,19 @@
     "eyebrow": "NĂNG LỰC NHÀ XƯỞNG",
     "lead": "Quy mô xưởng sản xuất trực tiếp tại An Giang với dây chuyền máy cắt CNC, máy bẻ bích tự động, đáp ứng mọi yêu cầu khắt khe về kỹ thuật và tiến độ.",
     "breadcrumb": [
-      ["Trang chủ", ""],
-      ["Năng lực sản xuất", null]
+      [
+        "Trang chủ",
+        ""
+      ],
+      [
+        "Năng lực sản xuất",
+        null
+      ]
     ],
-    "schema": ["AboutPage", "BreadcrumbList"],
+    "schema": [
+      "AboutPage",
+      "BreadcrumbList"
+    ],
     "status": "stub"
   },
   {
@@ -326,10 +535,19 @@
     "eyebrow": "DỰ ÁN & ĐỊA BÀN",
     "lead": "Từ xưởng sản xuất tại An Giang, chúng tôi vận chuyển và lắp đặt ống gió nhanh chóng đến mọi công trình nhà máy, kho lạnh và tòa nhà khu vực phía Nam.",
     "breadcrumb": [
-      ["Trang chủ", ""],
-      ["Dự án", null]
+      [
+        "Trang chủ",
+        ""
+      ],
+      [
+        "Dự án",
+        null
+      ]
     ],
-    "schema": ["CollectionPage", "BreadcrumbList"],
+    "schema": [
+      "CollectionPage",
+      "BreadcrumbList"
+    ],
     "status": "stub"
   },
   {
@@ -342,11 +560,23 @@
     "eyebrow": "CHI TIẾT DỰ ÁN",
     "lead": "Sản xuất và thi công toàn bộ hệ thống đường ống gió cấp lạnh bọc bảo ôn, van gió dập lửa FD và cửa gió khuếch tán đáp ứng nghiêm ngặt tiêu chuẩn HACCP.",
     "breadcrumb": [
-      ["Trang chủ", ""],
-      ["Dự án", "du-an/"],
-      ["Dự án mẫu", null]
+      [
+        "Trang chủ",
+        ""
+      ],
+      [
+        "Dự án",
+        "du-an/"
+      ],
+      [
+        "Dự án mẫu",
+        null
+      ]
     ],
-    "schema": ["Article", "BreadcrumbList"],
+    "schema": [
+      "Article",
+      "BreadcrumbList"
+    ],
     "status": "stub"
   },
   {
@@ -359,10 +589,19 @@
     "eyebrow": "TIN TỨC & KỸ THUẬT",
     "lead": "Tổng hợp kinh nghiệm lựa chọn vật liệu tôn, quy chuẩn chống cháy PCCC và phương pháp tối ưu hóa chi phí đường ống cho kỹ sư và nhà thầu cơ điện.",
     "breadcrumb": [
-      ["Trang chủ", ""],
-      ["Tin tức", null]
+      [
+        "Trang chủ",
+        ""
+      ],
+      [
+        "Tin tức",
+        null
+      ]
     ],
-    "schema": ["CollectionPage", "BreadcrumbList"],
+    "schema": [
+      "CollectionPage",
+      "BreadcrumbList"
+    ],
     "status": "stub"
   },
   {
@@ -375,11 +614,23 @@
     "eyebrow": "BẢNG GIÁ THAM KHẢO",
     "lead": "Tổng hợp chi phí gia công theo m² tôn mạ kẽm từ 0.58mm đến 1.15mm và các yếu tố ảnh hưởng trực tiếp đến giá thành vật tư đường ống công trình.",
     "breadcrumb": [
-      ["Trang chủ", ""],
-      ["Tin tức", "tin-tuc/"],
-      ["Bảng giá ống gió tham khảo", null]
+      [
+        "Trang chủ",
+        ""
+      ],
+      [
+        "Tin tức",
+        "tin-tuc/"
+      ],
+      [
+        "Bảng giá ống gió tham khảo",
+        null
+      ]
     ],
-    "schema": ["Article", "BreadcrumbList"],
+    "schema": [
+      "Article",
+      "BreadcrumbList"
+    ],
     "status": "stub"
   },
   {
@@ -392,11 +643,23 @@
     "eyebrow": "CẨM NANG KỸ THUẬT",
     "lead": "Các bước dán mút xốp PE foam, dán băng keo bạc và xử lý cầu nhiệt tại các vị trí giá treo đỡ đường ống gió trong môi trường độ ẩm cao.",
     "breadcrumb": [
-      ["Trang chủ", ""],
-      ["Tin tức", "tin-tuc/"],
-      ["Chọn ống gió nhà xưởng kho lạnh", null]
+      [
+        "Trang chủ",
+        ""
+      ],
+      [
+        "Tin tức",
+        "tin-tuc/"
+      ],
+      [
+        "Chọn ống gió nhà xưởng kho lạnh",
+        null
+      ]
     ],
-    "schema": ["Article", "BreadcrumbList"],
+    "schema": [
+      "Article",
+      "BreadcrumbList"
+    ],
     "status": "stub"
   },
   {
@@ -409,11 +672,23 @@
     "eyebrow": "HƯỚNG DẪN THI CÔNG",
     "lead": "Quy trình 5 bước kiểm soát chất lượng từ bản vẽ phối hợp kết cấu đến lắp dựng ty treo, bọc bảo ôn và thử nghiệm áp suất nghiệm thu công trình.",
     "breadcrumb": [
-      ["Trang chủ", ""],
-      ["Tin tức", "tin-tuc/"],
-      ["Quy trình thi công ống gió", null]
+      [
+        "Trang chủ",
+        ""
+      ],
+      [
+        "Tin tức",
+        "tin-tuc/"
+      ],
+      [
+        "Quy trình thi công ống gió",
+        null
+      ]
     ],
-    "schema": ["Article", "BreadcrumbList"],
+    "schema": [
+      "Article",
+      "BreadcrumbList"
+    ],
     "status": "stub"
   },
   {
@@ -426,11 +701,20 @@
     "eyebrow": "LIÊN HỆ & BÁO GIÁ",
     "lead": "Gửi nhu cầu hoặc bản vẽ CAD/PDF – kỹ thuật xưởng Phúc Thịnh KG bóc tách khối lượng và phản hồi báo giá sớm nhất.",
     "breadcrumb": [
-      ["Trang chủ", ""],
-      ["Liên hệ", null]
+      [
+        "Trang chủ",
+        ""
+      ],
+      [
+        "Liên hệ",
+        null
+      ]
     ],
-    "schema": ["ContactPage", "LocalBusiness", "BreadcrumbList"],
+    "schema": [
+      "ContactPage",
+      "LocalBusiness",
+      "BreadcrumbList"
+    ],
     "status": "done"
   }
 ]
-
