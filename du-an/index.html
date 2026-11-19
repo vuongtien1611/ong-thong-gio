@@ -42,6 +42,81 @@
   </script>
 <!-- META END -->
 
+  <link rel="stylesheet" href="../assets/css/pages/du-an.css">
+
+  <!-- Schema.org CollectionPage & ItemList -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Dự án công trình | Phúc Thịnh KG",
+    "description": "Tổng hợp các dự án cung cấp vật tư ống gió và thi công hệ thống HVAC của Phúc Thịnh KG tại An Giang và miền Tây.",
+    "url": "https://phucthinhkg.com/du-an/",
+    "mainEntity": {
+      "@type": "ItemList",
+      "name": "Dự án tiêu biểu",
+      "description": "Dữ liệu minh họa danh mục công trình ống gió và HVAC tiêu biểu",
+      "numberOfItems": 9,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Hệ thống thông gió nhà xưởng sản xuất",
+          "url": "https://phucthinhkg.com/du-an/du-an-mau/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ống gió bảo ôn kho lạnh thủy sản",
+          "url": "https://phucthinhkg.com/du-an/du-an-mau/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Ống gió điều hòa văn phòng",
+          "url": "https://phucthinhkg.com/du-an/du-an-mau/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Hút khói – tạo áp cầu thang tòa nhà",
+          "url": "https://phucthinhkg.com/du-an/du-an-mau/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Ống gió bếp nhà hàng",
+          "url": "https://phucthinhkg.com/du-an/du-an-mau/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "Thông gió tầng hầm",
+          "url": "https://phucthinhkg.com/du-an/du-an-mau/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "Cải tạo hệ thống ống gió hiện hữu",
+          "url": "https://phucthinhkg.com/du-an/du-an-mau/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "Ống gió phòng sạch",
+          "url": "https://phucthinhkg.com/du-an/du-an-mau/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "Ống gió khu khám bệnh",
+          "url": "https://phucthinhkg.com/du-an/du-an-mau/"
+        }
+      ]
+    }
+  }
+  </script>
+
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="../assets/images/favicon.png">
   <link rel="apple-touch-icon" href="../assets/images/favicon.png">
@@ -512,53 +587,339 @@
       </div>
     </section>
 
-    <!-- Content Stub Container -->
-    <section class="py-12 md:py-16 bg-slate-50">
-      <div class="max-w-container mx-auto px-4 sm:px-6 md:px-8">
+    <!-- S2: Danh sách dự án tiêu biểu (Nền trắng) -->
+    <section id="danh-sach" class="py-14 md:py-20 bg-white scroll-mt-20 md:scroll-mt-24" aria-labelledby="danh-sach-title">
+      <div class="max-w-container mx-auto px-5 md:px-8">
         
-        <div class="bg-white rounded-2xl border border-slate-200/90 p-8 sm:p-12 shadow-sm text-center max-w-2xl mx-auto">
-          <div class="w-16 h-16 rounded-2xl bg-ocean/10 text-ocean flex items-center justify-center mx-auto mb-5">
-            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
-            </svg>
+        <!-- Đầu khối: Tiêu đề + TODO + Số lượng dự án -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-slate-200">
+          <div class="min-w-0">
+            <span class="text-xs font-bold uppercase tracking-[.2em] text-ink/55 block mb-1">DANH MỤC CÔNG TRÌNH</span>
+            <h2 id="danh-sach-title" class="text-[26px] md:text-[34px] font-extrabold tracking-tight text-navy leading-tight [text-wrap:balance]">
+              Dự án tiêu biểu
+            </h2>
+            <p class="mt-2 text-sm text-ink/55">
+              Hình ảnh và nội dung đang là dữ liệu minh họa. <!-- TODO: DỮ LIỆU MẪU – Chờ khách xác nhận hình ảnh và thông tin dự án thật -->
+            </p>
           </div>
-
-          <span class="inline-block px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-xs font-bold uppercase tracking-wider mb-3">
-            Đang hoàn thiện nội dung
-          </span>
-
-          <h2 class="text-lg sm:text-xl font-bold text-navy mb-3">
-            Nội dung trang đang được hoàn thiện
-          </h2>
-
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
-            Nội dung chi tiết, thông số kỹ thuật chuẩn và hình ảnh gia công thực tế tại xưởng An Giang đang được cập nhật. Quý khách có nhu cầu tư vấn hoặc nhận bảng dự toán khối lượng xin vui lòng liên hệ ngay với chúng tôi.
-          </p>
-
-          <div class="flex flex-wrap items-center justify-center gap-3">
-            <a href="../lien-he/#bao-gia"
-              class="btn-primary flex items-center gap-2 text-xs shadow-md">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
-              </svg>
-              <span>Liên hệ nhận báo giá</span>
-            </a>
-
-            <a href="https://zalo.me/0903995595" target="_blank" rel="noopener noreferrer"
-              class="bg-[#0068FF] hover:bg-[#0052cc] text-white rounded-full font-bold text-xs flex items-center gap-2 px-5 py-3 shadow-md transition-all">
-              <span>Chat Zalo tư vấn kỹ thuật</span>
-            </a>
-
-            <a href="tel:0903995595"
-              class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-slate-100 hover:bg-slate-200 text-navy font-bold text-xs transition-colors">
-              <svg class="w-3.5 h-3.5 text-ocean" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
-              </svg>
-              <span>Hotline 0903 995 595</span>
-            </a>
+          <div class="shrink-0">
+            <p id="du-an-count" class="text-sm font-semibold text-ink/70 bg-slate-50 border border-slate-200 px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5" aria-live="polite">
+              <span class="w-2 h-2 rounded-full bg-ocean shrink-0"></span>
+              <span>Hiển thị <strong id="count-number" class="text-navy font-bold">9</strong> dự án</span>
+            </p>
           </div>
         </div>
 
+        <!-- Thanh chip lọc loại công trình: 1 hàng cuộn ngang trên mobile -->
+        <nav aria-label="Bộ lọc loại công trình" class="mt-6">
+          <div class="filter-chips-wrap flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none -mx-5 px-5 md:mx-0 md:px-0" role="tablist">
+            <button type="button" role="tab" aria-selected="true" data-loai="all" class="filter-chip active-chip whitespace-nowrap min-h-[40px] px-4 rounded-full border text-sm font-semibold transition-all">
+              Tất cả
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-loai="nha-xuong" class="filter-chip whitespace-nowrap min-h-[40px] px-4 rounded-full border text-sm font-semibold transition-all">
+              Nhà xưởng
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-loai="kho-lanh" class="filter-chip whitespace-nowrap min-h-[40px] px-4 rounded-full border text-sm font-semibold transition-all">
+              Kho lạnh
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-loai="van-phong-toa-nha" class="filter-chip whitespace-nowrap min-h-[40px] px-4 rounded-full border text-sm font-semibold transition-all">
+              Văn phòng – Tòa nhà
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-loai="nha-hang-khach-san" class="filter-chip whitespace-nowrap min-h-[40px] px-4 rounded-full border text-sm font-semibold transition-all">
+              Nhà hàng – Khách sạn
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-loai="benh-vien-truong-hoc" class="filter-chip whitespace-nowrap min-h-[40px] px-4 rounded-full border text-sm font-semibold transition-all">
+              Bệnh viện – Trường học
+            </button>
+          </div>
+        </nav>
+
+        <!-- Lưới dự án: sm:2, lg:3, 6 thẻ / trang -->
+        <div id="du-an-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10 mt-8" aria-live="polite">
+          <!-- Nội dung do assets/js/pages/du-an.js render tự động -->
+        </div>
+
+        <!-- Trạng thái trống (Empty state) -->
+        <div id="du-an-empty" class="hidden text-center py-16 px-4 bg-mist rounded-2xl border border-dashed border-slate-200 mt-8" role="status">
+          <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+            </svg>
+          </div>
+          <p class="text-base font-bold text-navy mb-1">Chưa có dự án thuộc nhóm này.</p>
+          <p class="text-sm text-ink/60 mb-4">Các dự án thuộc phân loại này đang được tổng hợp và cập nhật.</p>
+          <button type="button" id="btn-reset-filter" class="btn-primary inline-flex items-center gap-2 text-xs">
+            <span>Xem tất cả dự án</span>
+          </button>
+        </div>
+
+        <!-- Phân trang D5 -->
+        <nav id="du-an-pager" aria-label="Phân trang" class="pager mt-12 flex items-center justify-center gap-1.5 sm:gap-2">
+          <!-- Nội dung do assets/js/pages/du-an.js render tự động -->
+        </nav>
+
+        <!-- noscript fallback cho crawler và người dùng tắt JS -->
+        <noscript>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+            <article class="border border-slate-200 rounded-2xl p-5 bg-white">
+              <span class="text-xs font-bold text-ink/55 uppercase">Nhà xưởng</span>
+              <h3 class="text-lg font-bold text-navy mt-1"><a href="./du-an-mau/" class="hover:text-ocean">Hệ thống thông gió nhà xưởng sản xuất</a></h3>
+              <p class="text-sm text-ink/70 mt-2">Gia công đường ống tôn mạ kẽm bích TDC và lắp đặt hệ thống cấp gió tươi, hút khí thải cho phân xưởng sản xuất.</p>
+              <a href="./du-an-mau/" class="inline-block mt-3 text-sm font-semibold text-ocean">Xem chi tiết dự án →</a>
+            </article>
+            <article class="border border-slate-200 rounded-2xl p-5 bg-white">
+              <span class="text-xs font-bold text-ink/55 uppercase">Kho lạnh</span>
+              <h3 class="text-lg font-bold text-navy mt-1"><a href="./du-an-mau/" class="hover:text-ocean">Ống gió bảo ôn kho lạnh thủy sản</a></h3>
+              <p class="text-sm text-ink/70 mt-2">Thi công đường ống gió cách nhiệt bảo ôn chống đọng sương, phục vụ khu trữ đông và chế biến thủy sản xuất khẩu.</p>
+              <a href="./du-an-mau/" class="inline-block mt-3 text-sm font-semibold text-ocean">Xem chi tiết dự án →</a>
+            </article>
+            <article class="border border-slate-200 rounded-2xl p-5 bg-white">
+              <span class="text-xs font-bold text-ink/55 uppercase">Văn phòng – Tòa nhà</span>
+              <h3 class="text-lg font-bold text-navy mt-1"><a href="./du-an-mau/" class="hover:text-ocean">Ống gió điều hòa văn phòng</a></h3>
+              <p class="text-sm text-ink/70 mt-2">Gia công và thi công hệ thống ống gió cấp lạnh, miệng gió khuếch tán thẩm mỹ cho tòa nhà văn phòng làm việc.</p>
+              <a href="./du-an-mau/" class="inline-block mt-3 text-sm font-semibold text-ocean">Xem chi tiết dự án →</a>
+            </article>
+            <article class="border border-slate-200 rounded-2xl p-5 bg-white">
+              <span class="text-xs font-bold text-ink/55 uppercase">Văn phòng – Tòa nhà</span>
+              <h3 class="text-lg font-bold text-navy mt-1"><a href="./du-an-mau/" class="hover:text-ocean">Hút khói – tạo áp cầu thang tòa nhà</a></h3>
+              <p class="text-sm text-ink/70 mt-2">Hệ thống thông gió PCCC, đường ống chịu nhiệt và van chặn lửa cho giếng thang thoát hiểm tòa nhà cao tầng.</p>
+              <a href="./du-an-mau/" class="inline-block mt-3 text-sm font-semibold text-ocean">Xem chi tiết dự án →</a>
+            </article>
+            <article class="border border-slate-200 rounded-2xl p-5 bg-white">
+              <span class="text-xs font-bold text-ink/55 uppercase">Nhà hàng – Khách sạn</span>
+              <h3 class="text-lg font-bold text-navy mt-1"><a href="./du-an-mau/" class="hover:text-ocean">Ống gió bếp nhà hàng</a></h3>
+              <p class="text-sm text-ink/70 mt-2">Hệ thống chụp hút khói mùi bếp công nghiệp, đường ống tôn mạ kẽm độ dày cao chống rò rỉ dầu mỡ.</p>
+              <a href="./du-an-mau/" class="inline-block mt-3 text-sm font-semibold text-ocean">Xem chi tiết dự án →</a>
+            </article>
+            <article class="border border-slate-200 rounded-2xl p-5 bg-white">
+              <span class="text-xs font-bold text-ink/55 uppercase">Văn phòng – Tòa nhà</span>
+              <h3 class="text-lg font-bold text-navy mt-1"><a href="./du-an-mau/" class="hover:text-ocean">Thông gió tầng hầm</a></h3>
+              <p class="text-sm text-ink/70 mt-2">Đường ống thông gió cơ khí kết hợp quạt phản lực jet fan thông thoáng khí thải tầng hầm giữ xe.</p>
+              <a href="./du-an-mau/" class="inline-block mt-3 text-sm font-semibold text-ocean">Xem chi tiết dự án →</a>
+            </article>
+          </div>
+        </noscript>
+
+      </div>
+    </section>
+
+    <!-- Script dữ liệu 9 dự án mẫu -->
+    <script type="application/json" id="du-an-data">
+    [
+      {
+        "id": 1,
+        "loai": "nha-xuong",
+        "loaiNhan": "Nhà xưởng",
+        "tieuDe": "Hệ thống thông gió nhà xưởng sản xuất",
+        "moTa": "Gia công đường ống tôn mạ kẽm bích TDC và lắp đặt hệ thống cấp gió tươi, hút khí thải cho phân xưởng sản xuất.",
+        "anh": "../assets/images/du-an-1.webp",
+        "url": "./du-an-mau/"
+      },
+      {
+        "id": 2,
+        "loai": "kho-lanh",
+        "loaiNhan": "Kho lạnh",
+        "tieuDe": "Ống gió bảo ôn kho lạnh thủy sản",
+        "moTa": "Thi công đường ống gió dán cách nhiệt bảo ôn chống đọng sương, phục vụ khu trữ đông và chế biến thủy sản xuất khẩu.",
+        "anh": "../assets/images/du-an-2.webp",
+        "url": "./du-an-mau/"
+      },
+      {
+        "id": 3,
+        "loai": "van-phong-toa-nha",
+        "loaiNhan": "Văn phòng – Tòa nhà",
+        "tieuDe": "Ống gió điều hòa văn phòng",
+        "moTa": "Gia công và thi công hệ thống ống gió cấp lạnh, miệng gió khuếch tán thẩm mỹ cho tòa nhà văn phòng làm việc.",
+        "anh": "../assets/images/du-an-3.webp",
+        "url": "./du-an-mau/"
+      },
+      {
+        "id": 4,
+        "loai": "van-phong-toa-nha",
+        "loaiNhan": "Văn phòng – Tòa nhà",
+        "tieuDe": "Hút khói – tạo áp cầu thang tòa nhà",
+        "moTa": "Hệ thống thông gió PCCC, đường ống chịu nhiệt và van chặn lửa cơ điện cho giếng thang thoát hiểm tòa nhà cao tầng.",
+        "anh": "../assets/images/du-an-4.webp",
+        "url": "./du-an-mau/"
+      },
+      {
+        "id": 5,
+        "loai": "nha-hang-khach-san",
+        "loaiNhan": "Nhà hàng – Khách sạn",
+        "tieuDe": "Ống gió bếp nhà hàng",
+        "moTa": "Hệ thống chụp hút khói mùi bếp công nghiệp, đường ống tôn mạ kẽm độ dày cao hạn chế bám bẩn và chống rò rỉ dầu mỡ.",
+        "anh": "../assets/images/dich-vu-1.webp",
+        "url": "./du-an-mau/"
+      },
+      {
+        "id": 6,
+        "loai": "van-phong-toa-nha",
+        "loaiNhan": "Văn phòng – Tòa nhà",
+        "tieuDe": "Thông gió tầng hầm",
+        "moTa": "Đường ống thông gió cơ khí kết hợp quạt phản lực jet fan thông thoáng khí thải CO và lưu thông gió tầng hầm đỗ xe.",
+        "anh": "../assets/images/dich-vu-2.webp",
+        "url": "./du-an-mau/"
+      },
+      {
+        "id": 7,
+        "loai": "nha-xuong",
+        "loaiNhan": "Nhà xưởng",
+        "tieuDe": "Cải tạo hệ thống ống gió hiện hữu",
+        "moTa": "Khảo sát, tháo dỡ các đoạn ống xuống cấp và thay mới đường ống gió tăng áp suất gió cho dây chuyền chế biến.",
+        "anh": "../assets/images/dich-vu-3.webp",
+        "url": "./du-an-mau/"
+      },
+      {
+        "id": 8,
+        "loai": "benh-vien-truong-hoc",
+        "loaiNhan": "Bệnh viện – Trường học",
+        "tieuDe": "Ống gió phòng sạch",
+        "moTa": "Đường ống gió kín khí, bề mặt gia công chuẩn xác phục vụ cấp khí sạch vô trùng cho khu vực thí nghiệm và phòng mổ.",
+        "anh": "../assets/images/dich-vu-4.webp",
+        "url": "./du-an-mau/"
+      },
+      {
+        "id": 9,
+        "loai": "benh-vien-truong-hoc",
+        "loaiNhan": "Bệnh viện – Trường học",
+        "tieuDe": "Ống gió khu khám bệnh",
+        "moTa": "Hệ thống điều hòa không khí và luân chuyển gió tươi liên tục cho hành lang và phòng khám bệnh viện khu vực miền Tây.",
+        "anh": "../assets/images/dich-vu-5.webp",
+        "url": "./du-an-mau/"
+      }
+    ]
+    </script>
+
+    <!-- S3: Hạng mục thường triển khai (bg-mist) -->
+    <section id="hang-muc" class="py-14 md:py-20 bg-mist border-t border-slate-200 scroll-mt-20 md:scroll-mt-24" aria-labelledby="hang-muc-title">
+      <div class="max-w-container mx-auto px-5 md:px-8">
+        
+        <div class="max-w-2xl mb-8 md:mb-10">
+          <span class="text-xs font-bold uppercase tracking-[.2em] text-ink/55 block mb-1">DỊCH VỤ THI CÔNG</span>
+          <h2 id="hang-muc-title" class="text-[26px] md:text-[34px] font-extrabold tracking-tight text-navy leading-tight [text-wrap:balance]">
+            Hạng mục thường triển khai
+          </h2>
+          <p class="mt-2 text-[15px] md:text-base text-ink/70 leading-relaxed">
+            Các giải pháp thi công hệ thống ống gió và thông gió cơ điện chuyên nghiệp được xưởng Phúc Thịnh KG thực hiện trọn gói.
+          </p>
+        </div>
+
+        <!-- Danh sách 5 dịch vụ dạng hàng: 01-05 + tên + Xem dịch vụ → -->
+        <div class="border-y border-slate-200 divide-y divide-slate-200 bg-white rounded-2xl shadow-sm overflow-hidden">
+          
+          <!-- Hàng 01 -->
+          <a href="../thi-cong/ong-gio-dieu-hoa/" class="group flex items-center justify-between gap-4 py-5 px-5 sm:px-8 hover:bg-mist/80 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ocean/40">
+            <div class="flex items-center gap-4 sm:gap-6 min-w-0">
+              <span class="font-mono text-sm sm:text-base font-bold text-ocean shrink-0">01</span>
+              <h3 class="text-base sm:text-lg font-bold text-navy group-hover:text-ocean transition-colors truncate">
+                Thi công ống gió điều hòa
+              </h3>
+            </div>
+            <div class="shrink-0 flex items-center gap-1.5 text-sm font-semibold text-ocean">
+              <span class="hidden sm:inline group-hover:underline">Xem dịch vụ</span>
+              <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </div>
+          </a>
+
+          <!-- Hàng 02 -->
+          <a href="../thi-cong/thong-gio-hut-khoi/" class="group flex items-center justify-between gap-4 py-5 px-5 sm:px-8 hover:bg-mist/80 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ocean/40">
+            <div class="flex items-center gap-4 sm:gap-6 min-w-0">
+              <span class="font-mono text-sm sm:text-base font-bold text-ocean shrink-0">02</span>
+              <h3 class="text-base sm:text-lg font-bold text-navy group-hover:text-ocean transition-colors truncate">
+                Hệ thống thông gió &amp; hút khói
+              </h3>
+            </div>
+            <div class="shrink-0 flex items-center gap-1.5 text-sm font-semibold text-ocean">
+              <span class="hidden sm:inline group-hover:underline">Xem dịch vụ</span>
+              <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </div>
+          </a>
+
+          <!-- Hàng 03 -->
+          <a href="../thi-cong/chong-chay-tao-ap/" class="group flex items-center justify-between gap-4 py-5 px-5 sm:px-8 hover:bg-mist/80 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ocean/40">
+            <div class="flex items-center gap-4 sm:gap-6 min-w-0">
+              <span class="font-mono text-sm sm:text-base font-bold text-ocean shrink-0">03</span>
+              <h3 class="text-base sm:text-lg font-bold text-navy group-hover:text-ocean transition-colors truncate">
+                Chống cháy tạo áp cầu thang
+              </h3>
+            </div>
+            <div class="shrink-0 flex items-center gap-1.5 text-sm font-semibold text-ocean">
+              <span class="hidden sm:inline group-hover:underline">Xem dịch vụ</span>
+              <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </div>
+          </a>
+
+          <!-- Hàng 04 -->
+          <a href="../thi-cong/ong-gio-kho-lanh/" class="group flex items-center justify-between gap-4 py-5 px-5 sm:px-8 hover:bg-mist/80 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ocean/40">
+            <div class="flex items-center gap-4 sm:gap-6 min-w-0">
+              <span class="font-mono text-sm sm:text-base font-bold text-ocean shrink-0">04</span>
+              <h3 class="text-base sm:text-lg font-bold text-navy group-hover:text-ocean transition-colors truncate">
+                Ống gió kho lạnh &amp; chế biến
+              </h3>
+            </div>
+            <div class="shrink-0 flex items-center gap-1.5 text-sm font-semibold text-ocean">
+              <span class="hidden sm:inline group-hover:underline">Xem dịch vụ</span>
+              <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </div>
+          </a>
+
+          <!-- Hàng 05 -->
+          <a href="../thi-cong/bao-tri-cai-tao/" class="group flex items-center justify-between gap-4 py-5 px-5 sm:px-8 hover:bg-mist/80 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ocean/40">
+            <div class="flex items-center gap-4 sm:gap-6 min-w-0">
+              <span class="font-mono text-sm sm:text-base font-bold text-ocean shrink-0">05</span>
+              <h3 class="text-base sm:text-lg font-bold text-navy group-hover:text-ocean transition-colors truncate">
+                Bảo trì &amp; cải tạo hệ thống
+              </h3>
+            </div>
+            <div class="shrink-0 flex items-center gap-1.5 text-sm font-semibold text-ocean">
+              <span class="hidden sm:inline group-hover:underline">Xem dịch vụ</span>
+              <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </div>
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- S4: Dải kêu gọi tư vấn công trình (Nền trắng, viền border-t) -->
+    <section id="lien-he-du-an" class="py-12 md:py-16 bg-white border-t border-slate-200 scroll-mt-20 md:scroll-mt-24" aria-labelledby="lien-he-du-an-title">
+      <div class="max-w-container mx-auto px-5 md:px-8">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          
+          <div class="min-w-0">
+            <span class="text-xs font-bold uppercase tracking-[.2em] text-ink/55 block mb-1">KẾT NỐI KỸ THUẬT</span>
+            <h2 id="lien-he-du-an-title" class="text-[22px] md:text-[26px] font-extrabold text-navy leading-tight mb-2">
+              Bạn có công trình cần tư vấn?
+            </h2>
+            <p class="text-[15px] md:text-base text-ink/70 leading-relaxed max-w-2xl">
+              Gửi yêu cầu thiết kế hoặc bản vẽ CAD/PDF – kỹ sư xưởng Phúc Thịnh KG sẽ bóc tách khối lượng và phản hồi phương án kỹ thuật cùng báo giá tối ưu.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center gap-3 shrink-0 w-full sm:w-auto">
+            <a href="../lien-he/#bao-gia" class="btn-primary w-full sm:w-auto flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+              </svg>
+              <span>Gửi yêu cầu báo giá</span>
+            </a>
+            <a href="https://zalo.me/0903995595" target="_blank" rel="noopener noreferrer" class="btn-zalo-ptkg w-full sm:w-auto flex items-center justify-center gap-2">
+              <span>Chat Zalo</span>
+            </a>
+          </div>
+
+        </div>
       </div>
     </section>
 
@@ -828,6 +1189,8 @@
 </div>
 <!-- PARTIAL:floating END -->
 
+  <!-- Page Specific JavaScript (Deferred) -->
+  <script src="../assets/js/pages/du-an.js" defer></script>
 </body>
 
 </html>

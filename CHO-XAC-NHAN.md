@@ -70,3 +70,19 @@ Theo định hướng thống nhất với bản đồ mạng lưới:
 - **Cấu trúc kỹ thuật:** Đã thêm thẻ `<svg id="airflow-svg">` chứa `<linearGradient id="airflow-gradient">`, `<path id="airflow-path">`, và `<circle id="airflow-head-dot">` vào vùng chứa `#airflow-zone`.
 - **Hành vi thực tế:** Khi người dùng cuộn chuột qua các section Giới thiệu, Năng lực, Dịch vụ thi công, hàm `initAirflowLine()` trong `main.js` tự động tính toán tọa độ đường cong mượt mà theo kích thước thực tế của vùng chứa (`flowContainer.offsetWidth`, `flowContainer.offsetHeight`) và di chuyển điểm sáng đầu luồng khí (`#airflow-head-dot`) tương ứng với vị trí cuộn trang.
 - **Kiểm thử tự động:** Script kiểm tra `tools/test-suite.py` xác nhận đường dẫn SVG được gán thuộc tính tọa độ `d` hợp lệ và không gây bất kỳ lỗi console nào.
+
+---
+
+## du-an
+
+### Hạng mục dữ liệu mẫu & Chờ xác nhận thực tế tại trang `du-an/index.html`
+
+1. **Dữ liệu 9 công trình dự án tiêu biểu (`#du-an-data`):**
+   - **Hiện trạng:** Đang sử dụng 9 dự án mẫu với tiêu đề mô tả loại hạng mục kỹ thuật (Hệ thống thông gió nhà xưởng sản xuất, Ống gió bảo ôn kho lạnh thủy sản, Ống gió điều hòa văn phòng, Hút khói – tạo áp cầu thang tòa nhà, Ống gió bếp nhà hàng, Thông gió tầng hầm, Cải tạo hệ thống ống gió hiện hữu, Ống gió phòng sạch, Ống gió khu khám bệnh). Toàn bộ link trỏ về trang chi tiết mẫu `./du-an-mau/`.
+   - **Ghi chú markup:** Có ghi rõ dòng `<!-- TODO: DỮ LIỆU MẪU – Chờ khách xác nhận hình ảnh và thông tin dự án thật -->` và nhãn hiển thị `"Hình ảnh và nội dung đang là dữ liệu minh họa."`.
+   - **Yêu cầu xác nhận từ khách hàng:** Cung cấp danh sách các dự án thực tế tiêu biểu (tên công trình, loại hạng mục ống gió đã thi công, địa điểm tại An Giang hoặc các tỉnh miền Tây) để cập nhật thay thế dữ liệu mẫu.
+
+2. **Hình ảnh công trình thực tế:**
+   - **Hiện trạng:** Đang dùng xoay vòng 9 ảnh thực tế sẵn có trong kho tài nguyên (`du-an-1.webp` đến `du-an-4.webp` và `dich-vu-1.webp` đến `dich-vu-5.webp`).
+   - **Yêu cầu xác nhận từ khách hàng:** Bổ sung thêm ảnh chụp tại công trình thực tế (ống gió sau khi lắp đặt tại nhà xưởng, trần tòa nhà, khu chế biến kho lạnh) để tăng tính xác thực cho từng dự án cụ thể.
+
