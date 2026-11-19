@@ -1275,3 +1275,99 @@ details[open] .faq-icon {
   box-shadow: 0 0 0 4px rgba(203, 240, 248, 0.7);
 }
 
+/* === TRANG GIỚI THIỆU === */
+.btn-zalo-ptkg,
+.btn-outline-ptkg {
+  height: 42px;
+  min-height: 42px;
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  border-radius: 9999px;
+  line-height: 1;
+  box-sizing: border-box;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+  .btn-zalo-ptkg,
+  .btn-outline-ptkg {
+    height: 46px;
+    min-height: 46px;
+    padding: 0 24px;
+    font-size: 0.875rem;
+    gap: 8px;
+  }
+}
+
+.btn-zalo-ptkg {
+  background-color: #0068FF;
+  color: #FFFFFF;
+  border: none;
+  box-shadow: 0 4px 14px rgba(0, 104, 255, 0.28);
+}
+
+.btn-zalo-ptkg:hover {
+  background-color: #0052cc;
+  box-shadow: 0 6px 18px rgba(0, 104, 255, 0.4);
+  transform: translateY(-1px);
+}
+
+.btn-zalo-ptkg:active {
+  transform: translateY(0);
+}
+
+.btn-outline-ptkg {
+  background-color: transparent;
+  color: var(--ocean);
+  border: 1.5px solid var(--ocean);
+}
+
+.btn-outline-ptkg:hover {
+  background-color: var(--ocean);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+/* Lightbox Modal */
+.lightbox-modal {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease-out;
+}
+
+.lightbox-modal.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.gallery-card {
+  cursor: pointer;
+}
+
+.gallery-card .gallery-img {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gallery-card:hover .gallery-img {
+  transform: scale(1.03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-card .gallery-img,
+  .btn-zalo-ptkg,
+  .btn-outline-ptkg,
+  .lightbox-modal {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+

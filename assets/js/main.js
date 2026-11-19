@@ -74,6 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initQuoteForm();
   initFloatingUI();
   initCatalogMockup();
+  initLightbox();
 });
 
 /* ==========================================================================
@@ -1673,3 +1674,181 @@ function showToast(message) {
     toast.classList.remove('show');
   }, 3200);
 }
+
+/* ==========================================================================
+   MODULE: LIGHTBOX CONTROLLER
+   Accessible image viewer with keyboard navigation, focus trap, swipe & counter
+   ========================================================================== */
+function initLightbox() {
+  const triggerItems = Array.from(document.querySelectorAll('[data-lightbox]'));
+  if (!triggerItems.length) return;
+
+  let modal = document.getElementById('lightbox-modal');
+  let lastActiveElement = null;
+  let currentIndex = 0;
+
+  // Build modal DOM if not already present
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'lightbox-modal';
+    modal.className = 'lightbox-modal fixed inset-0 z-[70] bg-black/85 backdrop-blur-sm flex flex-col items-center justify-center p-4';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Xem ảnh phóng to');
+    modal.innerHTML = `
+      <button id="lightbox-close" class="absolute top-4 right-4 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-aqua z-10" aria-label="Đóng (Esc)">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+      <button id="lightbox-prev" class="absolute left-3 md:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-aqua z-10 text-xl" aria-label="Ảnh trước (Mũi tên trái)">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+        </svg>
+      </button>
+      <button id="lightbox-next" class="absolute right-3 md:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-aqua z-10 text-xl" aria-label="Ảnh tiếp theo (Mũi tên phải)">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+        </svg>
+      </button>
+      <div class="relative max-w-[92vw] max-h-[82vh] flex items-center justify-center">
+        <img id="lightbox-img" class="max-w-[92vw] max-h-[82vh] object-contain rounded-lg shadow-2xl select-none" src="" alt="">
+      </div>
+      <div class="absolute bottom-4 left-0 right-0 flex flex-col sm:flex-row items-center justify-center gap-2 text-center text-white/90 px-6 z-10 pointer-events-none">
+        <span id="lightbox-counter" class="bg-black/60 px-3 py-1 rounded-full text-xs font-mono font-bold tracking-wider text-aqua pointer-events-auto"></span>
+        <p id="lightbox-caption" class="text-sm text-white/90 bg-black/50 px-4 py-1.5 rounded-full max-w-xl truncate pointer-events-auto"></p>
+      </div>
+    `;
+    document.body.appendChild(modal);
+  }
+
+  const imgEl = document.getElementById('lightbox-img');
+  const counterEl = document.getElementById('lightbox-counter');
+  const captionEl = document.getElementById('lightbox-caption');
+  const closeBtn = document.getElementById('lightbox-close');
+  const prevBtn = document.getElementById('lightbox-prev');
+  const nextBtn = document.getElementById('lightbox-next');
+
+  function updateSlide(index) {
+    if (index < 0) index = triggerItems.length - 1;
+    if (index >= triggerItems.length) index = 0;
+    currentIndex = index;
+
+    const item = triggerItems[currentIndex];
+    const imgInside = item.tagName === 'IMG' ? item : item.querySelector('img');
+    const src = item.getAttribute('data-src') || (imgInside ? imgInside.currentSrc || imgInside.src : item.getAttribute('href'));
+    const alt = (imgInside ? imgInside.alt : '') || item.getAttribute('data-caption') || 'Ảnh nhà xưởng';
+    const caption = item.getAttribute('data-caption') || alt;
+
+    if (imgEl) {
+      imgEl.src = src;
+      imgEl.alt = alt;
+    }
+    if (counterEl) {
+      counterEl.textContent = `${currentIndex + 1} / ${triggerItems.length}`;
+    }
+    if (captionEl) {
+      captionEl.textContent = caption;
+      captionEl.style.display = caption ? 'inline-block' : 'none';
+    }
+  }
+
+  function openLightbox(index) {
+    lastActiveElement = document.activeElement;
+    updateSlide(index);
+    modal.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+    if (closeBtn) closeBtn.focus();
+    document.addEventListener('keydown', handleKeydown);
+  }
+
+  function closeLightbox() {
+    modal.classList.remove('is-open');
+    document.body.style.overflow = '';
+    document.removeEventListener('keydown', handleKeydown);
+    if (lastActiveElement && typeof lastActiveElement.focus === 'function') {
+      lastActiveElement.focus();
+    }
+  }
+
+  function handleKeydown(e) {
+    if (!modal.classList.contains('is-open')) return;
+
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closeLightbox();
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      updateSlide(currentIndex - 1);
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      updateSlide(currentIndex + 1);
+    } else if (e.key === 'Tab') {
+      const focusable = [closeBtn, prevBtn, nextBtn].filter(Boolean);
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey) {
+        if (document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else {
+        if (document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    }
+  }
+
+  // Trigger clicks
+  triggerItems.forEach((item, idx) => {
+    item.addEventListener('click', (e) => {
+      e.preventDefault();
+      openLightbox(idx);
+    });
+    if (!item.hasAttribute('tabindex') && item.tagName !== 'BUTTON' && item.tagName !== 'A') {
+      item.setAttribute('tabindex', '0');
+      item.setAttribute('role', 'button');
+      item.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openLightbox(idx);
+        }
+      });
+    }
+  });
+
+  // Modal controls
+  if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+  if (prevBtn) prevBtn.addEventListener('click', () => updateSlide(currentIndex - 1));
+  if (nextBtn) nextBtn.addEventListener('click', () => updateSlide(currentIndex + 1));
+
+  // Click outside image to close
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal || e.target.id === 'lightbox-modal') {
+      closeLightbox();
+    }
+  });
+
+  // Touch swipe support for mobile
+  let touchStartX = 0;
+  let touchStartY = 0;
+  modal.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+    touchStartY = e.changedTouches[0].screenY;
+  }, { passive: true });
+
+  modal.addEventListener('touchend', (e) => {
+    const diffX = e.changedTouches[0].screenX - touchStartX;
+    const diffY = e.changedTouches[0].screenY - touchStartY;
+    if (Math.abs(diffX) > 45 && Math.abs(diffX) > Math.abs(diffY)) {
+      if (diffX < 0) {
+        updateSlide(currentIndex + 1);
+      } else {
+        updateSlide(currentIndex - 1);
+      }
+    }
+  }, { passive: true });
+}
+
