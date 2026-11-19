@@ -1,0 +1,98 @@
+{
+  "viewports": [
+    {
+      "viewport": "375x812",
+      "errors": 0,
+      "overflow": false,
+      "scroll_width": 375,
+      "inner_width": 375,
+      "invalid_btns": [],
+      "text_overflow": [],
+      "passed": true
+    },
+    {
+      "viewport": "768x1024",
+      "errors": 0,
+      "overflow": false,
+      "scroll_width": 753,
+      "inner_width": 768,
+      "invalid_btns": [],
+      "text_overflow": [],
+      "passed": true
+    },
+    {
+      "viewport": "1024x768",
+      "errors": 0,
+      "overflow": false,
+      "scroll_width": 1009,
+      "inner_width": 1024,
+      "invalid_btns": [],
+      "text_overflow": [],
+      "passed": true
+    },
+    {
+      "viewport": "1280x800",
+      "errors": 0,
+      "overflow": false,
+      "scroll_width": 1265,
+      "inner_width": 1280,
+      "invalid_btns": [],
+      "text_overflow": [],
+      "passed": true
+    },
+    {
+      "viewport": "1440x900",
+      "errors": 0,
+      "overflow": false,
+      "scroll_width": 1425,
+      "inner_width": 1440,
+      "invalid_btns": [],
+      "text_overflow": [],
+      "passed": true
+    }
+  ],
+  "lightbox": {
+    "items_count": 5,
+    "open_passed": true,
+    "next_passed": true,
+    "prev_passed": true,
+    "esc_passed": true,
+    "passed": true
+  },
+  "links": {
+    "data": {
+      "s2_quote": "../lien-he/#bao-gia",
+      "s2_sp": "../san-pham/",
+      "s2_tc": "../thi-cong/",
+      "s7_tel": "tel:0903995595",
+      "s7_zalo": "https://zalo.me/0903995595"
+    },
+    "passed": true
+  },
+  "grep": {
+    "forbidden_in_file": {
+      "15 - 20%": false,
+      "20%": false,
+      "ISO": false,
+      "250": false,
+      "2.500": false,
+      "12.000": false,
+      "Ki\u00ean Giang": false
+    },
+    "247_in_main": false,
+    "247_in_file": true,
+    "passed": true
+  },
+  "regression": {
+    "sync_passed": true,
+    "diff_passed": true,
+    "passed": true
+  },
+  "screenshots": {
+    "shot_375": "D:\\Documents\\Website\\deadline\\test01\\phuc-thinh-kg\\_kiem-thu\\gioi-thieu-v1-375.png",
+    "shot_1440": "D:\\Documents\\Website\\deadline\\test01\\phuc-thinh-kg\\_kiem-thu\\gioi-thieu-v1-1440.png",
+    "exists_375": true,
+    "exists_1440": true,
+    "passed": true
+  }
+}
