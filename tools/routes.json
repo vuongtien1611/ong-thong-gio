@@ -24,10 +24,10 @@
     "path": "gioi-thieu/index.html",
     "section": "gioi-thieu",
     "title": "Giới Thiệu CTY TNHH Phúc Thịnh KG | Xưởng Ống Gió An Giang",
-    "description": "CTY TNHH PHÚC THỊNH KG – xưởng gia công ống gió vuông, tròn, phụ kiện van miệng gió và thi công hệ thống thông gió HVAC trực tiếp cho công trình tại miền Tây.",
-    "h1": "Về Công Ty TNHH Phúc Thịnh KG",
-    "eyebrow": "GIỚI THIỆU DOANH NGHIỆP",
-    "lead": "Xưởng sản xuất trực tiếp tại An Giang, tối ưu 15 - 20% chi phí trung gian, chủ động tiến độ cấp hàng và đồng hành kỹ thuật dài lâu cùng các nhà thầu cơ điện.",
+    "description": "Giới thiệu xưởng sản xuất ống gió An Giang – CTY TNHH Phúc Thịnh KG. Gia công theo bản vẽ, cung cấp và thi công hệ thống ống gió uy tín khắp miền Tây.",
+    "h1": "Công ty TNHH Phúc Thịnh KG",
+    "eyebrow": "GIỚI THIỆU",
+    "lead": "Xưởng sản xuất ống gió tại An Giang – gia công theo bản vẽ, cung cấp và thi công hệ thống ống gió cho công trình khắp miền Tây.",
     "breadcrumb": [
       [
         "Trang chủ",
@@ -42,7 +42,7 @@
       "AboutPage",
       "BreadcrumbList"
     ],
-    "status": "stub"
+    "status": "done"
   },
   {
     "id": "san-pham",
