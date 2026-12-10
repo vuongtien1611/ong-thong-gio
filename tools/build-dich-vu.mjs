@@ -94,7 +94,6 @@ const services = [
       }
     ],
     relatedProducts: [
-      { slug: 'ong-gio-tron', name: 'Ống gió tròn xoắn mạ kẽm' },
       { slug: 'ong-gio-ton', name: 'Ống gió tôn mạ kẽm công nghiệp' },
       { slug: 'van-gio', name: 'Van gió điều chỉnh lưu lượng VCD' }
     ]

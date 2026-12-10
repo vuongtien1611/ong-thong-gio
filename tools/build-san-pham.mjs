@@ -1,6 +1,6 @@
 /**
  * SCRIPT: tools/build-san-pham.mjs
- * Sinh 9 trang chi tiết sản phẩm: san-pham/<slug>/index.html
+ * Sinh 8 trang chi tiết sản phẩm: san-pham/<slug>/index.html
  * Công ty TNHH Phúc Thịnh KG – Xưởng sản xuất ống gió An Giang
  */
 import fs from 'node:fs';
@@ -11,7 +11,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 
-// 9 Product Data Definitions
+// 8 Product Data Definitions
 const PRODUCTS = [
   {
     slug: 'ong-gio-vuong',
@@ -65,62 +65,16 @@ const PRODUCTS = [
       { key: 'Bề mặt hoàn thiện', val: 'Mạ kẽm cuộn Z8 – Z18 chống oxy hóa bề mặt' },
       { key: 'Ứng dụng chính', val: 'Cấp gió tươi, hồi gió lạnh, hút khí thải, thông gió tổng thể' }
     ],
-    related: ['ong-gio-tron', 'ong-gio-ton', 'ong-gio-chong-chay', 'ong-gio-cach-nhiet']
-  },
-  {
-    slug: 'ong-gio-tron',
-    ten: 'Ống gió tròn xoắn',
-    nhom: 'Ống gió',
-    thuTu: 2,
-    anhChinh: 'assets/images/ong-gio-tron.webp',
-    gallery: [
-      { src: 'assets/images/ong-gio-tron.webp', caption: 'Ống gió tròn xoắn - Ảnh sản phẩm tiêu chuẩn' },
-      { src: 'assets/images/thuc-te/ong-gio-tron-xoan-spiral.webp', caption: 'Gân xoắn ống gió tròn gia công thực tế tại xưởng' },
-      { src: 'assets/images/thuc-te/ong-gio-ton-ma-kem-phuc-thinh.webp', caption: 'Nguyên liệu tôn mạ kẽm cuộn tiêu chuẩn' },
-      { src: 'assets/images/nang-luc-day-chuyen.webp', caption: 'Máy lốc ống tròn xoắn spiral tự động' },
-      { src: 'assets/images/bento-day-chuyen.webp', caption: 'Kiểm tra đường mí ghép xoắn kín khít' },
-      { src: 'assets/images/anh-nha-xuong-lon.webp', caption: 'Kho tập kết ống tròn xoắn sẵn sàng vận chuyển' }
-    ],
-    moTaNgan: 'Ống gió tròn xoắn mạ kẽm tổn thất áp suất thấp, giảm ồn khí động học, tính thẩm mỹ cao cho không gian lộ trần nhà xưởng, trung tâm thương mại và nhà hàng.',
-    diemNoiBat: [
-      'Tiết diện tròn khí động học tối ưu, giảm thiểu ma sát và tổn thất áp suất tĩnh.',
-      'Gân xoắn cơ học tăng cứng chạy dọc thân, độ bền uốn cao, cho phép đoạn dài đến 3m – 4m.',
-      'Giảm thiểu số lượng mối nối trên tuyến ống, tiết kiệm phụ kiện treo đỡ và nhân công.',
-      'Tính thẩm mỹ công nghiệp hiện đại, phù hợp tuyệt đối cho không gian kiến trúc để lộ trần.'
-    ],
-    moTaChiTietHtml: `
-      <h3>Hiệu quả khí động học vượt trội</h3>
-      <p>
-        Ống gió tròn xoắn (Spiral Duct) sở hữu chu vi nhỏ nhất cho cùng một diện tích mặt cắt ngang khi so sánh với ống chữ nhật. Nhờ đó, diện tích ma sát tiếp xúc giữa dòng khí và thành ống giảm đáng kể, giúp luồng không khí di chuyển êm ái, hạn chế tiếng ồn xoáy khí và giảm tải điện năng tiêu thụ cho quạt thông gió.
-      </p>
-      <h3>Công nghệ lốc xoắn tăng cứng Lockseam</h3>
-      <p>
-        Ống được cán cuộn liên tục từ dải băng tôn mạ kẽm qua khuôn lốc xoắn 4 lớp mí (4-ply lockseam). Cấu trúc gân xoắn kép này tạo ra một khung xương cơ học bao quanh thân ống, giúp ống có khả năng chịu áp suất âm và áp suất dương lớn mà không bị biến dạng, móp méo ngay cả với đường kính lên tới D1000 - D1200mm.
-      </p>
-      <h3>Ứng dụng kiến trúc lộ trần</h3>
-      <p>
-        Nhờ hình thức tròn trịa gọn gàng và bề mặt tôn mạ kẽm sáng ánh kim, ống tròn xoắn là lựa chọn hàng đầu cho các công trình không làm trần giả (Exposed Ductwork) như trung tâm thương mại, showroom ô tô, chuỗi cà phê, nhà thi đấu và nhà máy sản xuất hiện đại.
-      </p>
-    `,
-    thongSo: [
-      { key: 'Vật liệu chế tạo', val: 'Tôn cuộn mạ kẽm / Inox theo bản vẽ thiết kế' },
-      { key: 'Độ dày vật liệu', val: '0.48mm – 1.15mm (tùy đường kính ống)' },
-      { key: 'Đường kính quy cách (D)', val: 'D100mm – D1.200mm (theo bản vẽ kỹ thuật)' },
-      { key: 'Chiều dài đoạn ống', val: '1.000mm – 3.000mm / cây (hoặc theo yêu cầu chuyên chở)' },
-      { key: 'Kiểu kết nối ống', val: 'Măng-xông (măng xông trong/ngoài) bắn vít rút hoặc bích tròn' },
-      { key: 'Bề mặt hoàn thiện', val: 'Mạ kẽm Z8 – Z18 hoặc sơn tĩnh điện theo mã màu thiết kế' },
-      { key: 'Ứng dụng chính', val: 'Cấp gió tươi, thông gió lộ trần, hút bụi công nghiệp' }
-    ],
-    related: ['ong-gio-vuong', 'ong-gio-ton', 'ong-gio-cach-nhiet', 'ong-gio-mem']
+    related: ['mang-cap', 'ong-gio-ton', 'ong-gio-chong-chay', 'ong-gio-cach-nhiet']
   },
   {
     slug: 'ong-gio-ton',
     ten: 'Ống gió tôn tráng kẽm',
     nhom: 'Ống gió',
     thuTu: 3,
-    anhChinh: 'assets/images/ong-gio-ton.webp',
+    anhChinh: 'assets/images/san-pham/ong-tole-trang-kem.webp',
     gallery: [
-      { src: 'assets/images/ong-gio-ton.webp', caption: 'Ống gió tôn tráng kẽm - Ảnh sản phẩm tiêu chuẩn' },
+      { src: 'assets/images/san-pham/ong-tole-trang-kem.webp', caption: 'Ống gió tôn tráng kẽm - Ảnh sản phẩm tiêu chuẩn' },
       { src: 'assets/images/thuc-te/ong-gio-ton-ma-kem-phuc-thinh.webp', caption: 'Kiểm tra bề mặt tôn tráng kẽm thành phẩm xưởng An Giang' },
       { src: 'assets/images/thuc-te/ong-gio-vuong-bich-tdc.webp', caption: 'Gia công góc cạnh bích vuông tôn mạ kẽm' },
       { src: 'assets/images/bento-may-cat.webp', caption: 'Cắt phôi tôn chuẩn xác từng milimet' },
@@ -157,7 +111,7 @@ const PRODUCTS = [
       { key: 'Mối nối thân ống', val: 'Khóa mí pittsburgh / mí snaplock kín khít' },
       { key: 'Ứng dụng chính', val: 'Đường ống thông gió nhà xưởng, cấp hồi khí điều hòa' }
     ],
-    related: ['ong-gio-vuong', 'ong-gio-tron', 'ong-gio-chong-chay', 'ong-gio-mem']
+    related: ['ong-gio-vuong', 'mang-cap', 'ong-gio-chong-chay', 'ong-gio-mem']
   },
   {
     slug: 'ong-gio-cach-nhiet',
@@ -257,16 +211,16 @@ const PRODUCTS = [
       { key: 'Kiểu kết nối bích', val: 'Bích TDC gia cường hoặc bích thép V có nẹp chịu lửa' },
       { key: 'Ứng dụng chính', val: 'Hút khói hành lang, hút khói tầng hầm, tạo áp buồng thang bộ' }
     ],
-    related: ['ong-gio-vuong', 'ong-gio-tron', 'ong-gio-cach-nhiet', 'ong-gio-ton']
+    related: ['ong-gio-vuong', 'mang-cap', 'ong-gio-cach-nhiet', 'ong-gio-ton']
   },
   {
     slug: 'ong-gio-mem',
     ten: 'Ống gió mềm nhôm',
     nhom: 'Ống gió',
     thuTu: 6,
-    anhChinh: 'assets/images/ong-gio-mem.webp',
+    anhChinh: 'assets/images/san-pham/ong-gio-mem.webp',
     gallery: [
-      { src: 'assets/images/ong-gio-mem.webp', caption: 'Ống gió mềm nhôm - Ảnh sản phẩm tiêu chuẩn' },
+      { src: 'assets/images/san-pham/ong-gio-mem.webp', caption: 'Ống gió mềm nhôm - Ảnh sản phẩm tiêu chuẩn' },
       { src: 'assets/images/thuc-te/thi-cong-ong-gio-mem-hop-gio-am-tran.webp', caption: 'Thi công kết nối ống mềm vào hộp miệng gió trần thạch cao' },
       { src: 'assets/images/thuc-te/hop-mieng-gio-nhieu-co-tron.webp', caption: 'Cổ kết nối ống gió mềm trên hộp gió tôn mạ kẽm' },
       { src: 'assets/images/dich-vu-1.webp', caption: 'Lắp đặt hoàn thiện hệ lạnh giấu trần' },
@@ -303,16 +257,16 @@ const PRODUCTS = [
       { key: 'Giới hạn nhiệt độ', val: '-30°C đến +110°C' },
       { key: 'Ứng dụng chính', val: 'Kết nối hộp miệng gió điều hòa, hút khí thải vệ sinh' }
     ],
-    related: ['ong-gio-vuong', 'ong-gio-tron', 'ong-gio-cach-nhiet', 'van-gio']
+    related: ['ong-gio-vuong', 'mang-cap', 'ong-gio-cach-nhiet', 'van-gio']
   },
   {
     slug: 'van-gio',
     ten: 'Van gió cơ điện VCD, FD',
     nhom: 'Van & miệng gió',
     thuTu: 7,
-    anhChinh: 'assets/images/van-gio.webp',
+    anhChinh: 'assets/images/san-pham/van-gio.webp',
     gallery: [
-      { src: 'assets/images/van-gio.webp', caption: 'Van gió cơ điện VCD, FD - Ảnh sản phẩm tiêu chuẩn' },
+      { src: 'assets/images/san-pham/van-gio.webp', caption: 'Van gió cơ điện VCD, FD - Ảnh sản phẩm tiêu chuẩn' },
       { src: 'assets/images/thuc-te/ong-gio-vuong-bich-tdc.webp', caption: 'Thân khung van gia công tôn mạ kẽm bích TDC' },
       { src: 'assets/images/thuc-te/hop-mieng-gio-nhieu-co-tron.webp', caption: 'Cụm thiết bị phụ kiện đường ống gió hoàn thiện' },
       { src: 'assets/images/nang-luc-may-cat.webp', caption: 'Cắt CNC chi tiết cánh van và trục xoay' },
@@ -352,16 +306,16 @@ const PRODUCTS = [
       { key: 'Kích thước gia công', val: 'Sản xuất theo kích thước tiết diện đường ống thực tế' },
       { key: 'Ứng dụng chính', val: 'Cân chỉnh lưu lượng gió, ngăn cháy lan, chống dòng khí ngược' }
     ],
-    related: ['mieng-gio', 'ong-gio-vuong', 'ong-gio-tron', 'ong-gio-chong-chay']
+    related: ['mieng-gio', 'ong-gio-vuong', 'mang-cap', 'ong-gio-chong-chay']
   },
   {
     slug: 'mieng-gio',
     ten: 'Miệng gió nhôm khuếch tán',
     nhom: 'Van & miệng gió',
     thuTu: 8,
-    anhChinh: 'assets/images/mieng-gio.webp',
+    anhChinh: 'assets/images/san-pham/hinh-mieng-gio.webp',
     gallery: [
-      { src: 'assets/images/mieng-gio.webp', caption: 'Miệng gió nhôm khuếch tán - Ảnh sản phẩm tiêu chuẩn' },
+      { src: 'assets/images/san-pham/hinh-mieng-gio.webp', caption: 'Miệng gió nhôm khuếch tán - Ảnh sản phẩm tiêu chuẩn' },
       { src: 'assets/images/thuc-te/hop-mieng-gio-nhieu-co-tron.webp', caption: 'Hộp miệng gió tôn kẽm kết nối miệng gió nhôm' },
       { src: 'assets/images/thuc-te/cua-gio-chup-lay-gio-luoi-inox.webp', caption: 'Cửa gió nan lá sách chống mưa ngoài trời' },
       { src: 'assets/images/thuc-te/thi-cong-ong-gio-mem-hop-gio-am-tran.webp', caption: 'Lắp đặt miệng gió âm trần hoàn thiện' },
@@ -401,23 +355,23 @@ const PRODUCTS = [
       { key: 'Vị trí lắp dựng', val: 'Gắn âm trần thạch cao chìm, trần khung nổi hoặc gắn tường' },
       { key: 'Ứng dụng chính', val: 'Cấp gió lạnh, hồi gió điều hòa, cấp khí tươi, hút khí thải' }
     ],
-    related: ['van-gio', 'ong-gio-mem', 'ong-gio-vuong', 'ong-gio-tron']
+    related: ['van-gio', 'ong-gio-mem', 'ong-gio-vuong', 'mang-cap']
   },
   {
     slug: 'mang-cap',
-    ten: 'Máng cáp & thang cáp',
+    ten: 'Máng cáp, Trunking',
     nhom: 'Máng cáp',
     thuTu: 9,
-    anhChinh: 'assets/images/mang-cap.webp',
+    anhChinh: 'assets/images/san-pham/mang-cap.webp',
     gallery: [
-      { src: 'assets/images/mang-cap.webp', caption: 'Máng cáp & thang cáp cơ điện - Ảnh sản phẩm tiêu chuẩn' },
+      { src: 'assets/images/san-pham/mang-cap.webp', caption: 'Máng cáp Trunking Phúc Thịnh KG' },
       { src: 'assets/images/thuc-te/ong-gio-ton-ma-kem-phuc-thinh.webp', caption: 'Phôi thép tấm và tôn cuộn mạ kẽm chất lượng cao' },
       { src: 'assets/images/bento-may-cat.webp', caption: 'Đột dập CNC lỗ liên kết cơ khí chính xác' },
       { src: 'assets/images/nang-luc-day-chuyen.webp', caption: 'Dây chuyền bấn mép chữ C tăng cứng máng cáp' },
       { src: 'assets/images/nang-luc-may-cat.webp', caption: 'Gia công cút nối co ngang, tê máng' },
       { src: 'assets/images/anh-nha-xuong-lon.webp', caption: 'Khu tập kết máng cáp sơn tĩnh điện xưởng An Giang' }
     ],
-    moTaNgan: 'Sản xuất máng cáp, thang cáp điện đột dập CNC tôn sơn tĩnh điện hoặc mạ kẽm nhúng nóng theo bản vẽ kỹ thuật cơ điện công trình nhà máy và tòa nhà.',
+    moTaNgan: 'Giải pháp bảo vệ và bố trí hệ thống dây dẫn, cáp điện khoa học, thuận tiện cho thi công và bảo trì.',
     diemNoiBat: [
       'Thép tấm độ dày đạt chuẩn (1.0mm – 2.0mm), gân chấn mép chữ C cứng cáp, chống võng máng.',
       'Bề mặt phủ sơn tĩnh điện bền màu hoặc mạ kẽm nhúng nóng kháng ăn mòn ngoài trời.',

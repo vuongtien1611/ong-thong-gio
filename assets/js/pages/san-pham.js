@@ -135,30 +135,27 @@
     const detailUrl = `../san-pham/${item.slug}/`;
     const quoteUrl = `../lien-he/?sp=${encodeURIComponent(item.slug)}#bao-gia`;
     return `
-      <article class="pt-product-card bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col group min-w-0" data-slug="${item.slug}">
-        <a href="${detailUrl}" class="card-img-box block aspect-square bg-white p-4 border-b border-slate-100 relative overflow-hidden" aria-label="Xem chi tiết ${item.ten}">
-          <img src="${item.anh}" alt="${item.ten} - Xưởng Phúc Thịnh KG An Giang" width="300" height="300" loading="lazy" class="w-full h-full object-contain mx-auto">
+      <article class="product-card-modern p-4 sm:p-5 group rounded-[8px] border border-slate-200/90 bg-white shadow-xs hover:shadow-lg transition-all flex flex-col min-w-0" data-slug="${item.slug}">
+        <a href="${detailUrl}" class="h-48 sm:h-52 w-full block p-0 rounded-[8px] bg-slate-50 border border-slate-100/90 overflow-hidden mb-3 relative" aria-label="Xem chi tiết ${item.ten}">
+          <img src="${item.anh}" alt="${item.alt || `${item.ten} - Xưởng Phúc Thịnh KG An Giang`}" width="400" height="260" loading="lazy" class="w-full h-full ${item.imgFit || 'object-cover object-center'} transition-transform duration-500 group-hover:scale-105">
         </a>
-        <div class="p-4 flex flex-col flex-1 min-w-0">
-          <p class="text-xs text-ink/55 font-medium mb-1 truncate">${item.nhom}</p>
-          <h3 class="text-[15px] md:text-[17px] font-bold text-navy line-clamp-2 mb-1.5 leading-snug">
-            <a href="${detailUrl}" class="hover:text-ocean transition-colors">${item.ten}</a>
+        <div class="flex flex-col flex-1 min-w-0">
+          <p class="text-[11px] font-bold text-ocean uppercase tracking-wider mb-1 truncate">${item.nhom}</p>
+          <h3 class="text-base font-bold text-navy line-clamp-2 min-h-[44px] mb-1.5 leading-snug group-hover:text-ocean transition-colors">
+            <a href="${detailUrl}" class="hover:underline">${item.ten}</a>
           </h3>
-          <p class="text-xs text-ink/45 mb-2 font-mono">Mã: [Đang cập nhật]</p>
-          <p class="text-sm text-ink/70 line-clamp-2 hidden sm:block mb-3 leading-relaxed">
+          <p class="text-xs text-ink/70 line-clamp-2 min-h-[36px] mb-3 leading-relaxed">
             ${item.moTaNgan || ''}
           </p>
-          <div class="mt-auto pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-            <a href="${detailUrl}" class="text-sm font-semibold text-ocean hover:underline whitespace-nowrap inline-flex items-center gap-1">
+          <div class="mt-auto pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2">
+            <a href="${detailUrl}" class="text-xs font-bold text-ocean hover:underline inline-flex items-center gap-1">
               <span>Xem chi tiết</span>
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
               </svg>
             </a>
-            <a href="${quoteUrl}" data-quote-product="${item.slug}" class="w-10 h-10 rounded-xl border border-slate-200 hover:border-ocean hover:bg-ocean/10 text-ink/70 hover:text-ocean flex items-center justify-center transition-colors shrink-0" aria-label="Báo giá ${item.ten}" title="Báo giá ${item.ten}">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
-              </svg>
+            <a href="${quoteUrl}" class="btn-primary text-xs !h-8 !min-h-[32px] !py-0 !px-3 !rounded-[8px] shadow-xs" title="Nhận báo giá ${item.ten}">
+              <span>Báo giá</span>
             </a>
           </div>
         </div>

@@ -313,7 +313,7 @@ const mainContent = `  <main id="main-content" class="pt-[68px] md:pt-[76px] min
                   </button>
 
                   <button type="submit" id="btn-submit-quote" class="btn-secondary-light w-full sm:w-auto text-center font-bold">
-                    <span>Gửi trực tiếp</span>
+                    <span>Sao chép nội dung</span>
                   </button>
                 </div>
               </div>
@@ -325,10 +325,9 @@ const mainContent = `  <main id="main-content" class="pt-[68px] md:pt-[76px] min
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
                   </svg>
                 </div>
-                <h3 class="text-xl font-bold text-navy mb-1.5">Tiếp nhận yêu cầu thành công!</h3>
+                <h3 class="text-xl font-bold text-navy mb-1.5">Đã chuẩn bị yêu cầu – chưa gửi đến xưởng</h3>
                 <p class="text-ink/80 text-xs sm:text-sm max-w-md mx-auto mb-5 leading-relaxed">
-                  Cảm ơn <strong id="success-client-name" class="text-navy">Quý khách</strong>! Kỹ thuật viên CTY TNHH PHÚC THỊNH KG sẽ liên hệ tư vấn và gửi bảng dự toán chi tiết qua số <strong id="success-client-phone" class="text-navy"></strong> trong thời gian sớm nhất.
-                </p>
+                  Cảm ơn <strong id="success-client-name" class="text-navy">Quý khách</strong>! Website chưa gửi yêu cầu này tự động. Nội dung đã được sao chép (nếu trình duyệt cho phép) – vui lòng dán vào <a href="https://zalo.me/0903995595" target="_blank" rel="noopener" class="font-bold text-ocean underline">Zalo 0903 995 595</a> hoặc gọi <a href="tel:0903995595" class="font-bold text-ocean underline">0903 995 595</a> để xưởng báo giá cho số <strong id="success-client-phone" class="text-navy"></strong>.</p>
                 <button type="button" id="btn-reset-quote" class="btn-secondary-light text-xs py-2 px-4">
                   Gửi thêm yêu cầu khác
                 </button>

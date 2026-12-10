@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 
 const products = [
-  'ong-gio-vuong', 'ong-gio-tron', 'ong-gio-ton', 'ong-gio-cach-nhiet',
+  'ong-gio-vuong', 'ong-gio-ton', 'ong-gio-cach-nhiet',
   'ong-gio-chong-chay', 'ong-gio-mem', 'van-gio', 'mieng-gio', 'mang-cap'
 ];
 

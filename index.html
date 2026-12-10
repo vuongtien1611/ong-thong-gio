@@ -75,7 +75,8 @@
   <script src="assets/js/main.js" defer></script>
 </head>
 
-<body class="antialiased selection:bg-aqua selection:text-navy relative bg-white" data-page="home" data-section="home" data-root="">
+<body class="antialiased selection:bg-aqua selection:text-navy relative bg-white" data-page="home" data-section="home"
+  data-root="">
 
   <!-- Accessibility: Skip to Main Content -->
   <a href="#main-content" class="skip-link">Bỏ qua đến nội dung chính</a>
@@ -94,7 +95,7 @@
     <!-- 1. LEFT on Mobile/Tablet (<1280px): Hamburger Menu Toggle Button -->
     <div class="xl:hidden flex items-center shrink-0">
       <button id="mobile-menu-toggle"
-        class="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors focus-visible:ring-2 focus-visible:ring-aqua"
+        class="w-10 h-10 rounded-[8px] bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors focus-visible:ring-2 focus-visible:ring-aqua"
         aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="mobile-drawer">
         <svg id="mobile-menu-toggle-icon" class="w-5 h-5 text-white transition-colors" fill="none"
           stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -153,11 +154,6 @@
             <span class="w-1.5 h-1.5 rounded-full bg-ocean shrink-0"></span>
             <span>Ống gió vuông bích TDC</span>
           </a>
-          <a href="san-pham/ong-gio-tron/"
-            class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-ink hover:text-ocean hover:bg-slate-50 transition-colors">
-            <span class="w-1.5 h-1.5 rounded-full bg-ocean shrink-0"></span>
-            <span>Ống gió tròn xoắn</span>
-          </a>
           <a href="san-pham/ong-gio-ton/"
             class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-ink hover:text-ocean hover:bg-slate-50 transition-colors">
             <span class="w-1.5 h-1.5 rounded-full bg-ocean shrink-0"></span>
@@ -191,7 +187,7 @@
           <a href="san-pham/mang-cap/"
             class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-ink hover:text-ocean hover:bg-slate-50 transition-colors">
             <span class="w-1.5 h-1.5 rounded-full bg-ocean shrink-0"></span>
-            <span>Máng cáp &amp; thang cáp</span>
+            <span>Máng cáp, Trunking</span>
           </a>
           <div class="pt-1 mt-1 border-t border-slate-100">
             <a href="san-pham/"
@@ -284,7 +280,7 @@
     <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
       <!-- Search Toggle Button -->
       <button id="header-search-toggle"
-        class="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors focus-visible:ring-2 focus-visible:ring-aqua"
+        class="w-10 h-10 rounded-[8px] bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors focus-visible:ring-2 focus-visible:ring-aqua"
         aria-label="Mở tìm kiếm sản phẩm" title="Tìm kiếm sản phẩm">
         <svg class="w-5 h-5 text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"
           aria-hidden="true">
@@ -297,7 +293,7 @@
       <a href="tel:0903995595" id="header-cta-phone-btn"
         class="btn-primary hidden xl:inline-flex items-center gap-2 shadow-md hover:shadow-lg transition-all"
         aria-label="Gọi Hotline 0903 995 595">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <svg class="w-4 h-4 text-white vibrate-strong shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
             d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z">
           </path>
@@ -335,7 +331,7 @@
     <div class="relative mb-4">
       <input type="text" id="header-search-input"
         class="form-input-control text-sm sm:text-base py-3 pl-11 pr-4 w-full"
-        placeholder="Nhập tên sản phẩm (ống vuông, tròn, van gió, EI...)..." autocomplete="off">
+        placeholder="Nhập tên sản phẩm (ống vuông, máng cáp, van gió, EI...)..." autocomplete="off">
       <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor"
         viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -351,7 +347,7 @@
           data-search="vuông">Ống gió vuông</button>
         <button type="button"
           class="search-tag-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 hover:bg-ocean hover:text-white text-navy transition-colors"
-          data-search="tròn">Ống tròn xoắn</button>
+          data-search="mềm">Ống gió mềm</button>
         <button type="button"
           class="search-tag-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 hover:bg-ocean hover:text-white text-navy transition-colors"
           data-search="chống cháy">Ống chống cháy EI</button>
@@ -417,14 +413,13 @@
       </button>
       <div class="mobile-accordion-content hidden pl-3 pr-1 py-1 space-y-1">
         <a href="san-pham/ong-gio-vuong/" class="mobile-subnav-link block text-xs font-semibold text-slate-600 hover:text-ocean hover:bg-slate-50 rounded-lg px-2.5 py-1.5 transition-colors">Ống gió vuông bích TDC</a>
-        <a href="san-pham/ong-gio-tron/" class="mobile-subnav-link block text-xs font-semibold text-slate-600 hover:text-ocean hover:bg-slate-50 rounded-lg px-2.5 py-1.5 transition-colors">Ống gió tròn xoắn</a>
         <a href="san-pham/ong-gio-ton/" class="mobile-subnav-link block text-xs font-semibold text-slate-600 hover:text-ocean hover:bg-slate-50 rounded-lg px-2.5 py-1.5 transition-colors">Ống gió tôn tráng kẽm</a>
         <a href="san-pham/ong-gio-cach-nhiet/" class="mobile-subnav-link block text-xs font-semibold text-slate-600 hover:text-ocean hover:bg-slate-50 rounded-lg px-2.5 py-1.5 transition-colors">Ống gió dán cách nhiệt</a>
         <a href="san-pham/ong-gio-chong-chay/" class="mobile-subnav-link block text-xs font-semibold text-slate-600 hover:text-ocean hover:bg-slate-50 rounded-lg px-2.5 py-1.5 transition-colors">Ống gió chống cháy EI</a>
         <a href="san-pham/ong-gio-mem/" class="mobile-subnav-link block text-xs font-semibold text-slate-600 hover:text-ocean hover:bg-slate-50 rounded-lg px-2.5 py-1.5 transition-colors">Ống gió mềm nhôm</a>
         <a href="san-pham/van-gio/" class="mobile-subnav-link block text-xs font-semibold text-slate-600 hover:text-ocean hover:bg-slate-50 rounded-lg px-2.5 py-1.5 transition-colors">Van gió cơ điện VCD, FD</a>
         <a href="san-pham/mieng-gio/" class="mobile-subnav-link block text-xs font-semibold text-slate-600 hover:text-ocean hover:bg-slate-50 rounded-lg px-2.5 py-1.5 transition-colors">Miệng gió nhôm khuếch tán</a>
-        <a href="san-pham/mang-cap/" class="mobile-subnav-link block text-xs font-semibold text-slate-600 hover:text-ocean hover:bg-slate-50 rounded-lg px-2.5 py-1.5 transition-colors">Máng cáp &amp; thang cáp</a>
+        <a href="san-pham/mang-cap/" class="mobile-subnav-link block text-xs font-semibold text-slate-600 hover:text-ocean hover:bg-slate-50 rounded-lg px-2.5 py-1.5 transition-colors">Máng cáp, Trunking</a>
         <a href="san-pham/" class="mobile-subnav-link block text-xs font-bold text-ocean hover:underline px-2.5 py-1.5">Tất cả sản phẩm →</a>
       </div>
     </div>
@@ -478,7 +473,7 @@
         Gọi Hotline
       </a>
       <a href="https://zalo.me/0903995595" target="_blank" rel="noopener noreferrer"
-        class="bg-[#0068FF] hover:bg-[#0052cc] text-white rounded-full font-bold text-xs flex items-center justify-center gap-1.5 py-2.5 shadow-sm active:scale-95 transition-all">
+        class="bg-[#0068FF] hover:bg-[#0052cc] text-white rounded-[8px] font-bold text-xs flex items-center justify-center gap-1.5 py-2.5 shadow-sm active:scale-95 transition-all">
         Nhắn Zalo
       </a>
     </div>
@@ -549,7 +544,7 @@
             </a>
           </div>
 
-          </div>
+        </div>
       </div>
 
       <!-- Subtle Hairline Bottom Divider (No broken wave shapes) -->
@@ -585,12 +580,13 @@
           <!-- Card 1: Ống gió vuông -->
           <article class="product-card-modern p-4 sm:p-5 group" data-category="ong-gio" data-reveal>
             <div
-              class="h-48 sm:h-52 w-full flex items-center justify-center p-3 rounded-xl bg-slate-50 border border-slate-100/90 overflow-hidden mb-3">
+              class="h-48 sm:h-52 w-full flex items-center justify-center p-0 rounded-[8px] bg-slate-50 border border-slate-100/90 overflow-hidden mb-3">
               <img src="assets/images/thuc-te/ong-gio-vuong-bich-tdc.webp" alt="Ống gió vuông bích TDC Phúc Thịnh KG"
-                class="max-h-full max-w-full object-contain p-1 transition-transform duration-300 group-hover:scale-105"
+                class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                 loading="lazy" width="400" height="260">
             </div>
-            <h3 class="text-base font-bold text-navy mb-1 group-hover:text-ocean transition-colors"><a href="san-pham/ong-gio-vuong/" class="hover:underline">Ống gió vuông bích TDC</a></h3>
+            <h3 class="text-base font-bold text-navy mb-1 group-hover:text-ocean transition-colors"><a
+                href="san-pham/ong-gio-vuong/" class="hover:underline">Ống gió vuông bích TDC</a></h3>
             <p class="text-xs text-ink/70 mb-3 line-clamp-2">Gia công tôn mạ kẽm Z8 - Z18 theo kích thước bản vẽ thiết
               kế công trình.</p>
             <div class="mt-auto pt-2.5 border-t border-slate-100 flex items-center justify-between">
@@ -608,26 +604,26 @@
             </div>
           </article>
 
-          <!-- Card 2: Ống gió tròn -->
-          <article class="product-card-modern p-4 sm:p-5 group" data-category="ong-gio" data-reveal
+          <!-- Card 2: Máng cáp, Trunking -->
+          <article class="product-card-modern p-4 sm:p-5 group" data-category="phu-kien" data-reveal
             data-reveal-delay="50">
             <div
-              class="h-48 sm:h-52 w-full flex items-center justify-center p-3 rounded-xl bg-slate-50 border border-slate-100/90 overflow-hidden mb-3">
-              <img src="assets/images/thuc-te/ong-gio-tron-xoan-spiral.webp" alt="Ống gió tròn xoắn Phúc Thịnh KG"
-                class="max-h-full max-w-full object-contain p-1 transition-transform duration-300 group-hover:scale-105"
+              class="h-48 sm:h-52 w-full flex items-center justify-center p-0 rounded-[8px] bg-slate-50 border border-slate-100/90 overflow-hidden mb-3">
+              <img src="assets/images/san-pham/mang-cap.webp" alt="Máng cáp Trunking Phúc Thịnh KG"
+                class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                 loading="lazy" width="400" height="260">
             </div>
-            <h3 class="text-base font-bold text-navy mb-1 group-hover:text-ocean transition-colors"><a href="san-pham/ong-gio-tron/" class="hover:underline">Ống gió tròn xoắn</a></h3>
-            <p class="text-xs text-ink/70 mb-3 line-clamp-2">Lưu lượng khí ổn định, tổn thất áp thấp và giảm độ ồn tối
-              đa.</p>
+            <h3 class="text-base font-bold text-navy mb-1 group-hover:text-ocean transition-colors"><a
+                href="san-pham/mang-cap/" class="hover:underline">Máng cáp, Trunking</a></h3>
+            <p class="text-xs text-ink/70 mb-3 line-clamp-2">Giải pháp bảo vệ và bố trí hệ thống dây dẫn, cáp điện khoa học, thuận tiện cho thi công và bảo trì.</p>
             <div class="mt-auto pt-2.5 border-t border-slate-100 flex items-center justify-between">
-              <button onclick="window.prefillQuote({ product: 'Ống gió tròn' })"
+              <button onclick="window.prefillQuote({ product: 'Máng cáp, Trunking' })"
                 class="text-xs font-bold text-ocean hover:underline flex items-center gap-1">
                 Báo giá chi tiết <span>→</span>
               </button>
-              <button onclick="window.prefillQuote({ product: 'Ống gió tròn' })"
+              <button onclick="window.prefillQuote({ product: 'Máng cáp, Trunking' })"
                 class="w-8 h-8 rounded-full bg-ocean/10 hover:bg-ocean hover:text-white text-ocean flex items-center justify-center transition-colors"
-                title="Chọn ống gió tròn">
+                title="Chọn máng cáp, trunking">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
                 </svg>
@@ -639,12 +635,14 @@
           <article class="product-card-modern p-4 sm:p-5 group" data-category="ong-gio" data-reveal
             data-reveal-delay="100">
             <div
-              class="h-48 sm:h-52 w-full flex items-center justify-center p-3 rounded-xl bg-slate-50 border border-slate-100/90 overflow-hidden mb-3">
-              <img src="assets/images/thuc-te/ong-gio-ton-ma-kem-phuc-thinh.webp" alt="Ống gió tôn tráng kẽm Phúc Thịnh KG"
-                class="max-h-full max-w-full object-contain p-1 transition-transform duration-300 group-hover:scale-105"
+              class="h-48 sm:h-52 w-full flex items-center justify-center p-0 rounded-[8px] bg-slate-50 border border-slate-100/90 overflow-hidden mb-3">
+              <img src="assets/images/san-pham/ong-tole-trang-kem.webp"
+                alt="Ống gió tôn tráng kẽm gia công tại xưởng Phúc Thịnh KG"
+                class="w-full h-full object-cover object-[50%_68%] transition-transform duration-500 group-hover:scale-105"
                 loading="lazy" width="400" height="260">
             </div>
-            <h3 class="text-base font-bold text-navy mb-1 group-hover:text-ocean transition-colors"><a href="san-pham/ong-gio-ton/" class="hover:underline">Ống gió tôn tráng kẽm</a></h3>
+            <h3 class="text-base font-bold text-navy mb-1 group-hover:text-ocean transition-colors"><a
+                href="san-pham/ong-gio-ton/" class="hover:underline">Ống gió tôn tráng kẽm</a></h3>
             <p class="text-xs text-ink/70 mb-3 line-clamp-2">Độ dày chuẩn kỹ thuật, chống ăn mòn, phù hợp khí hậu nhiệt
               đới.</p>
             <div class="mt-auto pt-2.5 border-t border-slate-100 flex items-center justify-between">
@@ -666,12 +664,14 @@
           <article class="product-card-modern p-4 sm:p-5 group" data-category="ong-gio" data-reveal
             data-reveal-delay="150">
             <div
-              class="h-48 sm:h-52 w-full flex items-center justify-center p-3 rounded-xl bg-slate-50 border border-slate-100/90 overflow-hidden mb-3">
-              <img src="assets/images/thuc-te/ong-gio-dan-bao-on-cach-nhiet.webp" alt="Ống gió dán cách nhiệt PE Foam chống đọng sương"
-                class="max-h-full max-w-full object-contain p-1 transition-transform duration-300 group-hover:scale-105"
+              class="h-48 sm:h-52 w-full flex items-center justify-center p-0 rounded-[8px] bg-slate-50 border border-slate-100/90 overflow-hidden mb-3">
+              <img src="assets/images/thuc-te/ong-gio-dan-bao-on-cach-nhiet.webp"
+                alt="Ống gió dán cách nhiệt PE Foam chống đọng sương"
+                class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                 loading="lazy" width="400" height="260">
             </div>
-            <h3 class="text-base font-bold text-navy mb-1 group-hover:text-ocean transition-colors"><a href="san-pham/ong-gio-cach-nhiet/" class="hover:underline">Ống gió dán cách nhiệt</a></h3>
+            <h3 class="text-base font-bold text-navy mb-1 group-hover:text-ocean transition-colors"><a
+                href="san-pham/ong-gio-cach-nhiet/" class="hover:underline">Ống gió dán cách nhiệt</a></h3>
             <p class="text-xs text-ink/70 mb-3 line-clamp-2">Bảo ôn chống đọng sương chuyên dụng cho hệ lạnh, kho bảo
               quản.</p>
             <div class="mt-auto pt-2.5 border-t border-slate-100 flex items-center justify-between">
@@ -692,12 +692,14 @@
           <!-- Card 5: Ống gió chống cháy -->
           <article class="product-card-modern p-4 sm:p-5 group" data-category="ong-gio" data-reveal>
             <div
-              class="h-48 sm:h-52 w-full flex items-center justify-center p-3 rounded-xl bg-slate-50 border border-slate-100/90 overflow-hidden mb-3">
-              <img src="assets/images/thuc-te/ong-gio-chong-chay-ei-pccc.webp" alt="Ống gió chống cháy EI chuẩn kiểm định PCCC"
-                class="max-h-full max-w-full object-contain p-1 transition-transform duration-300 group-hover:scale-105"
+              class="h-48 sm:h-52 w-full flex items-center justify-center p-0 rounded-[8px] bg-slate-50 border border-slate-100/90 overflow-hidden mb-3">
+              <img src="assets/images/thuc-te/ong-gio-chong-chay-ei-pccc.webp"
+                alt="Ống gió chống cháy EI chuẩn kiểm định PCCC"
+                class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                 loading="lazy" width="400" height="260">
             </div>
-            <h3 class="text-base font-bold text-navy mb-1 group-hover:text-ocean transition-colors"><a href="san-pham/ong-gio-chong-chay/" class="hover:underline">Ống gió chống cháy EI</a></h3>
+            <h3 class="text-base font-bold text-navy mb-1 group-hover:text-ocean transition-colors"><a
+                href="san-pham/ong-gio-chong-chay/" class="hover:underline">Ống gió chống cháy EI</a></h3>
             <p class="text-xs text-ink/70 mb-3 line-clamp-2">Dành cho hệ hút khói hành lang, tạo áp cầu thang theo chuẩn
               QCVN 06:2022/BXD.</p>
             <div class="mt-auto pt-2.5 border-t border-slate-100 flex items-center justify-between">
@@ -719,12 +721,14 @@
           <article class="product-card-modern p-4 sm:p-5 group" data-category="ong-gio" data-reveal
             data-reveal-delay="50">
             <div
-              class="h-48 sm:h-52 w-full flex items-center justify-center p-3 rounded-xl bg-slate-50 border border-slate-100/90 overflow-hidden mb-3">
-              <img src="assets/images/thuc-te/thi-cong-ong-gio-mem-hop-gio-am-tran.webp" alt="Ống gió mềm nhôm chịu nhiệt Phúc Thịnh KG"
-                class="max-h-full max-w-full object-contain p-1 transition-transform duration-300 group-hover:scale-105"
+              class="h-48 sm:h-52 w-full flex items-center justify-center p-0 rounded-[8px] bg-slate-50 border border-slate-100/90 overflow-hidden mb-3">
+              <img src="assets/images/san-pham/ong-gio-mem.webp"
+                alt="Ống gió mềm nhôm Phúc Thịnh KG"
+                class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                 loading="lazy" width="400" height="260">
             </div>
-            <h3 class="text-base font-bold text-navy mb-1 group-hover:text-ocean transition-colors"><a href="san-pham/ong-gio-mem/" class="hover:underline">Ống gió mềm nhôm</a></h3>
+            <h3 class="text-base font-bold text-navy mb-1 group-hover:text-ocean transition-colors"><a
+                href="san-pham/ong-gio-mem/" class="hover:underline">Ống gió mềm nhôm</a></h3>
             <p class="text-xs text-ink/70 mb-3 line-clamp-2">Linh hoạt, thi công nhanh tại các vị trí đầu kết nối miệng
               gió.</p>
             <div class="mt-auto pt-2.5 border-t border-slate-100 flex items-center justify-between">
@@ -746,9 +750,10 @@
           <article class="product-card-modern p-4 sm:p-5 group" data-category="phu-kien" data-reveal
             data-reveal-delay="100">
             <div
-              class="h-48 sm:h-52 w-full flex items-center justify-center p-3 rounded-xl bg-slate-50 border border-slate-100/90 overflow-hidden mb-3">
-              <img src="assets/images/thuc-te/cua-gio-chup-lay-gio-luoi-inox.webp" alt="Van gió cơ điện VCD, NRD, FD cầu chì"
-                class="max-h-full max-w-full object-contain p-1 transition-transform duration-300 group-hover:scale-105"
+              class="h-48 sm:h-52 w-full flex items-center justify-center p-0 rounded-[8px] bg-slate-50 border border-slate-100/90 overflow-hidden mb-3">
+              <img src="assets/images/san-pham/van-gio.webp"
+                alt="Các loại van gió cơ điện VCD, FD trong hệ thống HVAC - Phúc Thịnh KG"
+                class="w-full h-full object-contain object-center transition-transform duration-500 group-hover:scale-105"
                 loading="lazy" width="400" height="260">
             </div>
             <h3 class="text-base font-bold text-navy mb-1 group-hover:text-ocean transition-colors">Van gió cơ điện VCD,
@@ -774,12 +779,14 @@
           <article class="product-card-modern p-4 sm:p-5 group" data-category="phu-kien" data-reveal
             data-reveal-delay="150">
             <div
-              class="h-48 sm:h-52 w-full flex items-center justify-center p-3 rounded-xl bg-slate-50 border border-slate-100/90 overflow-hidden mb-3">
-              <img src="assets/images/thuc-te/hop-mieng-gio-nhieu-co-tron.webp" alt="Miệng gió nhôm sơn tĩnh điện trắng cao cấp"
-                class="max-h-full max-w-full object-contain p-1 transition-transform duration-300 group-hover:scale-105"
+              class="h-48 sm:h-52 w-full flex items-center justify-center p-0 rounded-[8px] bg-slate-50 border border-slate-100/90 overflow-hidden mb-3">
+              <img src="assets/images/san-pham/hinh-mieng-gio.webp"
+                alt="Miệng gió nhôm sơn tĩnh điện các loại - Phúc Thịnh KG"
+                class="w-full h-full object-contain object-center transition-transform duration-500 group-hover:scale-105"
                 loading="lazy" width="400" height="260">
             </div>
-            <h3 class="text-base font-bold text-navy mb-1 group-hover:text-ocean transition-colors"><a href="san-pham/mieng-gio/" class="hover:underline">Miệng gió nhôm sơn tĩnh điện</a></h3>
+            <h3 class="text-base font-bold text-navy mb-1 group-hover:text-ocean transition-colors"><a
+                href="san-pham/mieng-gio/" class="hover:underline">Miệng gió nhôm sơn tĩnh điện</a></h3>
             <p class="text-xs text-ink/70 mb-3 line-clamp-2">Miệng gió nan đơn, nan đôi, khuếch tán, lá sách và khe
               linear.</p>
             <div class="mt-auto pt-2.5 border-t border-slate-100 flex items-center justify-between">
@@ -806,7 +813,7 @@
           <div class="flex items-center gap-4">
             <div
               class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-slate-50 border border-slate-200/80 overflow-hidden shrink-0 flex items-center justify-center p-1 shadow-inner">
-              <img src="assets/images/mang-cap.webp" alt="Gia công máng cáp và thang cáp cơ điện"
+              <img src="assets/images/san-pham/mang-cap.webp" alt="Máng cáp Trunking Phúc Thịnh KG"
                 class="w-full h-full object-contain hover:scale-105 transition-transform" loading="lazy" width="80"
                 height="80">
             </div>
@@ -814,12 +821,14 @@
               <span
                 class="text-[10px] font-mono font-bold uppercase tracking-wider text-ocean bg-ocean/10 px-2 py-0.5 rounded-full">Phụ
                 kiện cơ khí</span>
-              <h4 class="text-sm sm:text-base font-bold text-navy mt-1"><a href="san-pham/mang-cap/" class="hover:text-ocean transition-colors hover:underline">Bạn cần gia công Máng cáp, Thang cáp hoặc phụ kiện phi tiêu chuẩn?</a></h4>
+              <h4 class="text-sm sm:text-base font-bold text-navy mt-1"><a href="san-pham/mang-cap/"
+                  class="hover:text-ocean transition-colors hover:underline">Bạn cần gia công Máng cáp, Thang cáp hoặc
+                  phụ kiện phi tiêu chuẩn?</a></h4>
               <p class="text-xs text-ink/70">Phúc Thịnh KG nhận sản xuất máng cáp tôn sơn tĩnh điện/mạ kẽm và các chi
                 tiết cơ khí đột dập CNC theo bản vẽ kỹ thuật.</p>
             </div>
           </div>
-          <button onclick="window.prefillQuote({ product: 'Máng cáp &amp; Thang cáp' })"
+          <button onclick="window.prefillQuote({ product: 'Máng cáp, Trunking' })"
             class="btn-primary shrink-0 w-full sm:w-auto text-center">
             Yêu cầu báo giá máng cáp
           </button>
@@ -834,7 +843,7 @@
     <!-- ========================================================================
          MAIN CONTENT CONTAINER (Sections 5.4, 5.5, 5.6, 5.8)
          ======================================================================== -->
-        <div id="airflow-zone" class="relative">
+    <div id="airflow-zone" class="relative">
 
       <!-- Dynamic Responsive Airflow SVG Stream -->
       <svg id="airflow-svg" class="absolute inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true">
@@ -846,7 +855,8 @@
           </linearGradient>
         </defs>
         <path id="airflow-path" fill="none" stroke="url(#airflow-gradient)" stroke-linecap="round" />
-        <circle id="airflow-head-dot" r="6" fill="#48CAE4" class="opacity-0 transition-opacity duration-300" filter="drop-shadow(0 0 8px #48CAE4)" />
+        <circle id="airflow-head-dot" r="6" fill="#48CAE4" class="opacity-0 transition-opacity duration-300"
+          filter="drop-shadow(0 0 8px #48CAE4)" />
       </svg>
 
       <!-- ======================================================================
@@ -1067,6 +1077,8 @@
       <!-- ======================================================================
            5.6 DỊCH VỤ THI CÔNG (id="thi-cong", ProjectIndex 5 Dịch vụ - Motion Brew inspired)
            ====================================================================== -->
+      <!-- Scroll wrapper: cấp khoảng cuộn cho 5 giải pháp, section bên trong được ghim bằng position: sticky (JS bật trên desktop) -->
+      <div id="thi-cong-pin" data-pin-wrapper>
       <section id="thi-cong" class="py-16 md:py-24 bg-mist relative z-10 border-t border-ocean/10"
         aria-labelledby="installation-title">
         <div class="max-w-container mx-auto px-5 md:px-8">
@@ -1231,7 +1243,7 @@
                 <!-- 5 Layered Visuals (Chuyển đổi 5 ảnh công trình thực tế sắc nét) -->
 
                 <!-- Visual 0: Điều hòa trung tâm -->
-                <div class="service-visual-layer absolute inset-0 transition-all duration-500 opacity-100 scale-100"
+                <div class="service-visual-layer is-active absolute inset-0 transition-all duration-500 opacity-100 scale-100"
                   data-visual="0">
                   <img src="assets/images/dich-vu-1.webp" alt="Hệ thống điều hòa trung tâm VRV / VRF &amp; Chiller"
                     class="w-full h-full object-cover" width="1672" height="941">
@@ -1249,8 +1261,9 @@
                 <div
                   class="service-visual-layer absolute inset-0 transition-all duration-500 opacity-0 scale-105 pointer-events-none"
                   data-visual="2">
-                  <img src="assets/images/thuc-te/dich-vu-ong-chong-chay-ei-tang-ham-pccc.webp" alt="Ống gió chống cháy EI kiểm định PCCC"
-                    class="w-full h-full object-cover" width="1672" height="941" loading="lazy">
+                  <img src="assets/images/thuc-te/dich-vu-ong-chong-chay-ei-tang-ham-pccc.webp"
+                    alt="Ống gió chống cháy EI kiểm định PCCC" class="w-full h-full object-cover" width="1672"
+                    height="941" loading="lazy">
                 </div>
 
                 <!-- Visual 3: Kho lạnh & Thủy sản -->
@@ -1326,29 +1339,11 @@
 
           </div>
 
-          <!-- Bottom In-section Contact Banner -->
-          <div
-            class="bg-gradient-to-r from-navy via-brand-dark to-ocean rounded-2xl p-5 sm:p-6 text-white flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl border border-white/10"
-            data-reveal>
-            <div>
-              <h3 class="text-base sm:text-lg font-bold mb-1">Cần kỹ sư đến đo đạc &amp; khảo sát hiện trạng công trình?
-              </h3>
-              <p class="text-xs text-ice/90">Kỹ thuật viên Phúc Thịnh KG sẵn sàng có mặt trong 24h tại An Giang, Kiên
-                Giang và các tỉnh miền Tây.</p>
-            </div>
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0 w-full sm:w-auto">
-              <a href="tel:0903995595" class="btn-aqua w-full sm:w-auto text-center justify-center font-bold">
-                <span>Gọi 0903 995 595</span>
-              </a>
-              <a href="https://zalo.me/0903995595" target="_blank" rel="noopener noreferrer"
-                class="btn-secondary-dark w-full sm:w-auto text-center justify-center font-bold">
-                Nhắn Zalo
-              </a>
-            </div>
-          </div>
+          
 
         </div>
       </section>
+      </div>
 
       <!-- ======================================================================
            5.7 DỰ ÁN TIÊU BIỂU (id="du-an", Interactive Region Map)
@@ -1383,103 +1378,139 @@
                 <span class="text-[11px] text-ink/60">Nhấp chọn tỉnh thành</span>
               </div>
 
-              <!-- Stylized Network Map SVG -->
-              <div class="relative w-full aspect-[4/3] bg-mist/60 rounded-xl p-2 border border-ocean/10">
-                <svg class="w-full h-full" viewBox="0 0 420 320" xmlns="http://www.w3.org/2000/svg">
-                  <!-- Subtle Radar Range Rings -->
-                  <circle cx="185" cy="115" r="60" stroke="#0277B6" stroke-width="0.8" stroke-dasharray="2 4"
-                    opacity="0.2" fill="none" />
-                  <circle cx="185" cy="115" r="125" stroke="#0277B6" stroke-width="0.8" stroke-dasharray="2 4"
-                    opacity="0.15" fill="none" />
-                  <circle cx="185" cy="115" r="175" stroke="#0277B6" stroke-width="0.8" stroke-dasharray="2 4"
-                    opacity="0.1" fill="none" />
+              <!-- Stylized Network Map SVG (Highcharts Authentic Real Source - 100% Liền nhau) -->
+              <div class="relative w-full aspect-[4/3] bg-[#f8fafc] rounded-[8px] p-2 border border-ocean/15 overflow-hidden shadow-inner">
+                <svg class="w-full h-full" viewBox="0 0 520 400" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="seaGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#f0f9ff"/>
+                      <stop offset="100%" stop-color="#e0f2fe"/>
+                    </linearGradient>
+                    <linearGradient id="hubClusterGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#e0f2fe"/>
+                      <stop offset="100%" stop-color="#bae6fd"/>
+                    </linearGradient>
+                    <filter id="mapShadow" x="-10%" y="-10%" width="125%" height="125%">
+                      <feDropShadow dx="1" dy="2" stdDeviation="3" flood-color="#0277b6" flood-opacity="0.10"/>
+                    </filter>
+                  </defs>
 
-                  <!-- Hub to Cần Thơ (QL91) -->
-                  <path d="M 185,115 Q 225,145 265,175" stroke="#0277B6" stroke-width="2.2" class="map-connecting-line"
-                    fill="none" />
-                  <!-- Hub to Đồng Tháp -->
-                  <path d="M 185,115 Q 230,90 280,85" stroke="#0277B6" stroke-width="2" class="map-connecting-line"
-                    fill="none" />
-                  <!-- Hub to Vĩnh Long -->
-                  <path d="M 185,115 Q 260,125 330,150" stroke="#0277B6" stroke-width="2" class="map-connecting-line"
-                    fill="none" />
-                  <!-- Hub to Cà Mau -->
-                  <path d="M 185,115 Q 165,200 185,265" stroke="#0277B6" stroke-width="2" class="map-connecting-line"
-                    fill="none" />
-                  <!-- Hub to Rạch Giá -->
-                  <path d="M 185,115 Q 145,140 120,165" stroke="#0277B6" stroke-width="2" class="map-connecting-line"
-                    fill="none" />
-                  <!-- Hub to Phú Quốc -->
-                  <path d="M 185,115 Q 110,95 55,115" stroke="#0277B6" stroke-width="2" class="map-connecting-line"
-                    fill="none" />
+                  <!-- 1. Background Sea / Waters (Vịnh Thái Lan & Biển Đông) -->
+                  <rect width="520" height="400" fill="url(#seaGrad)" rx="8"/>
+                  <text x="50" y="250" fill="#94a3b8" font-size="8.5" font-weight="700" letter-spacing="1.5" opacity="0.55">VỊNH THÁI LAN</text>
+                  <text x="425" y="345" fill="#94a3b8" font-size="8.5" font-weight="700" letter-spacing="1.5" opacity="0.55">BIỂN ĐÔNG</text>
 
-                  <!-- Central Hub: XƯỞNG AN GIANG (Pulsing Glow) -->
-                  <g class="map-central-hub" transform="translate(185, 115)" tabindex="0" role="button"
-                    aria-label="Xưởng sản xuất An Giang">
-                    <circle cx="0" cy="0" r="28" fill="#48CBE4" fill-opacity="0.2"
-                      class="animate-pulse-glow hub-pulse" />
-                    <circle cx="0" cy="0" r="17" fill="#03045E" stroke="#48CBE4" stroke-width="2.5" />
-                    <text x="0" y="4" fill="#FFFFFF" font-size="9" font-weight="bold" text-anchor="middle">PT</text>
-                    <text x="0" y="-22" fill="#03045E" font-size="10" font-weight="800" text-anchor="middle">XƯỞNG AN
-                      GIANG</text>
+                  <!-- 2. Authentic 13 Provinces (Highcharts Real Source - 100% Liền nhau) -->
+                  <g id="provinces-layer" filter="url(#mapShadow)">
+                    <path id="vn-333" d="M 248.7,142.5 252.2,137.5 261.6,132.3 266.3,137.5 274.7,132.0 280.6,132.0 283.5,123.8 288.8,114.5 295.5,108.0 302.2,112.4 311.5,113.6 325.3,125.6 332.0,128.2 336.4,136.4 340.5,139.3 340.2,146.0 332.0,150.7 320.9,147.5 316.8,144.5 312.1,146.9 310.7,152.7 302.2,155.9 287.6,159.2 273.6,163.8 260.1,150.4 248.7,142.5 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9" class="map-cluster-shape cursor-pointer transition-colors duration-200" data-province="Cần Thơ" tabindex="0" role="button" aria-label="Cần Thơ">
+                      <title>Cần Thơ (Cụm Đô Thị Trung Tâm (Cần Thơ - Hậu Giang - Sóc Trăng))</title>
+                    </path>
+                    <path id="vn-337" d="M 330.5,169.1 330.5,172.6 339.3,181.4 328.2,208.5 324.4,209.4 308.3,219.6 293.7,223.7 279.1,226.9 269.5,226.9 269.8,219.3 265.4,213.8 268.9,207.6 285.0,192.7 288.2,182.5 287.0,176.7 273.6,163.8 287.6,159.2 302.2,155.9 310.7,152.7 322.6,160.9 330.5,169.1 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9" class="map-cluster-shape cursor-pointer transition-colors duration-200" data-province="Cần Thơ" tabindex="0" role="button" aria-label="Hậu Giang">
+                      <title>Hậu Giang (Cụm Đô Thị Trung Tâm (Cần Thơ - Hậu Giang - Sóc Trăng))</title>
+                    </path>
+                    <path id="vn-st" d="M 445.3,341.7 440.9,343.8 443.3,349.0 436.0,349.6 435.7,355.4 430.1,351.6 435.4,344.3 443.6,339.7 445.3,341.7 M 367.6,204.7 374.0,214.1 381.6,222.0 393.0,226.6 391.9,232.8 386.3,233.9 387.2,230.4 379.9,223.4 384.0,229.5 379.9,228.7 370.3,214.9 367.6,204.7 M 339.3,181.4 362.9,204.4 365.6,212.0 379.9,233.1 381.1,244.4 376.1,250.0 379.3,256.7 355.4,264.3 334.9,272.8 329.9,257.6 325.9,254.1 311.0,255.0 298.1,250.3 294.9,244.4 293.7,223.7 308.3,219.6 324.4,209.4 328.2,208.5 339.3,181.4 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9" class="map-cluster-shape cursor-pointer transition-colors duration-200" data-province="Cần Thơ" tabindex="0" role="button" aria-label="Sóc Trăng">
+                      <title>Sóc Trăng (Cụm Đô Thị Trung Tâm (Cần Thơ - Hậu Giang - Sóc Trăng))</title>
+                    </path>
+                    <path id="vn-dt" d="M 244.4,47.0 250.2,48.2 257.2,53.4 260.4,52.8 264.5,44.6 271.8,36.8 280.6,40.0 287.3,38.5 289.0,42.9 296.6,48.4 305.1,58.7 334.3,85.8 341.9,91.7 347.5,93.1 345.4,103.4 330.5,122.3 332.0,128.2 325.3,125.6 311.5,113.6 302.2,112.4 295.5,108.0 291.1,104.2 285.0,95.8 270.9,89.0 267.4,85.3 266.3,73.0 257.8,73.0 249.6,62.5 245.2,53.4 244.4,47.0 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9" class="map-cluster-shape cursor-pointer transition-colors duration-200" data-province="Đồng Tháp" tabindex="0" role="button" aria-label="Đồng Tháp">
+                      <title>Đồng Tháp (Cụm Bắc Sông Tiền (Đồng Tháp - Tiền Giang - Long An))</title>
+                    </path>
+                    <path id="vn-tg" d="M 453.8,137.8 447.1,134.6 429.3,131.4 448.8,131.4 454.7,132.9 453.8,137.8 M 332.0,128.2 330.5,122.3 345.4,103.4 347.5,93.1 359.4,94.6 366.2,94.0 369.7,89.6 375.2,87.9 389.5,88.5 395.4,91.7 401.2,99.6 412.9,104.2 414.4,112.1 432.5,112.4 436.8,109.2 442.1,103.9 444.2,109.5 450.0,104.8 453.8,104.8 460.2,115.0 461.4,127.0 458.8,131.4 448.8,129.4 434.5,129.6 410.3,125.9 399.5,122.9 390.7,125.9 380.5,126.1 374.3,128.5 367.0,128.8 357.4,125.6 351.0,125.6 346.3,129.9 338.7,129.6 332.0,128.2 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9" class="map-cluster-shape cursor-pointer transition-colors duration-200" data-province="Đồng Tháp" tabindex="0" role="button" aria-label="Tiền Giang">
+                      <title>Tiền Giang (Cụm Bắc Sông Tiền (Đồng Tháp - Tiền Giang - Long An))</title>
+                    </path>
+                    <path id="vn-la" d="M 454.4,93.1 452.6,97.2 439.8,103.4 436.8,109.2 432.5,112.4 414.4,112.1 412.9,104.2 401.2,99.6 395.4,91.7 389.5,88.5 375.2,87.9 369.7,89.6 366.2,94.0 359.4,94.6 347.5,93.1 341.9,91.7 334.3,85.8 305.1,58.7 296.6,48.4 289.0,42.9 287.3,38.5 302.2,35.3 311.0,30.3 318.5,29.5 327.9,42.6 333.4,54.0 338.7,55.5 343.1,45.8 354.8,56.6 362.4,59.8 373.5,61.3 376.7,63.9 372.9,50.5 369.7,44.1 370.3,35.9 375.5,35.6 379.9,36.8 391.0,33.5 393.6,28.0 401.8,33.8 417.6,41.7 424.0,52.0 423.7,58.7 419.9,67.7 424.0,71.5 436.0,77.1 440.6,81.2 449.4,79.4 454.1,84.1 454.4,93.1 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9" class="map-cluster-shape cursor-pointer transition-colors duration-200" data-province="Đồng Tháp" tabindex="0" role="button" aria-label="Long An">
+                      <title>Long An (Cụm Bắc Sông Tiền (Đồng Tháp - Tiền Giang - Long An))</title>
+                    </path>
+                    <path id="vn-vl" d="M 368.8,136.7 375.5,144.5 379.3,153.0 386.3,159.2 381.1,162.1 378.4,166.5 370.8,171.4 371.4,176.7 361.2,179.9 352.1,185.1 339.6,172.9 330.5,169.1 322.6,160.9 310.7,152.7 312.1,146.9 316.8,144.5 320.9,147.5 332.0,150.7 340.2,146.0 340.5,139.3 336.4,136.4 332.0,128.2 338.7,129.6 346.3,129.9 362.7,133.7 368.8,136.7 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9" class="map-cluster-shape cursor-pointer transition-colors duration-200" data-province="Vĩnh Long" tabindex="0" role="button" aria-label="Vĩnh Long">
+                      <title>Vĩnh Long (Cụm Giữa Hai Sông (Vĩnh Long - Bến Tre - Trà Vinh))</title>
+                    </path>
+                    <path id="vn-br" d="M 427.2,191.9 424.0,191.9 420.8,186.6 410.6,178.7 419.3,182.8 427.2,191.9 M 368.8,136.7 362.7,133.7 346.3,129.9 351.0,125.6 357.4,125.6 367.0,128.8 374.3,128.5 380.5,126.1 390.7,125.9 399.5,122.9 410.3,125.9 418.2,130.8 451.2,141.6 461.7,147.5 461.1,154.2 453.8,161.8 449.1,162.7 449.1,158.0 444.2,165.0 440.9,173.2 433.6,172.0 427.8,167.3 420.8,164.4 413.5,157.1 401.8,139.0 398.0,135.2 392.7,133.4 400.6,139.9 403.3,148.1 416.1,164.7 429.5,172.3 436.8,177.8 448.2,183.7 446.2,189.2 443.6,185.4 443.0,190.4 436.6,194.5 429.8,191.3 422.0,182.5 406.8,173.2 372.6,138.1 368.8,136.7 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9" class="map-cluster-shape cursor-pointer transition-colors duration-200" data-province="Vĩnh Long" tabindex="0" role="button" aria-label="Bến Tre">
+                      <title>Bến Tre (Cụm Giữa Hai Sông (Vĩnh Long - Bến Tre - Trà Vinh))</title>
+                    </path>
+                    <path id="vn-tv" d="M 386.3,159.2 391.6,162.7 395.4,168.5 405.9,178.7 417.9,188.7 424.0,196.8 425.2,202.4 431.6,205.6 431.9,217.9 427.5,226.9 419.3,232.2 407.6,232.8 399.2,226.9 387.2,220.5 361.8,196.8 352.1,185.1 361.2,179.9 371.4,176.7 370.8,171.4 378.4,166.5 381.1,162.1 386.3,159.2 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9" class="map-cluster-shape cursor-pointer transition-colors duration-200" data-province="Vĩnh Long" tabindex="0" role="button" aria-label="Trà Vinh">
+                      <title>Trà Vinh (Cụm Giữa Hai Sông (Vĩnh Long - Bến Tre - Trà Vinh))</title>
+                    </path>
+                    <path id="vn-cm" d="M 274.2,307.0 261.6,330.0 251.4,341.1 241.1,343.8 229.8,358.7 196.2,368.0 181.8,364.5 177.5,361.3 182.7,361.0 193.2,354.9 190.9,350.8 194.4,349.6 203.8,351.4 210.8,346.7 198.8,349.6 195.6,345.5 206.1,342.9 205.2,334.4 190.6,339.7 185.1,333.2 190.0,316.9 189.4,301.7 190.9,281.2 192.9,234.2 198.5,238.0 211.6,234.8 218.9,235.1 248.7,250.3 254.3,252.0 257.8,256.7 255.2,262.3 259.3,266.9 254.6,275.4 254.6,279.5 258.4,281.0 261.3,293.8 264.2,297.9 270.4,299.9 274.2,307.0 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9" class="map-cluster-shape cursor-pointer transition-colors duration-200" data-province="Cà Mau" tabindex="0" role="button" aria-label="Cà Mau">
+                      <title>Cà Mau (Cụm Bán Đảo Cực Nam (Cà Mau - Bạc Liêu))</title>
+                    </path>
+                    <path id="vn-bl" d="M 334.9,272.8 320.0,278.9 289.6,290.3 276.8,302.3 274.2,307.0 270.4,299.9 264.2,297.9 261.3,293.8 258.4,281.0 254.6,279.5 254.6,275.4 259.3,266.9 255.2,262.3 257.8,256.7 254.3,252.0 256.6,249.4 254.6,243.0 258.4,236.8 256.0,226.9 257.8,224.3 269.5,226.9 279.1,226.9 293.7,223.7 294.9,244.4 298.1,250.3 311.0,255.0 325.9,254.1 329.9,257.6 334.9,272.8 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9" class="map-cluster-shape cursor-pointer transition-colors duration-200" data-province="Cà Mau" tabindex="0" role="button" aria-label="Bạc Liêu">
+                      <title>Bạc Liêu (Cụm Bán Đảo Cực Nam (Cà Mau - Bạc Liêu))</title>
+                    </path>
+                    <path id="vn-ag" d="M 178.1,97.8 191.2,98.4 195.9,96.6 208.4,81.5 221.6,74.4 224.8,71.5 224.8,66.8 217.8,52.8 219.8,43.8 226.5,39.1 229.2,43.8 244.4,47.0 245.2,53.4 249.6,62.5 257.8,73.0 266.3,73.0 267.4,85.3 270.9,89.0 285.0,95.8 291.1,104.2 295.5,108.0 288.8,114.5 283.5,123.8 280.6,132.0 274.7,132.0 266.3,137.5 261.6,132.3 252.2,137.5 248.7,142.5 200.5,117.1 178.1,97.8 Z" fill="url(#hubClusterGrad)" stroke="#0284c7" stroke-width="1.3" class="map-cluster-shape cursor-pointer transition-colors duration-200" data-province="An Giang" tabindex="0" role="button" aria-label="An Giang">
+                      <title>An Giang - Xưởng Trung Tâm Phúc Thịnh</title>
+                    </path>
+                    <path id="vn-kg" d="M 80.5,165.6 76.7,147.8 70.6,132.9 59.8,125.3 58.0,118.3 70.0,119.1 79.9,107.5 90.4,118.5 90.7,135.5 85.5,148.9 83.4,156.5 86.0,160.0 86.0,168.5 80.5,165.6 M 192.9,234.2 196.2,206.2 201.1,190.4 211.6,190.1 214.9,185.4 226.5,177.6 231.2,189.8 230.6,176.7 228.0,170.3 216.3,157.4 211.1,155.4 202.3,156.5 197.9,153.9 189.2,141.3 184.8,138.7 176.0,139.3 168.1,150.1 162.3,148.6 159.6,134.0 152.3,127.0 147.4,118.5 151.5,114.8 141.2,117.4 141.0,111.8 146.8,110.7 155.0,98.4 164.9,96.4 178.1,97.8 200.5,117.1 248.7,142.5 260.1,150.4 273.6,163.8 287.0,176.7 288.2,182.5 285.0,192.7 268.9,207.6 265.4,213.8 269.8,219.3 269.5,226.9 257.8,224.3 256.0,226.9 258.4,236.8 254.6,243.0 256.6,249.4 254.3,252.0 248.7,250.3 218.9,235.1 211.6,234.8 198.5,238.0 192.9,234.2 Z" fill="url(#hubClusterGrad)" stroke="#0284c7" stroke-width="1.3" class="map-cluster-shape cursor-pointer transition-colors duration-200" data-province="An Giang" tabindex="0" role="button" aria-label="Kiên Giang">
+                      <title>Kiên Giang - Xưởng Trung Tâm Phúc Thịnh</title>
+                    </path>
                   </g>
 
-                  <!-- Node: Cần Thơ -->
-                  <g class="map-province-node" data-province="Cần Thơ" transform="translate(265, 175)" tabindex="0"
-                    role="button" aria-label="Xem dự án tại TP. Cần Thơ">
+                  <!-- 3. Regional Watermark Badges -->
+                  <text x="175" y="115" fill="#0284c7" font-size="8" font-weight="800" letter-spacing="1" opacity="0.65" pointer-events="none">VÙNG TÂY NAM BỘ</text>
+                  <text x="405" y="65" fill="#64748b" font-size="7.5" font-weight="700" letter-spacing="0.8" opacity="0.55" text-anchor="middle" pointer-events="none">BẮC SÔNG TIỀN</text>
+                  <text x="415" y="165" fill="#64748b" font-size="7.5" font-weight="700" letter-spacing="0.8" opacity="0.55" text-anchor="middle" pointer-events="none">GIỮA HAI SÔNG</text>
+                  <text x="325" y="215" fill="#64748b" font-size="7.5" font-weight="700" letter-spacing="0.8" opacity="0.55" text-anchor="middle" pointer-events="none">ĐÔ THỊ TRUNG TÂM</text>
+                  <text x="295" y="285" fill="#64748b" font-size="7.5" font-weight="700" letter-spacing="0.8" opacity="0.55" text-anchor="middle" pointer-events="none">BÁN ĐẢO NAM</text>
+
+                  <!-- 4. Tuyến Giao Hàng & Kết Nối Logistics từ Xưởng An Giang (243.4, 91.1) -->
+                  <line x1="243.4" y1="91.1" x2="305.0" y2="78.0" stroke="#0277B6" stroke-width="2.2" class="map-connecting-line" stroke-dasharray="3 3"/>
+                  <line x1="243.4" y1="91.1" x2="296.0" y2="138.0" stroke="#0277B6" stroke-width="2.2" class="map-connecting-line" stroke-dasharray="3 3"/>
+                  <line x1="243.4" y1="91.1" x2="349.0" y2="152.0" stroke="#0277B6" stroke-width="2" class="map-connecting-line" stroke-dasharray="3 3"/>
+                  <line x1="243.4" y1="91.1" x2="210.0" y2="175.0" stroke="#0277B6" stroke-width="2" class="map-connecting-line" stroke-dasharray="3 3"/>
+                  <path d="M 243.4,91.1 Q 140,95 74.0,138.0" stroke="#0284c7" stroke-width="2" class="map-connecting-line" fill="none" stroke-dasharray="4 4"/>
+                  <line x1="243.4" y1="91.1" x2="222.0" y2="310.0" stroke="#0277B6" stroke-width="2" class="map-connecting-line" stroke-dasharray="3 3"/>
+
+                  <!-- 5. Central Hub: XƯỞNG SẢN XUẤT AN GIANG (243.4, 91.1) -->
+                  <g class="map-central-hub cursor-pointer" transform="translate(243.4, 91.1)" tabindex="0" role="button" aria-label="Xưởng sản xuất An Giang">
+                    <circle cx="0" cy="0" r="24" fill="#48CBE4" fill-opacity="0.25" class="animate-pulse-glow hub-pulse" />
+                    <circle cx="0" cy="0" r="15" fill="#03045E" stroke="#48CBE4" stroke-width="2.5" />
+                    <text x="0" y="3.5" fill="#FFFFFF" font-size="8.5" font-weight="bold" text-anchor="middle">PT</text>
+                    <rect x="-38" y="-24" width="76" height="15" rx="4" fill="#03045E" opacity="0.95" />
+                    <text x="0" y="-13.5" fill="#FFFFFF" font-size="7.5" font-weight="bold" text-anchor="middle">XƯỞNG AN GIANG</text>
+                  </g>
+
+                  <!-- 6. Interactive Delivery Province Nodes -->
+                  <!-- Cần Thơ (296.0, 138.0) -->
+                  <g class="map-province-node cursor-pointer" data-province="Cần Thơ" transform="translate(296.0, 138.0)" tabindex="0" role="button" aria-label="Xem dự án tại Cần Thơ">
                     <circle cx="0" cy="0" r="13" fill="#0277B6" stroke="#FFFFFF" stroke-width="2" class="node-bg" />
                     <text x="0" y="3" fill="#FFFFFF" font-size="8" font-weight="bold" text-anchor="middle">CT</text>
-                    <text x="0" y="22" fill="#03045E" font-size="10" font-weight="700" text-anchor="middle"
-                      class="node-label">Cần Thơ</text>
+                    <text x="0" y="20" fill="#03045E" font-size="9.5" font-weight="700" text-anchor="middle" class="node-label">Cần Thơ</text>
                   </g>
 
-                  <!-- Node: Đồng Tháp -->
-                  <g class="map-province-node" data-province="Đồng Tháp" transform="translate(280, 85)" tabindex="0"
-                    role="button" aria-label="Xem dự án tại Đồng Tháp">
-                    <circle cx="0" cy="0" r="13" fill="#0277B6" stroke="#FFFFFF" stroke-width="2" class="node-bg" />
-                    <text x="0" y="3" fill="#FFFFFF" font-size="8" font-weight="bold" text-anchor="middle">ĐT</text>
-                    <text x="0" y="-17" fill="#03045E" font-size="10" font-weight="700" text-anchor="middle"
-                      class="node-label">Đồng Tháp</text>
+                  <!-- Đồng Tháp (305.0, 78.0) -->
+                  <g class="map-province-node cursor-pointer" data-province="Đồng Tháp" transform="translate(305.0, 78.0)" tabindex="0" role="button" aria-label="Xem dự án tại Đồng Tháp">
+                    <circle cx="0" cy="0" r="12" fill="#0277B6" stroke="#FFFFFF" stroke-width="1.8" class="node-bg" />
+                    <text x="0" y="3" fill="#FFFFFF" font-size="7.5" font-weight="bold" text-anchor="middle">ĐT</text>
+                    <text x="16" y="3.5" fill="#03045E" font-size="9.5" font-weight="700" text-anchor="start" class="node-label">Đồng Tháp</text>
                   </g>
 
-                  <!-- Node: Vĩnh Long -->
-                  <g class="map-province-node" data-province="Vĩnh Long" transform="translate(330, 150)" tabindex="0"
-                    role="button" aria-label="Xem dự án tại Vĩnh Long">
-                    <circle cx="0" cy="0" r="13" fill="#0277B6" stroke="#FFFFFF" stroke-width="2" class="node-bg" />
-                    <text x="0" y="3" fill="#FFFFFF" font-size="8" font-weight="bold" text-anchor="middle">VL</text>
-                    <text x="0" y="20" fill="#03045E" font-size="10" font-weight="700" text-anchor="middle"
-                      class="node-label">Vĩnh Long</text>
+                  <!-- Vĩnh Long (349.0, 152.0) -->
+                  <g class="map-province-node cursor-pointer" data-province="Vĩnh Long" transform="translate(349.0, 152.0)" tabindex="0" role="button" aria-label="Xem dự án tại Vĩnh Long">
+                    <circle cx="0" cy="0" r="12" fill="#0277B6" stroke="#FFFFFF" stroke-width="1.8" class="node-bg" />
+                    <text x="0" y="3" fill="#FFFFFF" font-size="7.5" font-weight="bold" text-anchor="middle">VL</text>
+                    <text x="16" y="3.5" fill="#03045E" font-size="9.5" font-weight="700" text-anchor="start" class="node-label">Vĩnh Long</text>
                   </g>
 
-                  <!-- Node: Cà Mau -->
-                  <g class="map-province-node" data-province="Cà Mau" transform="translate(185, 265)" tabindex="0"
-                    role="button" aria-label="Xem dự án tại Cà Mau">
+                  <!-- Rạch Giá (210.0, 175.0) -->
+                  <g class="map-province-node cursor-pointer" data-province="Rạch Giá" transform="translate(210.0, 175.0)" tabindex="0" role="button" aria-label="Xem dự án tại Rạch Giá">
+                    <circle cx="0" cy="0" r="12" fill="#1D54A6" stroke="#FFFFFF" stroke-width="1.8" class="node-bg" />
+                    <text x="0" y="3" fill="#FFFFFF" font-size="7.5" font-weight="bold" text-anchor="middle">RG</text>
+                    <text x="-16" y="3.5" fill="#03045E" font-size="9.5" font-weight="700" text-anchor="end" class="node-label">Rạch Giá</text>
+                  </g>
+
+                  <!-- Phú Quốc (74.0, 138.0) -->
+                  <g class="map-province-node cursor-pointer" data-province="Phú Quốc" transform="translate(74.0, 138.0)" tabindex="0" role="button" aria-label="Xem dự án tại Phú Quốc">
+                    <circle cx="0" cy="0" r="12" fill="#1D54A6" stroke="#FFFFFF" stroke-width="1.8" class="node-bg" />
+                    <text x="0" y="3" fill="#FFFFFF" font-size="7.5" font-weight="bold" text-anchor="middle">PQ</text>
+                    <text x="0" y="-16" fill="#03045E" font-size="9.5" font-weight="700" text-anchor="middle" class="node-label">Phú Quốc</text>
+                  </g>
+
+                  <!-- Cà Mau (222.0, 310.0) -->
+                  <g class="map-province-node cursor-pointer" data-province="Cà Mau" transform="translate(222.0, 310.0)" tabindex="0" role="button" aria-label="Xem dự án tại Cà Mau">
                     <circle cx="0" cy="0" r="13" fill="#0277B6" stroke="#FFFFFF" stroke-width="2" class="node-bg" />
                     <text x="0" y="3" fill="#FFFFFF" font-size="8" font-weight="bold" text-anchor="middle">CM</text>
-                    <text x="0" y="20" fill="#03045E" font-size="10" font-weight="700" text-anchor="middle"
-                      class="node-label">Cà Mau</text>
-                  </g>
-
-                  <!-- Node Sub: Rạch Giá -->
-                  <g class="map-province-node" data-province="Rạch Giá" transform="translate(120, 165)" tabindex="0"
-                    role="button" aria-label="Xem dự án tại Rạch Giá">
-                    <circle cx="0" cy="0" r="11" fill="#1D54A6" stroke="#FFFFFF" stroke-width="1.8" class="node-bg" />
-                    <text x="0" y="3" fill="#FFFFFF" font-size="7" font-weight="bold" text-anchor="middle">RG</text>
-                    <text x="0" y="19" fill="#03045E" font-size="9" font-weight="600" text-anchor="middle"
-                      class="node-label">Rạch Giá</text>
-                  </g>
-
-                  <!-- Node Sub: Phú Quốc -->
-                  <g class="map-province-node" data-province="Phú Quốc" transform="translate(55, 115)" tabindex="0"
-                    role="button" aria-label="Xem dự án tại Phú Quốc">
-                    <circle cx="0" cy="0" r="11" fill="#1D54A6" stroke="#FFFFFF" stroke-width="1.8" class="node-bg" />
-                    <text x="0" y="3" fill="#FFFFFF" font-size="7" font-weight="bold" text-anchor="middle">PQ</text>
-                    <text x="0" y="19" fill="#03045E" font-size="9" font-weight="600" text-anchor="middle"
-                      class="node-label">Phú Quốc</text>
+                    <text x="0" y="20" fill="#03045E" font-size="9.5" font-weight="700" text-anchor="middle" class="node-label">Cà Mau</text>
                   </g>
                 </svg>
               </div>
-
               <!-- Interactive Node Info Panel -->
               <div id="map-info-panel"
                 class="mt-3.5 p-3.5 rounded-xl bg-white border border-ocean/20 transition-all shadow-sm">
@@ -1504,7 +1535,9 @@
             <div class="lg:col-span-7" data-reveal data-reveal-delay="100">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
 
-                <article class="aspect-[4/3] rounded-xl group cursor-pointer relative overflow-hidden shadow-md border border-ocean/15" onclick="window.location.href='du-an/du-an-mau/'">
+                <article
+                  class="aspect-[4/3] rounded-[8px] group cursor-pointer relative overflow-hidden shadow-md border border-ocean/15"
+                  onclick="window.location.href='du-an/du-an-mau/'">
                   <img src="assets/images/du-an-1.webp" alt="Dự án Nhà máy Chế biến Thực phẩm An Giang"
                     class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     loading="lazy" width="1200" height="896">
@@ -1524,7 +1557,9 @@
                   </div>
                 </article>
 
-                <article class="aspect-[4/3] rounded-xl group cursor-pointer relative overflow-hidden shadow-md border border-ocean/15" onclick="window.location.href='du-an/du-an-mau/'">
+                <article
+                  class="aspect-[4/3] rounded-[8px] group cursor-pointer relative overflow-hidden shadow-md border border-ocean/15"
+                  onclick="window.location.href='du-an/du-an-mau/'">
                   <img src="assets/images/du-an-2.webp" alt="Tòa nhà Văn phòng và Trung tâm Thương mại Cần Thơ"
                     class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     loading="lazy" width="1200" height="896">
@@ -1544,7 +1579,9 @@
                   </div>
                 </article>
 
-                <article class="aspect-[4/3] rounded-xl group cursor-pointer relative overflow-hidden shadow-md border border-ocean/15" onclick="window.location.href='du-an/du-an-mau/'">
+                <article
+                  class="aspect-[4/3] rounded-[8px] group cursor-pointer relative overflow-hidden shadow-md border border-ocean/15"
+                  onclick="window.location.href='du-an/du-an-mau/'">
                   <img src="assets/images/du-an-3.webp" alt="Kho lạnh Nông sản Xuất khẩu Đồng Tháp"
                     class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     loading="lazy" width="1200" height="896">
@@ -1564,7 +1601,9 @@
                   </div>
                 </article>
 
-                <article class="aspect-[4/3] rounded-xl group cursor-pointer relative overflow-hidden shadow-md border border-ocean/15" onclick="window.location.href='du-an/du-an-mau/'">
+                <article
+                  class="aspect-[4/3] rounded-[8px] group cursor-pointer relative overflow-hidden shadow-md border border-ocean/15"
+                  onclick="window.location.href='du-an/du-an-mau/'">
                   <img src="assets/images/du-an-4.webp" alt="Khu Nghỉ dưỡng Khách sạn Ven biển Phú Quốc (An Giang)"
                     class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     loading="lazy" width="1200" height="896">
@@ -1737,22 +1776,7 @@
                 </a>
               </div>
 
-              <!-- 3 Certification Badges -->
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div class="p-3 rounded-xl border border-slate-200/80 bg-white shadow-xs text-center">
-                  <!-- TODO: CHỜ KHÁCH XÁC NHẬN - Chứng nhận ISO 9001, Tiêu chuẩn TCVN, Giấy thử nghiệm PCCC EI thực tế -->
-                  <span class="text-xs text-navy block font-bold">Chứng nhận ISO 9001</span>
-                  <span class="text-[11px] text-ocean block mt-0.5 font-medium">Quản lý chất lượng</span>
-                </div>
-                <div class="p-3 rounded-xl border border-slate-200/80 bg-white shadow-xs text-center">
-                  <span class="text-xs text-navy block font-bold">Tiêu chuẩn TCVN</span>
-                  <span class="text-[11px] text-ocean block mt-0.5 font-medium">Quy chuẩn kỹ thuật HVAC</span>
-                </div>
-                <div class="p-3 rounded-xl border border-amber-200/80 bg-amber-50/60 shadow-xs text-center">
-                  <span class="text-xs text-amber-900 block font-bold">Thử nghiệm PCCC</span>
-                  <span class="text-[11px] text-amber-700 block mt-0.5 font-semibold">Chống cháy EI 30 - 120</span>
-                </div>
-              </div>
+              
             </div>
 
             <!-- Right 3D Catalog Mockup (HIỂN THỊ TRỰC TIẾP CUỐN SÁCH 3D NGUYÊN BẢN, KHÔNG BỌC KHUNG VIỀN) -->
@@ -1812,7 +1836,9 @@
                 Tổng hợp chi phí gia công theo m² tôn mạ kẽm từ 0.58mm đến 1.15mm và các yếu tố ảnh hưởng trực tiếp đến
                 giá thành.
               </p>
-              <a href="tin-tuc/bang-gia-ong-gio-tham-khao/" class="text-xs font-bold text-ocean flex items-center gap-1 group-hover:underline">Xem chi tiết <span>→</span></a>
+              <a href="tin-tuc/bang-gia-ong-gio-tham-khao/"
+                class="text-xs font-bold text-ocean flex items-center gap-1 group-hover:underline">Xem chi tiết
+                <span>→</span></a>
             </div>
           </article>
 
@@ -1836,7 +1862,9 @@
                 Quy định bọc tấm thạch cao chống cháy và sơn chịu nhiệt cho hệ thống tạo áp hút khói theo QCVN
                 06:2022/BXD.
               </p>
-              <a href="tin-tuc/quy-trinh-thi-cong-ong-gio/" class="text-xs font-bold text-ocean flex items-center gap-1 group-hover:underline">Xem chi tiết <span>→</span></a>
+              <a href="tin-tuc/quy-trinh-thi-cong-ong-gio/"
+                class="text-xs font-bold text-ocean flex items-center gap-1 group-hover:underline">Xem chi tiết
+                <span>→</span></a>
             </div>
           </article>
 
@@ -1860,7 +1888,9 @@
                 Các bước dán mút xốp PE foam, dán băng keo bạc và xử lý cầu nhiệt tại các vị trí giá treo đỡ đường ống
                 gió.
               </p>
-              <a href="tin-tuc/chon-ong-gio-nha-xuong-kho-lanh/" class="text-xs font-bold text-ocean flex items-center gap-1 group-hover:underline">Xem chi tiết <span>→</span></a>
+              <a href="tin-tuc/chon-ong-gio-nha-xuong-kho-lanh/"
+                class="text-xs font-bold text-ocean flex items-center gap-1 group-hover:underline">Xem chi tiết
+                <span>→</span></a>
             </div>
           </article>
 
@@ -2063,7 +2093,7 @@
 
                   <button type="submit" id="btn-submit-quote"
                     class="btn-secondary-light w-full sm:w-auto text-center font-bold">
-                    <span>Gửi trực tiếp</span>
+                    <span>Sao chép nội dung</span>
                   </button>
                 </div>
               </div>
@@ -2076,12 +2106,9 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
                   </svg>
                 </div>
-                <h3 class="text-xl font-bold text-navy mb-1.5">Tiếp nhận yêu cầu thành công!</h3>
+                <h3 class="text-xl font-bold text-navy mb-1.5">Đã chuẩn bị yêu cầu – chưa gửi đến xưởng</h3>
                 <p class="text-ink/80 text-xs sm:text-sm max-w-md mx-auto mb-5 leading-relaxed">
-                  Cảm ơn <strong id="success-client-name" class="text-navy">Quý khách</strong>! Kỹ thuật viên CTY TNHH
-                  PHÚC THỊNH KG sẽ liên hệ tư vấn và gửi bảng dự toán chi tiết qua số <strong id="success-client-phone"
-                    class="text-navy"></strong> trong thời gian sớm nhất.
-                </p>
+                  Cảm ơn <strong id="success-client-name" class="text-navy">Quý khách</strong>! Website chưa gửi yêu cầu này tự động. Nội dung đã được sao chép (nếu trình duyệt cho phép) – vui lòng dán vào <a href="https://zalo.me/0903995595" target="_blank" rel="noopener" class="font-bold text-ocean underline">Zalo 0903 995 595</a> hoặc gọi <a href="tel:0903995595" class="font-bold text-ocean underline">0903 995 595</a> để xưởng báo giá cho số <strong id="success-client-phone" class="text-navy"></strong>.</p>
                 <button type="button" id="btn-reset-quote" class="btn-secondary-light text-xs py-2 px-4">
                   Gửi thêm yêu cầu khác
                 </button>
@@ -2110,11 +2137,15 @@
 
         <!-- Column 1: Company Profile (4 cols) -->
         <div class="lg:col-span-4">
-          <img src="assets/images/logo-white.png" alt="CTY TNHH PHÚC THỊNH KG" class="h-10 w-auto mb-3 object-contain">
-          <h3 class="text-sm font-bold text-white mb-1.5">CTY TNHH PHÚC THỊNH KG</h3>
+          <a href="./" class="inline-flex items-center gap-2.5 sm:gap-3 mb-4 group" aria-label="CTY TNHH PHÚC THỊNH KG - Trang chủ">
+            <img src="assets/images/logo-icon-white.png" alt="CTY TNHH PHÚC THỊNH KG" class="h-10 sm:h-11 w-auto object-contain shrink-0">
+            <div class="flex flex-col text-left">
+              <span class="font-extrabold text-[15px] sm:text-base tracking-wider uppercase leading-none text-white">PHÚC THỊNH KG</span>
+              <span class="text-[9.5px] sm:text-[10px] font-semibold tracking-widest text-aqua uppercase leading-none mt-1">XƯỞNG ỐNG GIÓ AN GIANG</span>
+            </div>
+          </a>
           <p class="text-xs text-ice/80 leading-relaxed mb-4 font-normal">
-            Xưởng sản xuất ống gió An Giang – Cung cấp &amp; thi công hệ thống ống gió HVAC công trình. Trực tiếp gia
-            công cơ khí, chủ động tiến độ cho các nhà thầu và chủ đầu tư.
+            Cung cấp &amp; thi công hệ thống ống gió HVAC công trình. Trực tiếp gia công cơ khí, chủ động tiến độ cho các nhà thầu và chủ đầu tư.
           </p>
           <div class="flex items-center gap-2.5">
             <a href="https://zalo.me/0903995595" target="_blank" rel="noopener noreferrer"
@@ -2158,8 +2189,8 @@
           <ul class="space-y-1.5 text-xs text-ice/80">
             <li><a href="#san-pham" onclick="window.prefillQuote({ product: 'Ống gió vuông' })"
                 class="hover:text-white transition-colors">Ống gió vuông bích TDC</a></li>
-            <li><a href="#san-pham" onclick="window.prefillQuote({ product: 'Ống gió tròn' })"
-                class="hover:text-white transition-colors">Ống gió tròn xoắn</a></li>
+            <li><a href="#san-pham" onclick="window.prefillQuote({ product: 'Máng cáp, Trunking' })"
+                class="hover:text-white transition-colors">Máng cáp, Trunking</a></li>
             <li><a href="#san-pham" onclick="window.prefillQuote({ product: 'Ống gió tôn' })"
                 class="hover:text-white transition-colors">Ống gió tôn tráng kẽm</a></li>
             <li><a href="#san-pham" onclick="window.prefillQuote({ product: 'Ống gió dán cách nhiệt' })"
@@ -2234,15 +2265,7 @@
       </div>
     </div>
 
-    <!-- Local SEO Service Area Strip -->
-    <div class="border-t border-white/10 pt-4 pb-4">
-      <div class="max-w-container mx-auto px-5 md:px-8 text-center">
-        <p class="text-[11px] text-ice/70 leading-relaxed font-mono">
-          <strong class="text-aqua uppercase">Địa bàn cung ứng &amp; thi công:</strong> Long Xuyên · Châu Đốc · Cần Thơ
-          · Đồng Tháp · Vĩnh Long · Cà Mau · Rạch Giá · Phú Quốc.
-        </p>
-      </div>
-    </div>
+    
 
     <!-- Bottom Copyright -->
     <div class="border-t border-white/5 pt-4 text-center text-xs text-ice/50">
@@ -2263,7 +2286,7 @@
     <!-- 1. Zalo Button (Official Icon + Real Acoustic Soundwave Aura + Equalizer Audio Waveform Online) -->
     <div class="relative hidden md:flex items-center group">
       <div
-        class="floating-tooltip absolute right-14 top-1/2 -translate-y-1/2 bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-2xl rounded-2xl py-2 px-3.5 flex items-center gap-2.5 whitespace-nowrap pointer-events-none opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 z-20">
+        class="floating-tooltip absolute right-14 top-1/2 -translate-y-1/2 bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-2xl rounded-[8px] py-2 px-3.5 flex items-center gap-2.5 whitespace-nowrap pointer-events-none opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 z-20">
         <!-- Live Audio Waveform Bars (Sóng âm thanh thật dao động) -->
         <div class="audio-equalizer shrink-0" aria-label="Tín hiệu âm thanh online">
           <span class="audio-equalizer-bar"></span>
@@ -2281,32 +2304,32 @@
         title="Chat Zalo ngay" aria-label="Chat Zalo ngay">
         <span class="sound-wave-aura sound-wave-aura-zalo" aria-hidden="true"></span>
         <span class="sound-wave-aura sound-wave-aura-zalo sound-wave-aura-delay" aria-hidden="true"></span>
-        <img src="assets/images/zalo-icon.svg" alt="Zalo" class="w-7 h-7 relative z-10 vibrate-call" width="28"
-          height="28">
+        <img src="assets/images/zalo-icon.svg" alt="Zalo"
+          class="w-full h-full rounded-full object-cover relative z-10 vibrate-strong" width="48" height="48">
       </a>
     </div>
 
     <!-- 2. Hotline Button (Acoustic Soundwave Aura + Phone Vibration + Frosted Glass Tooltip) -->
     <div class="relative hidden md:flex items-center group">
       <div
-        class="floating-tooltip absolute right-14 top-1/2 -translate-y-1/2 bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-2xl rounded-2xl py-2 px-3.5 flex items-center gap-2.5 whitespace-nowrap pointer-events-none opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 z-20">
+        class="floating-tooltip absolute right-14 top-1/2 -translate-y-1/2 bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-2xl rounded-[8px] py-2 px-3.5 flex items-center gap-2.5 whitespace-nowrap pointer-events-none opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 z-20">
         <div class="audio-equalizer shrink-0" aria-label="Tín hiệu thoại">
-          <span class="audio-equalizer-bar !bg-ocean"></span>
-          <span class="audio-equalizer-bar !bg-ocean"></span>
-          <span class="audio-equalizer-bar !bg-ocean"></span>
-          <span class="audio-equalizer-bar !bg-ocean"></span>
+          <span class="audio-equalizer-bar !bg-emerald-500"></span>
+          <span class="audio-equalizer-bar !bg-emerald-500"></span>
+          <span class="audio-equalizer-bar !bg-emerald-500"></span>
+          <span class="audio-equalizer-bar !bg-emerald-500"></span>
         </div>
         <div class="flex flex-col text-left">
           <span class="text-xs font-bold text-navy">Hotline Xưởng Phúc Thịnh</span>
-          <span class="text-[10px] text-ocean font-bold leading-tight">0903 995 595 (24/7)</span>
+          <span class="text-[10px] text-emerald-600 font-bold leading-tight">0903 995 595 (24/7)</span>
         </div>
       </div>
       <a href="tel:0903995595"
-        class="w-12 h-12 rounded-full bg-navy text-white shadow-xl hover:bg-ocean hover:scale-105 active:scale-95 transition-all duration-300 flex items-center justify-center relative z-10"
+        class="w-12 h-12 rounded-full bg-[#16a34a] hover:bg-[#15803d] text-white shadow-xl hover:scale-105 active:scale-95 transition-all duration-300 flex items-center justify-center relative z-10"
         title="Gọi Hotline 0903 995 595" aria-label="Gọi Hotline 0903 995 595">
         <span class="sound-wave-aura sound-wave-aura-hotline" aria-hidden="true"></span>
         <span class="sound-wave-aura sound-wave-aura-hotline sound-wave-aura-delay" aria-hidden="true"></span>
-        <svg class="w-5 h-5 text-white relative z-10 vibrate-call" fill="none" stroke="currentColor"
+        <svg class="w-6 h-6 text-white relative z-10 vibrate-strong" fill="none" stroke="currentColor"
           viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
             d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z">
@@ -2331,9 +2354,10 @@
     style="padding-bottom: max(8px, env(safe-area-inset-bottom));" aria-label="Thanh tác vụ di động">
     <div class="grid grid-cols-2 gap-2.5">
       <a href="tel:0903995595"
-        class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy font-bold text-xs active:scale-95 transition-all shadow-sm"
+        class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-[8px] bg-slate-100 hover:bg-slate-200 text-navy font-bold text-xs active:scale-95 transition-all shadow-sm"
         aria-label="Gọi 0903 995 595">
-        <svg class="w-4 h-4 text-ocean shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg class="w-4 h-4 text-[#16a34a] vibrate-strong shrink-0" fill="none" stroke="currentColor"
+          viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
             d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z">
           </path>
@@ -2342,7 +2366,7 @@
       </a>
 
       <a href="https://zalo.me/0903995595" target="_blank" rel="noopener noreferrer"
-        class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-[#0068FF] hover:bg-[#0052cc] text-white font-bold text-xs active:scale-95 transition-all shadow-sm"
+        class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-[8px] bg-[#0068FF] hover:bg-[#0052cc] text-white font-bold text-xs active:scale-95 transition-all shadow-sm"
         aria-label="Nhắn Zalo">
         <svg class="w-4 h-4 text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"

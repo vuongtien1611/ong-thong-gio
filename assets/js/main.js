@@ -24,14 +24,13 @@ const SITE = {
   },
   products: [
     { slug: 'ong-gio-vuong', name: 'Ống gió vuông bích TDC' },
-    { slug: 'ong-gio-tron', name: 'Ống gió tròn xoắn' },
     { slug: 'ong-gio-ton', name: 'Ống gió tôn tráng kẽm' },
     { slug: 'ong-gio-cach-nhiet', name: 'Ống gió dán cách nhiệt' },
     { slug: 'ong-gio-chong-chay', name: 'Ống gió chống cháy EI' },
     { slug: 'ong-gio-mem', name: 'Ống gió mềm nhôm' },
     { slug: 'van-gio', name: 'Van gió cơ điện VCD, FD' },
     { slug: 'mieng-gio', name: 'Miệng gió nhôm khuếch tán' },
-    { slug: 'mang-cap', name: 'Máng cáp & thang cáp' }
+    { slug: 'mang-cap', name: 'Máng cáp, Trunking' }
   ],
   services: [
     { slug: 'ong-gio-dieu-hoa', name: 'Thi công ống gió điều hòa trung tâm' },
@@ -617,7 +616,7 @@ function initAirflowLine() {
   const flowContainer = document.getElementById('airflow-zone');
   const path = document.getElementById('airflow-path');
   const headDot = document.getElementById('airflow-head-dot');
-  const timelineNodes = document.querySelectorAll('.pipeline-station, .service-index-row');
+  const timelineNodes = document.querySelectorAll('.pipeline-station');
 
   if (!flowContainer || !path || !headDot) return;
 
@@ -911,7 +910,7 @@ function initProjectIndex() {
       }
       if (showcaseTitle) {
         showcaseTitle.style.opacity = '0';
-        showcaseTitle.style.transform = 'translateY(6px)';
+        showcaseTitle.style.transform = 'translateY(12px)';
         setTimeout(() => {
           showcaseTitle.textContent = data.heading;
           showcaseTitle.style.opacity = '1';
@@ -920,7 +919,7 @@ function initProjectIndex() {
       }
       if (showcaseDesc) {
         showcaseDesc.style.opacity = '0';
-        showcaseDesc.style.transform = 'translateY(6px)';
+        showcaseDesc.style.transform = 'translateY(12px)';
         setTimeout(() => {
           showcaseDesc.textContent = data.desc;
           showcaseDesc.style.opacity = '1';
@@ -930,16 +929,97 @@ function initProjectIndex() {
     }
   };
 
-  // Bind row events
+  // ------------------------------------------------------------------
+  // SCROLL-PIN: ghim section "Giải pháp thi công" trên desktop, cuộn để chuyển 01 → 05
+  // (CSS position: sticky + progress theo scroll, không preventDefault, không khóa body)
+  // ------------------------------------------------------------------
+  const pinWrap = document.getElementById('thi-cong-pin');
+  const pinSec = document.getElementById('thi-cong');
+  const pin = { active: false, step: 420, top: 88 };
+  let lockUntil = 0;
+  let lockTimer = 0;
+  const desktopMQ = window.matchMedia('(min-width: 1024px)');
+  const headerBottom = () => {
+    const h = document.getElementById('main-header');
+    return h ? Math.round(h.getBoundingClientRect().bottom) : 0;
+  };
+
+  // Tải trước toàn bộ ảnh để không bị khoảng trống khi chuyển
+  visualLayers.forEach((layer) => {
+    const img = layer.querySelector('img');
+    if (img) { img.loading = 'eager'; if (img.decode) img.decode().catch(() => {}); }
+  });
+
+  const measurePin = () => {
+    if (!pinWrap || !pinSec) return;
+    pin.active = false;
+    pinSec.classList.remove('is-pinned');
+    pinSec.style.top = '';
+    pinSec.style.minHeight = '';
+    pinWrap.style.height = '';
+    if (showcasePanel) { showcasePanel.style.height = ''; showcasePanel.style.minHeight = ''; }
+    if (!desktopMQ.matches) return;
+
+    pinSec.classList.add('is-pinned');
+    const avail = window.innerHeight - Math.max(headerBottom(), 80);
+    const natural = pinSec.offsetHeight;
+    if (natural > avail && showcasePanel) {
+      const panelH = showcasePanel.offsetHeight - (natural - avail);
+      if (panelH < 360) { pinSec.classList.remove('is-pinned'); return; }
+      showcasePanel.style.minHeight = '0px';
+      showcasePanel.style.height = panelH + 'px';
+    }
+    if (pinSec.offsetHeight > avail + 1) { pinSec.classList.remove('is-pinned'); showcasePanel.style.height = ''; showcasePanel.style.minHeight = ''; return; }
+    pinSec.style.minHeight = avail + 'px';
+    pin.step = Math.max(340, Math.min(500, Math.round(window.innerHeight * 0.45)));
+    pinWrap.style.height = (pinSec.offsetHeight + count * pin.step) + 'px';
+    pin.active = true;
+    updatePin(true);
+  };
+
+  const updatePin = (force) => {
+    if (!pin.active) return;
+    const top = headerBottom();
+    if (top !== pin.top || force) { pin.top = top; pinSec.style.top = top + 'px'; }
+    if (performance.now() < lockUntil) return; // đang cuộn tới giải pháp được bấm
+    const y = pin.top - pinWrap.getBoundingClientRect().top;
+    const idx = Math.max(0, Math.min(count - 1, Math.floor(y / pin.step)));
+    if (idx !== currentIndex) setActiveService(idx);
+  };
+
+  const goToService = (idx) => {
+    if (!pin.active) { setActiveService(idx); return; }
+    const targetY = window.scrollY + pinWrap.getBoundingClientRect().top - pin.top + idx * pin.step + pin.step / 2;
+    lockUntil = performance.now() + (prefersReduced ? 120 : 900);
+    setActiveService(idx);
+    window.scrollTo({ top: Math.round(targetY), behavior: prefersReduced ? 'auto' : 'smooth' });
+    clearTimeout(lockTimer);
+    lockTimer = setTimeout(() => updatePin(), (prefersReduced ? 150 : 950));
+  };
+
+  let pinRaf = 0;
+  window.addEventListener('scroll', () => {
+    if (!pin.active || pinRaf) return;
+    pinRaf = requestAnimationFrame(() => { pinRaf = 0; updatePin(); });
+  }, { passive: true });
+  let pinResizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(pinResizeTimer);
+    pinResizeTimer = setTimeout(measurePin, 120);
+  });
+  window.addEventListener('load', measurePin);
+  setTimeout(measurePin, 200);
+
+  // Bind row events (hover/focus chỉ đổi giải pháp khi KHÔNG ghim, tránh giằng co với cuộn)
   rows.forEach((row, idx) => {
-    row.addEventListener('pointerenter', () => {
-      setActiveService(idx);
+    row.addEventListener('pointerenter', (e) => {
+      if (!pin.active && e.pointerType === 'mouse') setActiveService(idx);
     });
     row.addEventListener('click', () => {
-      setActiveService(idx);
+      goToService(idx);
     });
     row.addEventListener('focus', () => {
-      setActiveService(idx);
+      if (!pin.active) setActiveService(idx);
     });
   });
 
@@ -979,36 +1059,20 @@ function initProjectIndex() {
     });
   }
 
-  // Auto-cycle every 4.5 seconds with pause on hover
-  let autoCycleTimer = null;
-  let isPaused = false;
-
-  const startAutoCycle = () => {
-    if (prefersReduced) return;
-    if (autoCycleTimer) clearInterval(autoCycleTimer);
-    autoCycleTimer = setInterval(() => {
-      if (!isPaused) {
-        const next = (currentIndex + 1) % count;
-        setActiveService(next);
-      }
-    }, 4500);
-  };
-
-  indexContainer.addEventListener('pointerenter', () => { isPaused = true; });
-  indexContainer.addEventListener('pointerleave', () => { isPaused = false; });
+  // Đã tắt tự động chuyển giải pháp theo thời gian (chuyển bằng cuộn trang hoặc nhấn chọn)
 
   // Keyboard Navigation: Up/Down arrow keys
   indexContainer.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowDown') {
       e.preventDefault();
       const next = (currentIndex + 1) % count;
-      setActiveService(next);
-      rows[next]?.focus();
+      goToService(next);
+      rows[next]?.focus({ preventScroll: true });
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
       const prev = (currentIndex - 1 + count) % count;
-      setActiveService(prev);
-      rows[prev]?.focus();
+      goToService(prev);
+      rows[prev]?.focus({ preventScroll: true });
     }
   });
 
@@ -1026,7 +1090,6 @@ function initProjectIndex() {
   setTimeout(() => {
     const firstRow = rows[0];
     if (firstRow) updateGlidingPill(firstRow);
-    startAutoCycle();
   }, 150);
 }
 
@@ -1144,45 +1207,45 @@ function initRegionMap() {
 
   const provinceData = {
     'An Giang': {
-      title: 'Tỉnh An Giang (Xưởng Sản Xuất Trung Tâm)',
-      status: 'Xưởng sản xuất chính tại An Giang',
-      note: 'Giao hàng hỏa tốc trong ngày, trực tiếp khảo sát và thi công mọi công trình tại Long Xuyên, Châu Đốc, Tri Tôn, Thoại Sơn...',
+      title: 'Vùng Tây Nam Bộ (Xưởng Sản Xuất Trung Tâm An Giang)',
+      status: 'Xưởng sản xuất trung tâm Phúc Thịnh KG',
+      note: 'Trung tâm gia công cơ khí & phân phối ống gió trực tiếp cho toàn vùng: An Giang, Kiên Giang, Rạch Giá, Hà Tiên và Phú Quốc.',
       prefill: 'An Giang'
     },
     'Rạch Giá': {
-      title: 'TP. Rạch Giá (Khu vực Rạch Giá / Phú Quốc - An Giang)',
-      status: 'Dự án tại đây: [Đang cập nhật]',
-      note: 'Tuyến vận chuyển trực tiếp kết nối An Giang – Rạch Giá. Cung cấp nhanh ống gió cho nhà hàng, khách sạn, nhà xưởng ven biển.',
-      prefill: 'An Giang' // thuộc thị trường An Giang mở rộng
+      title: 'TP. Rạch Giá – Kiên Lương (Vùng Tây Nam Bộ)',
+      status: 'Hạ tầng kết nối trực tiếp từ xưởng An Giang',
+      note: 'Tuyến vận chuyển Quốc lộ 80 & cao tốc thông suốt. Cung cấp nhanh ống gió cho nhà hàng, khách sạn, nhà xưởng ven biển và KCN.',
+      prefill: 'An Giang'
     },
     'Phú Quốc': {
-      title: 'Đảo Phú Quốc (Khu vực Rạch Giá / Phú Quốc - An Giang)',
-      status: 'Dự án tại đây: [Đang cập nhật]',
-      note: 'Đóng gói kiện hàng chống va đập tiêu chuẩn vận chuyển tàu biển. Đáp ứng vật tư inox/tôn mạ kẽm cho resort & khách sạn.',
+      title: 'Đảo Phú Quốc (Vùng Tây Nam Bộ)',
+      status: 'Vận chuyển hỏa tốc bằng tàu cao tốc & phà biển',
+      note: 'Đóng gói kiện hàng chuyên dụng chống va đập bốc dỡ tàu biển. Cung ứng ống gió Inox 304, tôn mạ kẽm cho resort & khách sạn ven biển.',
       prefill: 'An Giang'
     },
     'Cần Thơ': {
-      title: 'TP. Cần Thơ (Trung tâm Miền Tây)',
-      status: 'Dự án tại đây: [Đang cập nhật]',
-      note: 'Tuyến Quốc lộ 91 thông suốt, giao hàng trong 2–3 giờ. Đội thợ cơ động sẵn sàng có mặt tại công trình.',
+      title: 'Cụm Đô Thị Trung Tâm (Cần Thơ – Hậu Giang – Sóc Trăng)',
+      status: 'Đầu mối Logistics công nghiệp trung tâm Miền Tây',
+      note: 'Tuyến Quốc lộ 91 thông suốt, giao hàng trong 2–3 giờ. Đội ngũ kỹ sư cơ động sẵn sàng khảo sát thực tế tại mọi công trình.',
       prefill: 'Cần Thơ'
     },
     'Đồng Tháp': {
-      title: 'Tỉnh Đồng Tháp (Sa Đéc, Cao Lãnh)',
-      status: 'Dự án tại đây: [Đang cập nhật]',
-      note: 'Kết nối qua phà/cầu Vàm Cống & Cao Lãnh thuận tiện. Phù hợp các nhà máy chế biến nông thủy sản, kho lạnh.',
+      title: 'Cụm Cửa Ngõ Bắc Sông Tiền (Đồng Tháp – Tiền Giang – Long An)',
+      status: 'Kết nối liên hoàn qua cầu Cao Lãnh & Vàm Cống',
+      note: 'Vận chuyển nhanh chóng đến Sa Đéc, Cao Lãnh, Mỹ Tho, Tân An. Phù hợp cho nhà máy chế biến nông thủy sản, thực phẩm & kho lạnh.',
       prefill: 'Đồng Tháp'
     },
     'Vĩnh Long': {
-      title: 'Tỉnh Vĩnh Long',
-      status: 'Dự án tại đây: [Đang cập nhật]',
-      note: 'Cung cấp ống gió công nghiệp cho các khu công nghiệp Hòa Phú, Bình Minh và các công trình dân dụng cao tầng.',
+      title: 'Cụm Vùng Giữa Hai Sông (Vĩnh Long – Bến Tre – Trà Vinh)',
+      status: 'Cung cấp ống gió công nghiệp & dân dụng',
+      note: 'Phục vụ các khu công nghiệp Hòa Phú, Bình Minh, KCN Cổ Chiên và các dự án bệnh viện, trung tâm thương mại cao tầng.',
       prefill: 'Vĩnh Long'
     },
     'Cà Mau': {
-      title: 'Tỉnh Cà Mau',
-      status: 'Dự án tại đây: [Đang cập nhật]',
-      note: 'Hỗ trợ xe tải chở hàng khối lượng lớn tận công trình. Chuyên dụng ống gió bảo ôn chống đọng sương kho lạnh thủy hải sản.',
+      title: 'Cụm Bán Đảo Cực Nam (Cà Mau – Bạc Liêu)',
+      status: 'Tuyến xe tải lớn chở hàng tận chân công trình',
+      note: 'Chuyên dụng ống gió bảo ôn chống đọng sương, kháng ẩm mặn chuyên biệt cho nhà máy thủy hải sản, kho lạnh & cụm năng lượng tái tạo.',
       prefill: 'Cà Mau'
     }
   };
@@ -1199,6 +1262,15 @@ function initRegionMap() {
       } else {
         n.classList.remove('is-active');
         n.setAttribute('aria-pressed', 'false');
+      }
+    });
+
+    // Highlight cluster shape
+    document.querySelectorAll('.map-cluster-shape').forEach(c => {
+      if (c.getAttribute('data-province') === provName) {
+        c.classList.add('is-active-cluster');
+      } else {
+        c.classList.remove('is-active-cluster');
       }
     });
 
@@ -1223,6 +1295,20 @@ function initRegionMap() {
     node.addEventListener('click', () => selectProvince(prov));
     node.addEventListener('mouseenter', () => selectProvince(prov));
     node.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        selectProvince(prov);
+      }
+    });
+  });
+
+  // Support interactive click/hover on cluster polygons
+  document.querySelectorAll('.map-cluster-shape').forEach(shape => {
+    const prov = shape.getAttribute('data-province');
+    if (!prov) return;
+    shape.addEventListener('click', () => selectProvince(prov));
+    shape.addEventListener('mouseenter', () => selectProvince(prov));
+    shape.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         selectProvince(prov);
@@ -1614,7 +1700,12 @@ ${data.fileName ? '• File bản vẽ đính kèm: ' + data.fileName : ''}
         successState.style.display = 'block';
       }
 
-      showToast('Yêu cầu báo giá đã gửi thành công!');
+      const text = `YÊU CẦU BÁO GIÁ - PHÚC THỊNH KG\n• Sản phẩm: ${data.products}\n• Tỉnh/Công trình: ${data.province}\n• Khối lượng: ${data.volume || 'Theo bản vẽ'}\n• Ghi chú: ${data.notes || 'Không'}\n${data.fileName ? '• File bản vẽ: ' + data.fileName + ' (gửi kèm qua Zalo)\n' : ''}• Người liên hệ: ${data.name} - ${data.phone}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Đã sao chép nội dung. Hãy dán vào Zalo hoặc gọi xưởng để gửi yêu cầu.')).catch(() => showToast('Chưa gửi được tự động. Vui lòng gửi qua Zalo hoặc gọi xưởng.'));
+      } else {
+        showToast('Chưa gửi được tự động. Vui lòng gửi qua Zalo hoặc gọi xưởng.');
+      }
     });
   }
 

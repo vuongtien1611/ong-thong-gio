@@ -106,7 +106,7 @@
   justify-content: center;
   width: 40px;
   height: 40px;
-  border-radius: 9999px;
+  border-radius: 8px;
   border: 1px solid #e2e8f0;
   background-color: #ffffff;
   color: #03045E;
@@ -391,7 +391,7 @@
   justify-content: center;
   width: 40px;
   height: 40px;
-  border-radius: 9999px;
+  border-radius: 8px;
   border: 1px solid #e2e8f0;
   background-color: #ffffff;
   color: rgb(15 23 42 / 0.7);
@@ -411,3 +411,10 @@
   outline-offset: 2px;
 }
 /* == END == */
+
+/* ---- Vùng chạm tối thiểu 44px (menu di động, gợi ý tìm kiếm, nút đóng) ---- */
+.mobile-nav-link,
+.mobile-accordion-toggle,
+.mobile-accordion-content a { min-height: 44px; display: flex; align-items: center; }
+.search-tag-btn { min-height: 40px; }
+#search-modal-close { width: 44px !important; height: 44px !important; }

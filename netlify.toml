@@ -7,7 +7,36 @@
     Cache-Control = "public, max-age=31536000, immutable"
 
 [[redirects]]
+  from = "/nang-luc"
+  to = "/nang-luc-san-xuat/"
+  status = 301
+
+[[redirects]]
+  from = "/nang-luc/*"
+  to = "/nang-luc-san-xuat/"
+  status = 301
+
+[[redirects]]
+  from = "/dich-vu"
+  to = "/thi-cong/"
+  status = 301
+
+[[redirects]]
+  from = "/dich-vu/*"
+  to = "/thi-cong/"
+  status = 301
+
+[[redirects]]
+  from = "/san-pham/ong-gio-tron"
+  to = "/san-pham/mang-cap/"
+  status = 301
+
+[[redirects]]
+  from = "/san-pham/ong-gio-tron/*"
+  to = "/san-pham/mang-cap/"
+  status = 301
+
+[[redirects]]
   from = "/*"
   to = "/404.html"
   status = 404
-

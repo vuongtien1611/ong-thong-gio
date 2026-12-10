@@ -52,7 +52,7 @@
     "path": "san-pham/index.html",
     "section": "san-pham",
     "title": "Danh Mục Ống Gió & Phụ Kiện HVAC | Phúc Thịnh KG An Giang",
-    "description": "Sản xuất, gia công ống gió vuông bích TDC, ống tròn xoắn, tôn tráng kẽm, dán cách nhiệt, chống cháy EI và phụ kiện van, miệng gió, máng cáp tại An Giang.",
+    "description": "Sản xuất, gia công ống gió vuông bích TDC, tôn tráng kẽm, dán cách nhiệt, chống cháy EI, ống gió mềm và phụ kiện van, miệng gió, máng cáp, trunking tại An Giang.",
     "h1": "Danh mục ống gió & phụ kiện gia công theo yêu cầu",
     "eyebrow": "SẢN PHẨM GIA CÔNG",
     "lead": "Đáp ứng đa dạng quy cách tôn mạ kẽm, inox, bảo ôn cách nhiệt và chống cháy theo tiêu chuẩn hiện hành cho nhà xưởng, tòa nhà và kho bảo quản.",
@@ -92,35 +92,6 @@
       ],
       [
         "Ống gió vuông bích TDC",
-        null
-      ]
-    ],
-    "schema": [
-      "Product",
-      "BreadcrumbList"
-    ],
-    "status": "done"
-  },
-  {
-    "id": "sp-ong-gio-tron",
-    "path": "san-pham/ong-gio-tron/index.html",
-    "section": "san-pham",
-    "title": "Ống Gió Tròn Xoắn | Xưởng Sản Xuất Phúc Thịnh KG An Giang",
-    "description": "Ống gió tròn xoắn mạ kẽm tổn thất áp suất thấp, giảm ồn khí động học, tính thẩm mỹ cao cho không gian lộ trần nhà xưởng, trung tâm thương mại và nhà hàng.",
-    "h1": "Ống gió tròn xoắn",
-    "eyebrow": "SẢN PHẨM ỐNG GIÓ",
-    "lead": "Lưu lượng khí ổn định, gân xoắn tăng cứng cơ học vượt trội, mối ghép mí kín khít hạn chế tối đa rò rỉ khí lạnh trong vận hành.",
-    "breadcrumb": [
-      [
-        "Trang chủ",
-        ""
-      ],
-      [
-        "Sản phẩm",
-        "san-pham/"
-      ],
-      [
-        "Ống gió tròn xoắn",
         null
       ]
     ],
@@ -308,11 +279,11 @@
     "id": "sp-mang-cap",
     "path": "san-pham/mang-cap/index.html",
     "section": "san-pham",
-    "title": "Gia Công Máng Cáp & Thang Cáp Cơ Điện | Phúc Thịnh KG",
-    "description": "Sản xuất máng cáp, thang cáp điện đột dập CNC tôn sơn tĩnh điện hoặc mạ kẽm nhúng nóng theo bản vẽ kỹ thuật cơ điện công trình nhà máy và tòa nhà.",
-    "h1": "Máng cáp & thang cáp cơ điện",
+    "title": "Máng Cáp, Trunking | Xưởng Sản Xuất Phúc Thịnh KG An Giang",
+    "description": "Máng cáp, Trunking Phúc Thịnh KG – giải pháp bảo vệ và bố trí hệ thống dây dẫn, cáp điện khoa học, thuận tiện cho thi công và bảo trì.",
+    "h1": "Máng cáp, Trunking",
     "eyebrow": "PHỤ KIỆN CƠ KHÍ",
-    "lead": "Nhận sản xuất máng cáp tôn sơn tĩnh điện/mạ kẽm và các chi tiết cơ khí đột dập CNC theo bản vẽ kỹ thuật, chịu tải trọng lớn, kết nối phụ kiện đồng bộ.",
+    "lead": "Giải pháp bảo vệ và bố trí hệ thống dây dẫn, cáp điện khoa học, thuận tiện cho thi công và bảo trì.",
     "breadcrumb": [
       [
         "Trang chủ",
@@ -323,7 +294,7 @@
         "san-pham/"
       ],
       [
-        "Máng cáp & thang cáp",
+        "Máng cáp, Trunking",
         null
       ]
     ],
