@@ -598,21 +598,21 @@ function buildDetailPage(prod) {
   // Related Rail Cards (strictly 4 cards)
   const relatedItems = prod.related.map(slug => productMap.get(slug)).filter(Boolean);
   const relatedCardsHtml = relatedItems.map(item => `
-    <article class="rail-item bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col hover:border-slate-300 transition-colors">
-      <a href="../../san-pham/${item.slug}/" class="block aspect-square bg-white p-4 border-b border-slate-100 overflow-hidden" aria-label="Xem chi tiết ${item.ten}">
-        <img src="../../${item.anhChinh}" alt="${item.ten} - Xưởng Phúc Thịnh KG" width="280" height="280" loading="lazy" class="w-full h-full object-contain mx-auto">
-      </a>
+    <article class="rail-item product-card-interactive bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col">
+      <div class="block aspect-square bg-white p-4 border-b border-slate-100 overflow-hidden">
+        <img src="../../${item.anhChinh}" alt="${item.ten} - Xưởng Phúc Thịnh KG" width="280" height="280" loading="lazy" class="product-card-image w-full h-full object-contain mx-auto">
+      </div>
       <div class="p-4 flex flex-col flex-1 min-w-0">
         <p class="text-xs text-ink/55 font-medium mb-1 truncate">${item.nhom}</p>
         <h3 class="text-[15px] md:text-[17px] font-bold text-navy line-clamp-2 mb-3 leading-snug">
-          <a href="../../san-pham/${item.slug}/" class="hover:text-ocean transition-colors">${item.ten}</a>
+          <a href="../../san-pham/${item.slug}/" class="product-card-link">${item.ten}</a>
         </h3>
         <div class="mt-auto pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-          <a href="../../san-pham/${item.slug}/" class="text-sm font-semibold text-ocean hover:underline whitespace-nowrap inline-flex items-center gap-1">
+          <a href="../../san-pham/${item.slug}/" class="product-card-action text-sm font-semibold text-ocean hover:underline whitespace-nowrap inline-flex items-center gap-1">
             <span>Xem chi tiết</span>
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
           </a>
-          <a href="../../lien-he/?sp=${item.slug}#bao-gia" data-quote-product="${item.slug}" class="w-9 h-9 rounded-xl border border-slate-200 hover:border-ocean hover:bg-ocean/10 text-ink/70 hover:text-ocean flex items-center justify-center transition-colors shrink-0" aria-label="Báo giá ${item.ten}" title="Báo giá ${item.ten}">
+          <a href="../../lien-he/?sp=${item.slug}#bao-gia" data-quote-product="${item.slug}" class="product-card-action w-9 h-9 rounded-xl border border-slate-200 hover:border-ocean hover:bg-ocean/10 text-ink/70 hover:text-ocean flex items-center justify-center transition-colors shrink-0" aria-label="Báo giá ${item.ten}" title="Báo giá ${item.ten}">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
           </a>
         </div>

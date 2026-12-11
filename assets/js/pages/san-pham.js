@@ -135,26 +135,26 @@
     const detailUrl = `../san-pham/${item.slug}/`;
     const quoteUrl = `../lien-he/?sp=${encodeURIComponent(item.slug)}#bao-gia`;
     return `
-      <article class="product-card-modern p-4 sm:p-5 group rounded-[8px] border border-slate-200/90 bg-white shadow-xs hover:shadow-lg transition-all flex flex-col min-w-0" data-slug="${item.slug}">
-        <a href="${detailUrl}" class="h-48 sm:h-52 w-full block p-0 rounded-[8px] bg-slate-50 border border-slate-100/90 overflow-hidden mb-3 relative" aria-label="Xem chi tiết ${item.ten}">
-          <img src="${item.anh}" alt="${item.alt || `${item.ten} - Xưởng Phúc Thịnh KG An Giang`}" width="400" height="260" loading="lazy" class="w-full h-full ${item.imgFit || 'object-cover object-center'} transition-transform duration-500 group-hover:scale-105">
-        </a>
+      <article class="product-card-modern product-card-interactive p-4 sm:p-5 group rounded-[8px] border border-slate-200/90 bg-white shadow-xs flex flex-col min-w-0" data-slug="${item.slug}">
+        <div class="h-48 sm:h-52 w-full block p-0 rounded-[8px] bg-slate-50 border border-slate-100/90 overflow-hidden mb-3 relative">
+          <img src="${item.anh}" alt="${item.alt || `${item.ten} - Xưởng Phúc Thịnh KG An Giang`}" width="400" height="260" loading="lazy" class="product-card-image w-full h-full ${item.imgFit || 'object-cover object-center'}">
+        </div>
         <div class="flex flex-col flex-1 min-w-0">
           <p class="text-[11px] font-bold text-ocean uppercase tracking-wider mb-1 truncate">${item.nhom}</p>
-          <h3 class="text-base font-bold text-navy line-clamp-2 min-h-[44px] mb-1.5 leading-snug group-hover:text-ocean transition-colors">
-            <a href="${detailUrl}" class="hover:underline">${item.ten}</a>
+          <h3 class="text-base font-bold text-navy line-clamp-2 min-h-[44px] mb-1.5 leading-snug">
+            <a href="${detailUrl}" class="product-card-link">${item.ten}</a>
           </h3>
           <p class="text-xs text-ink/70 line-clamp-2 min-h-[36px] mb-3 leading-relaxed">
             ${item.moTaNgan || ''}
           </p>
           <div class="mt-auto pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2">
-            <a href="${detailUrl}" class="text-xs font-bold text-ocean hover:underline inline-flex items-center gap-1">
+            <a href="${detailUrl}" class="product-card-action text-xs font-bold text-ocean hover:underline inline-flex items-center gap-1">
               <span>Xem chi tiết</span>
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
               </svg>
             </a>
-            <a href="${quoteUrl}" class="btn-primary text-xs !h-8 !min-h-[32px] !py-0 !px-3 !rounded-[8px] shadow-xs" title="Nhận báo giá ${item.ten}">
+            <a href="${quoteUrl}" class="product-card-action btn-primary text-xs !h-8 !min-h-[32px] !py-0 !px-3 !rounded-[8px] shadow-xs" title="Nhận báo giá ${item.ten}">
               <span>Báo giá</span>
             </a>
           </div>

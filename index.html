@@ -108,10 +108,10 @@
     <a href="./" id="header-logo-link"
       class="flex-1 xl:flex-initial flex justify-center xl:justify-start items-center gap-2.5 sm:gap-3 focus-visible:ring-2 focus-visible:ring-aqua rounded-lg py-1 group"
       aria-label="CTY TNHH PHÚC THỊNH KG - Trang chủ">
-      <img id="header-logo-white" src="assets/images/logo-icon-white.png"
+      <img id="header-logo-white" src="assets/images/logo-icon-white.png" width="476" height="483"
         alt="CTY TNHH PHÚC THỊNH KG - Xưởng sản xuất ống gió An Giang"
         class="header-logo-white h-10 sm:h-11 md:h-12 w-auto object-contain transition-all duration-300 shrink-0">
-      <img id="header-logo-dark" src="assets/images/logo-icon.png"
+      <img id="header-logo-dark" src="assets/images/logo-icon.png" width="476" height="483"
         alt="CTY TNHH PHÚC THỊNH KG - Xưởng sản xuất ống gió An Giang"
         class="header-logo-dark h-10 sm:h-11 md:h-12 w-auto object-contain transition-all duration-300 hidden shrink-0">
       <div class="flex flex-col text-left">
@@ -375,8 +375,8 @@
   class="fixed inset-y-0 left-0 z-50 w-[320px] max-w-[85vw] bg-white border-r border-slate-200 transition-transform duration-300 -translate-x-full shadow-2xl flex flex-col justify-between p-5 sm:p-6 xl:hidden"
   aria-label="Menu di động" aria-hidden="true">
   <div class="flex items-center justify-between border-b border-slate-100 pb-4">
-    <a href="./" aria-label="Trang chủ Phúc Thịnh KG" class="flex items-center gap-2.5">
-      <img src="assets/images/logo-icon.png" alt="CTY TNHH PHÚC THỊNH KG" class="h-9 w-auto">
+    <a href="./" aria-label="Trang chủ Phúc Thịnh KG" class="flex items-center gap-2.5 min-h-[44px]">
+      <img src="assets/images/logo-icon.png" width="476" height="483" alt="CTY TNHH PHÚC THỊNH KG" class="h-9 w-auto">
       <div class="flex flex-col text-left">
         <span class="font-extrabold text-[15px] tracking-wider uppercase text-navy leading-none">PHÚC THỊNH KG</span>
         <span class="text-[9.5px] font-semibold tracking-widest text-slate-500 uppercase leading-none mt-1">XƯỞNG ỐNG GIÓ AN GIANG</span>
@@ -578,24 +578,24 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" id="products-grid">
 
           <!-- Card 1: Ống gió vuông -->
-          <article class="product-card-modern p-4 sm:p-5 group" data-category="ong-gio" data-reveal>
+          <article class="product-card-modern product-card-interactive p-4 sm:p-5 group" data-category="ong-gio" data-reveal>
             <div
               class="h-48 sm:h-52 w-full flex items-center justify-center p-0 rounded-[8px] bg-slate-50 border border-slate-100/90 overflow-hidden mb-3">
               <img src="assets/images/thuc-te/ong-gio-vuong-bich-tdc.webp" alt="Ống gió vuông bích TDC Phúc Thịnh KG"
-                class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                class="product-card-image w-full h-full object-cover object-center"
                 loading="lazy" width="400" height="260">
             </div>
-            <h3 class="text-base font-bold text-navy mb-1 group-hover:text-ocean transition-colors"><a
-                href="san-pham/ong-gio-vuong/" class="hover:underline">Ống gió vuông bích TDC</a></h3>
+            <h3 class="text-base font-bold text-navy mb-1"><a
+                href="san-pham/ong-gio-vuong/" class="product-card-link">Ống gió vuông bích TDC</a></h3>
             <p class="text-xs text-ink/70 mb-3 line-clamp-2">Gia công tôn mạ kẽm Z8 - Z18 theo kích thước bản vẽ thiết
               kế công trình.</p>
             <div class="mt-auto pt-2.5 border-t border-slate-100 flex items-center justify-between">
               <button onclick="window.prefillQuote({ product: 'Ống gió vuông' })"
-                class="text-xs font-bold text-ocean hover:underline flex items-center gap-1">
+                class="product-card-action text-xs font-bold text-ocean hover:underline flex items-center gap-1">
                 Báo giá chi tiết <span>→</span>
               </button>
               <button onclick="window.prefillQuote({ product: 'Ống gió vuông' })"
-                class="w-8 h-8 rounded-full bg-ocean/10 hover:bg-ocean hover:text-white text-ocean flex items-center justify-center transition-colors"
+                class="product-card-action w-8 h-8 rounded-full bg-ocean/10 hover:bg-ocean hover:text-white text-ocean flex items-center justify-center transition-colors"
                 title="Chọn ống gió vuông">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
@@ -605,24 +605,24 @@
           </article>
 
           <!-- Card 2: Máng cáp, Trunking -->
-          <article class="product-card-modern p-4 sm:p-5 group" data-category="phu-kien" data-reveal
+          <article class="product-card-modern product-card-interactive p-4 sm:p-5 group" data-category="phu-kien" data-reveal
             data-reveal-delay="50">
             <div
               class="h-48 sm:h-52 w-full flex items-center justify-center p-0 rounded-[8px] bg-slate-50 border border-slate-100/90 overflow-hidden mb-3">
               <img src="assets/images/san-pham/mang-cap.webp" alt="Máng cáp Trunking Phúc Thịnh KG"
-                class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                class="product-card-image w-full h-full object-cover object-center"
                 loading="lazy" width="400" height="260">
             </div>
-            <h3 class="text-base font-bold text-navy mb-1 group-hover:text-ocean transition-colors"><a
-                href="san-pham/mang-cap/" class="hover:underline">Máng cáp, Trunking</a></h3>
+            <h3 class="text-base font-bold text-navy mb-1"><a
+                href="san-pham/mang-cap/" class="product-card-link">Máng cáp, Trunking</a></h3>
             <p class="text-xs text-ink/70 mb-3 line-clamp-2">Giải pháp bảo vệ và bố trí hệ thống dây dẫn, cáp điện khoa học, thuận tiện cho thi công và bảo trì.</p>
             <div class="mt-auto pt-2.5 border-t border-slate-100 flex items-center justify-between">
               <button onclick="window.prefillQuote({ product: 'Máng cáp, Trunking' })"
-                class="text-xs font-bold text-ocean hover:underline flex items-center gap-1">
+                class="product-card-action text-xs font-bold text-ocean hover:underline flex items-center gap-1">
                 Báo giá chi tiết <span>→</span>
               </button>
               <button onclick="window.prefillQuote({ product: 'Máng cáp, Trunking' })"
-                class="w-8 h-8 rounded-full bg-ocean/10 hover:bg-ocean hover:text-white text-ocean flex items-center justify-center transition-colors"
+                class="product-card-action w-8 h-8 rounded-full bg-ocean/10 hover:bg-ocean hover:text-white text-ocean flex items-center justify-center transition-colors"
                 title="Chọn máng cáp, trunking">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
@@ -632,26 +632,26 @@
           </article>
 
           <!-- Card 3: Ống gió tôn -->
-          <article class="product-card-modern p-4 sm:p-5 group" data-category="ong-gio" data-reveal
+          <article class="product-card-modern product-card-interactive p-4 sm:p-5 group" data-category="ong-gio" data-reveal
             data-reveal-delay="100">
             <div
               class="h-48 sm:h-52 w-full flex items-center justify-center p-0 rounded-[8px] bg-slate-50 border border-slate-100/90 overflow-hidden mb-3">
               <img src="assets/images/san-pham/ong-tole-trang-kem.webp"
                 alt="Ống gió tôn tráng kẽm gia công tại xưởng Phúc Thịnh KG"
-                class="w-full h-full object-cover object-[50%_68%] transition-transform duration-500 group-hover:scale-105"
+                class="product-card-image w-full h-full object-cover object-[50%_68%]"
                 loading="lazy" width="400" height="260">
             </div>
-            <h3 class="text-base font-bold text-navy mb-1 group-hover:text-ocean transition-colors"><a
-                href="san-pham/ong-gio-ton/" class="hover:underline">Ống gió tôn tráng kẽm</a></h3>
+            <h3 class="text-base font-bold text-navy mb-1"><a
+                href="san-pham/ong-gio-ton/" class="product-card-link">Ống gió tôn tráng kẽm</a></h3>
             <p class="text-xs text-ink/70 mb-3 line-clamp-2">Độ dày chuẩn kỹ thuật, chống ăn mòn, phù hợp khí hậu nhiệt
               đới.</p>
             <div class="mt-auto pt-2.5 border-t border-slate-100 flex items-center justify-between">
               <button onclick="window.prefillQuote({ product: 'Ống gió tôn' })"
-                class="text-xs font-bold text-ocean hover:underline flex items-center gap-1">
+                class="product-card-action text-xs font-bold text-ocean hover:underline flex items-center gap-1">
                 Báo giá chi tiết <span>→</span>
               </button>
               <button onclick="window.prefillQuote({ product: 'Ống gió tôn' })"
-                class="w-8 h-8 rounded-full bg-ocean/10 hover:bg-ocean hover:text-white text-ocean flex items-center justify-center transition-colors"
+                class="product-card-action w-8 h-8 rounded-full bg-ocean/10 hover:bg-ocean hover:text-white text-ocean flex items-center justify-center transition-colors"
                 title="Chọn ống gió tôn">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
@@ -661,26 +661,26 @@
           </article>
 
           <!-- Card 4: Ống gió dán cách nhiệt -->
-          <article class="product-card-modern p-4 sm:p-5 group" data-category="ong-gio" data-reveal
+          <article class="product-card-modern product-card-interactive p-4 sm:p-5 group" data-category="ong-gio" data-reveal
             data-reveal-delay="150">
             <div
               class="h-48 sm:h-52 w-full flex items-center justify-center p-0 rounded-[8px] bg-slate-50 border border-slate-100/90 overflow-hidden mb-3">
               <img src="assets/images/thuc-te/ong-gio-dan-bao-on-cach-nhiet.webp"
                 alt="Ống gió dán cách nhiệt PE Foam chống đọng sương"
-                class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                class="product-card-image w-full h-full object-cover object-center"
                 loading="lazy" width="400" height="260">
             </div>
-            <h3 class="text-base font-bold text-navy mb-1 group-hover:text-ocean transition-colors"><a
-                href="san-pham/ong-gio-cach-nhiet/" class="hover:underline">Ống gió dán cách nhiệt</a></h3>
+            <h3 class="text-base font-bold text-navy mb-1"><a
+                href="san-pham/ong-gio-cach-nhiet/" class="product-card-link">Ống gió dán cách nhiệt</a></h3>
             <p class="text-xs text-ink/70 mb-3 line-clamp-2">Bảo ôn chống đọng sương chuyên dụng cho hệ lạnh, kho bảo
               quản.</p>
             <div class="mt-auto pt-2.5 border-t border-slate-100 flex items-center justify-between">
               <button onclick="window.prefillQuote({ product: 'Ống gió dán cách nhiệt' })"
-                class="text-xs font-bold text-ocean hover:underline flex items-center gap-1">
+                class="product-card-action text-xs font-bold text-ocean hover:underline flex items-center gap-1">
                 Báo giá chi tiết <span>→</span>
               </button>
               <button onclick="window.prefillQuote({ product: 'Ống gió dán cách nhiệt' })"
-                class="w-8 h-8 rounded-full bg-ocean/10 hover:bg-ocean hover:text-white text-ocean flex items-center justify-center transition-colors"
+                class="product-card-action w-8 h-8 rounded-full bg-ocean/10 hover:bg-ocean hover:text-white text-ocean flex items-center justify-center transition-colors"
                 title="Chọn ống gió dán cách nhiệt">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
@@ -690,25 +690,25 @@
           </article>
 
           <!-- Card 5: Ống gió chống cháy -->
-          <article class="product-card-modern p-4 sm:p-5 group" data-category="ong-gio" data-reveal>
+          <article class="product-card-modern product-card-interactive p-4 sm:p-5 group" data-category="ong-gio" data-reveal>
             <div
               class="h-48 sm:h-52 w-full flex items-center justify-center p-0 rounded-[8px] bg-slate-50 border border-slate-100/90 overflow-hidden mb-3">
               <img src="assets/images/thuc-te/ong-gio-chong-chay-ei-pccc.webp"
                 alt="Ống gió chống cháy EI chuẩn kiểm định PCCC"
-                class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                class="product-card-image w-full h-full object-cover object-center"
                 loading="lazy" width="400" height="260">
             </div>
-            <h3 class="text-base font-bold text-navy mb-1 group-hover:text-ocean transition-colors"><a
-                href="san-pham/ong-gio-chong-chay/" class="hover:underline">Ống gió chống cháy EI</a></h3>
+            <h3 class="text-base font-bold text-navy mb-1"><a
+                href="san-pham/ong-gio-chong-chay/" class="product-card-link">Ống gió chống cháy EI</a></h3>
             <p class="text-xs text-ink/70 mb-3 line-clamp-2">Dành cho hệ hút khói hành lang, tạo áp cầu thang theo chuẩn
               QCVN 06:2022/BXD.</p>
             <div class="mt-auto pt-2.5 border-t border-slate-100 flex items-center justify-between">
               <button onclick="window.prefillQuote({ product: 'Ống gió chống cháy' })"
-                class="text-xs font-bold text-ocean hover:underline flex items-center gap-1">
+                class="product-card-action text-xs font-bold text-ocean hover:underline flex items-center gap-1">
                 Báo giá chi tiết <span>→</span>
               </button>
               <button onclick="window.prefillQuote({ product: 'Ống gió chống cháy' })"
-                class="w-8 h-8 rounded-full bg-ocean/10 hover:bg-ocean hover:text-white text-ocean flex items-center justify-center transition-colors"
+                class="product-card-action w-8 h-8 rounded-full bg-ocean/10 hover:bg-ocean hover:text-white text-ocean flex items-center justify-center transition-colors"
                 title="Chọn ống gió chống cháy">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
@@ -718,26 +718,26 @@
           </article>
 
           <!-- Card 6: Ống gió mềm -->
-          <article class="product-card-modern p-4 sm:p-5 group" data-category="ong-gio" data-reveal
+          <article class="product-card-modern product-card-interactive p-4 sm:p-5 group" data-category="ong-gio" data-reveal
             data-reveal-delay="50">
             <div
               class="h-48 sm:h-52 w-full flex items-center justify-center p-0 rounded-[8px] bg-slate-50 border border-slate-100/90 overflow-hidden mb-3">
               <img src="assets/images/san-pham/ong-gio-mem.webp"
                 alt="Ống gió mềm nhôm Phúc Thịnh KG"
-                class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                class="product-card-image w-full h-full object-cover object-center"
                 loading="lazy" width="400" height="260">
             </div>
-            <h3 class="text-base font-bold text-navy mb-1 group-hover:text-ocean transition-colors"><a
-                href="san-pham/ong-gio-mem/" class="hover:underline">Ống gió mềm nhôm</a></h3>
+            <h3 class="text-base font-bold text-navy mb-1"><a
+                href="san-pham/ong-gio-mem/" class="product-card-link">Ống gió mềm nhôm</a></h3>
             <p class="text-xs text-ink/70 mb-3 line-clamp-2">Linh hoạt, thi công nhanh tại các vị trí đầu kết nối miệng
               gió.</p>
             <div class="mt-auto pt-2.5 border-t border-slate-100 flex items-center justify-between">
               <button onclick="window.prefillQuote({ product: 'Ống gió mềm' })"
-                class="text-xs font-bold text-ocean hover:underline flex items-center gap-1">
+                class="product-card-action text-xs font-bold text-ocean hover:underline flex items-center gap-1">
                 Báo giá chi tiết <span>→</span>
               </button>
               <button onclick="window.prefillQuote({ product: 'Ống gió mềm' })"
-                class="w-8 h-8 rounded-full bg-ocean/10 hover:bg-ocean hover:text-white text-ocean flex items-center justify-center transition-colors"
+                class="product-card-action w-8 h-8 rounded-full bg-ocean/10 hover:bg-ocean hover:text-white text-ocean flex items-center justify-center transition-colors"
                 title="Chọn ống gió mềm">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
@@ -747,26 +747,26 @@
           </article>
 
           <!-- Card 7: Van gió -->
-          <article class="product-card-modern p-4 sm:p-5 group" data-category="phu-kien" data-reveal
+          <article class="product-card-modern product-card-interactive p-4 sm:p-5 group" data-category="phu-kien" data-reveal
             data-reveal-delay="100">
             <div
               class="h-48 sm:h-52 w-full flex items-center justify-center p-0 rounded-[8px] bg-slate-50 border border-slate-100/90 overflow-hidden mb-3">
               <img src="assets/images/san-pham/van-gio.webp"
                 alt="Các loại van gió cơ điện VCD, FD trong hệ thống HVAC - Phúc Thịnh KG"
-                class="w-full h-full object-contain object-center transition-transform duration-500 group-hover:scale-105"
+                class="product-card-image w-full h-full object-contain object-center"
                 loading="lazy" width="400" height="260">
             </div>
-            <h3 class="text-base font-bold text-navy mb-1 group-hover:text-ocean transition-colors">Van gió cơ điện VCD,
-              FD</h3>
+            <h3 class="text-base font-bold text-navy mb-1"><a href="san-pham/van-gio/" class="product-card-link">Van gió cơ điện VCD,
+              FD</a></h3>
             <p class="text-xs text-ink/70 mb-3 line-clamp-2">Van điều chỉnh lưu lượng VCD, van một chiều, van chặn lửa
               cầu chì.</p>
             <div class="mt-auto pt-2.5 border-t border-slate-100 flex items-center justify-between">
               <button onclick="window.prefillQuote({ product: 'Van gió' })"
-                class="text-xs font-bold text-ocean hover:underline flex items-center gap-1">
+                class="product-card-action text-xs font-bold text-ocean hover:underline flex items-center gap-1">
                 Báo giá chi tiết <span>→</span>
               </button>
               <button onclick="window.prefillQuote({ product: 'Van gió' })"
-                class="w-8 h-8 rounded-full bg-ocean/10 hover:bg-ocean hover:text-white text-ocean flex items-center justify-center transition-colors"
+                class="product-card-action w-8 h-8 rounded-full bg-ocean/10 hover:bg-ocean hover:text-white text-ocean flex items-center justify-center transition-colors"
                 title="Chọn van gió">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
@@ -776,26 +776,26 @@
           </article>
 
           <!-- Card 8: Miệng gió -->
-          <article class="product-card-modern p-4 sm:p-5 group" data-category="phu-kien" data-reveal
+          <article class="product-card-modern product-card-interactive p-4 sm:p-5 group" data-category="phu-kien" data-reveal
             data-reveal-delay="150">
             <div
               class="h-48 sm:h-52 w-full flex items-center justify-center p-0 rounded-[8px] bg-slate-50 border border-slate-100/90 overflow-hidden mb-3">
               <img src="assets/images/san-pham/hinh-mieng-gio.webp"
                 alt="Miệng gió nhôm sơn tĩnh điện các loại - Phúc Thịnh KG"
-                class="w-full h-full object-contain object-center transition-transform duration-500 group-hover:scale-105"
+                class="product-card-image w-full h-full object-contain object-center"
                 loading="lazy" width="400" height="260">
             </div>
-            <h3 class="text-base font-bold text-navy mb-1 group-hover:text-ocean transition-colors"><a
-                href="san-pham/mieng-gio/" class="hover:underline">Miệng gió nhôm sơn tĩnh điện</a></h3>
+            <h3 class="text-base font-bold text-navy mb-1"><a
+                href="san-pham/mieng-gio/" class="product-card-link">Miệng gió nhôm sơn tĩnh điện</a></h3>
             <p class="text-xs text-ink/70 mb-3 line-clamp-2">Miệng gió nan đơn, nan đôi, khuếch tán, lá sách và khe
               linear.</p>
             <div class="mt-auto pt-2.5 border-t border-slate-100 flex items-center justify-between">
               <button onclick="window.prefillQuote({ product: 'Miệng gió' })"
-                class="text-xs font-bold text-ocean hover:underline flex items-center gap-1">
+                class="product-card-action text-xs font-bold text-ocean hover:underline flex items-center gap-1">
                 Báo giá chi tiết <span>→</span>
               </button>
               <button onclick="window.prefillQuote({ product: 'Miệng gió' })"
-                class="w-8 h-8 rounded-full bg-ocean/10 hover:bg-ocean hover:text-white text-ocean flex items-center justify-center transition-colors"
+                class="product-card-action w-8 h-8 rounded-full bg-ocean/10 hover:bg-ocean hover:text-white text-ocean flex items-center justify-center transition-colors"
                 title="Chọn miệng gió">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
@@ -896,7 +896,7 @@
               <div
                 class="absolute -top-3 -left-3 w-14 h-14 sm:w-16 sm:h-16 bg-white rounded-full shadow-lg p-2 flex items-center justify-center border border-ocean/15 animate-pulse-glow"
                 title="CTY TNHH PHÚC THỊNH KG">
-                <img src="assets/images/favicon.png" alt="CTY TNHH PHÚC THỊNH KG" class="w-full h-full object-contain">
+                <img src="assets/images/favicon.png" width="128" height="128" alt="CTY TNHH PHÚC THỊNH KG" class="w-full h-full object-contain">
               </div>
             </div>
 
@@ -2138,7 +2138,7 @@
         <!-- Column 1: Company Profile (4 cols) -->
         <div class="lg:col-span-4">
           <a href="./" class="inline-flex items-center gap-2.5 sm:gap-3 mb-4 group" aria-label="CTY TNHH PHÚC THỊNH KG - Trang chủ">
-            <img src="assets/images/logo-icon-white.png" alt="CTY TNHH PHÚC THỊNH KG" class="h-10 sm:h-11 w-auto object-contain shrink-0">
+            <img src="assets/images/logo-icon-white.png" width="476" height="483" alt="CTY TNHH PHÚC THỊNH KG" class="h-10 sm:h-11 w-auto object-contain shrink-0">
             <div class="flex flex-col text-left">
               <span class="font-extrabold text-[15px] sm:text-base tracking-wider uppercase leading-none text-white">PHÚC THỊNH KG</span>
               <span class="text-[9.5px] sm:text-[10px] font-semibold tracking-widest text-aqua uppercase leading-none mt-1">XƯỞNG ỐNG GIÓ AN GIANG</span>
@@ -2300,12 +2300,11 @@
         </div>
       </div>
       <a href="https://zalo.me/0903995595" target="_blank" rel="noopener noreferrer"
-        class="w-12 h-12 rounded-full bg-[#0068FF] text-white shadow-xl hover:scale-105 active:scale-95 transition-all duration-300 flex items-center justify-center relative z-10"
+        class="w-12 h-12 rounded-full drop-shadow-lg hover:scale-105 active:scale-95 transition-all duration-300 flex items-center justify-center relative z-10"
         title="Chat Zalo ngay" aria-label="Chat Zalo ngay">
         <span class="sound-wave-aura sound-wave-aura-zalo" aria-hidden="true"></span>
         <span class="sound-wave-aura sound-wave-aura-zalo sound-wave-aura-delay" aria-hidden="true"></span>
-        <img src="assets/images/zalo-icon.svg" alt="Zalo"
-          class="w-full h-full rounded-full object-cover relative z-10 vibrate-strong" width="48" height="48">
+        <img src="assets/images/floating/zalo-nut.webp" alt="Zalo" class="w-full h-full object-contain relative z-10 vibrate-strong" width="160" height="160">
       </a>
     </div>
 
@@ -2325,16 +2324,11 @@
         </div>
       </div>
       <a href="tel:0903995595"
-        class="w-12 h-12 rounded-full bg-[#16a34a] hover:bg-[#15803d] text-white shadow-xl hover:scale-105 active:scale-95 transition-all duration-300 flex items-center justify-center relative z-10"
+        class="w-12 h-12 rounded-full drop-shadow-lg hover:scale-105 active:scale-95 transition-all duration-300 flex items-center justify-center relative z-10"
         title="Gọi Hotline 0903 995 595" aria-label="Gọi Hotline 0903 995 595">
         <span class="sound-wave-aura sound-wave-aura-hotline" aria-hidden="true"></span>
         <span class="sound-wave-aura sound-wave-aura-hotline sound-wave-aura-delay" aria-hidden="true"></span>
-        <svg class="w-6 h-6 text-white relative z-10 vibrate-strong" fill="none" stroke="currentColor"
-          viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-            d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z">
-          </path>
-        </svg>
+        <img src="assets/images/floating/goi-nut.webp" alt="" class="w-full h-full object-contain relative z-10 vibrate-strong" width="160" height="160">
       </a>
     </div>
 

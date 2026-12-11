@@ -416,5 +416,34 @@
 .mobile-nav-link,
 .mobile-accordion-toggle,
 .mobile-accordion-content a { min-height: 44px; display: flex; align-items: center; }
-.search-tag-btn { min-height: 40px; }
+.search-tag-btn { min-height: 44px; }
+.toc-nav a { min-height: 44px; display: flex; align-items: center; }
 #search-modal-close { width: 44px !important; height: 44px !important; }
+
+/* ---- Vùng chạm: breadcrumb, logo header, mục lục thu gọn ---- */
+nav[aria-label="Breadcrumb"] a { display: inline-flex; align-items: center; min-height: 44px; }
+#header-logo-link { min-height: 44px; }
+summary { min-height: 44px; display: flex; align-items: center; }
+
+/* ---- Bảng thông số trên điện thoại: cột đầu gọn hơn + bóng mờ báo hiệu cuộn ngang ---- */
+@media (max-width: 767px) {
+  .prose-pt th { white-space: normal; min-width: 88px; }
+  .prose-pt td { min-width: 110px; white-space: normal !important; }
+  .prose-pt table {
+    background:
+      linear-gradient(to right, #fff 30%, rgba(255,255,255,0)) 0 0 / 36px 100% no-repeat local,
+      linear-gradient(to left, #fff 30%, rgba(255,255,255,0)) 100% 0 / 36px 100% no-repeat local,
+      radial-gradient(farthest-side at 0 50%, rgba(3,4,94,.22), rgba(3,4,94,0)) 0 0 / 12px 100% no-repeat scroll,
+      radial-gradient(farthest-side at 100% 50%, rgba(3,4,94,.22), rgba(3,4,94,0)) 100% 0 / 12px 100% no-repeat scroll;
+  }
+}
+
+/* ---- Mở rộng vùng chạm của link/nút nhỏ trong thẻ (không đổi kích thước hiển thị) ---- */
+article a.text-ocean.inline-flex,
+article a.btn-primary.text-xs,
+article a[aria-label^="Báo giá"],
+article a.text-ocean:has(> span) { position: relative; }
+article a.text-ocean.inline-flex::after,
+article a.btn-primary.text-xs::after,
+article a[aria-label^="Báo giá"]::after,
+article a.text-ocean:has(> span)::after { content: ""; position: absolute; left: -6px; right: -6px; top: 50%; height: 44px; transform: translateY(-50%); }
