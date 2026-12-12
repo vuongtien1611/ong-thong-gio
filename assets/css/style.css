@@ -1014,6 +1014,35 @@ textarea:focus-visible {
   flex-shrink: 0;
 }
 
+@media (max-width: 639px) {
+  .mobile-carousel-single {
+    display: flex !important;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 16px;
+    padding-bottom: 4px;
+  }
+
+  .mobile-carousel-single::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mobile-carousel-single > * {
+    flex: 0 0 100%;
+    width: 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .mobile-carousel-single > [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
 .carousel-dot {
   width: 8px;
   height: 8px;

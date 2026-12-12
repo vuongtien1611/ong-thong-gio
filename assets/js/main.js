@@ -1104,22 +1104,47 @@ function initCarousels() {
     const dotsContainer = document.querySelector(carousel.getAttribute('data-dots-target'));
     if (!dotsContainer) return;
 
-    const items = carousel.querySelectorAll('.carousel-card');
+    const cardNodes = carousel.querySelectorAll('.carousel-card');
+    const items = cardNodes.length ? Array.from(cardNodes) : Array.from(carousel.children);
+    if (!items.length) return;
+
     dotsContainer.innerHTML = '';
+    let currentIdx = 0;
+
+    const getStepWidth = () => {
+      if (items.length > 1) {
+        const diff = items[1].offsetLeft - items[0].offsetLeft;
+        if (diff > 0) return diff;
+      }
+      return items[0] ? items[0].offsetWidth + 16 : 280;
+    };
+
+    const setActiveDot = (activeIdx) => {
+      currentIdx = Math.max(0, Math.min(items.length - 1, activeIdx));
+      dots.forEach((dot, idx) => {
+        dot.classList.toggle('is-active', idx === currentIdx);
+      });
+    };
+
+    const goToSlide = (idx) => {
+      const targetItem = items[idx];
+      if (!targetItem) return;
+      carousel.scrollTo({
+        left: targetItem.offsetLeft - carousel.offsetLeft,
+        behavior: 'smooth'
+      });
+      setActiveDot(idx);
+    };
 
     // Create pagination dots
     items.forEach((_, idx) => {
       const dot = document.createElement('button');
+      dot.type = 'button';
       dot.className = `carousel-dot ${idx === 0 ? 'is-active' : ''}`;
-      dot.setAttribute('aria-label', `Xem trang ${idx + 1}`);
+      dot.setAttribute('aria-label', `Xem mục ${idx + 1}`);
       dot.addEventListener('click', () => {
-        const targetItem = items[idx];
-        if (targetItem) {
-          carousel.scrollTo({
-            left: targetItem.offsetLeft - 16,
-            behavior: 'smooth'
-          });
-        }
+        goToSlide(idx);
+        restartAutoplay();
       });
       dotsContainer.appendChild(dot);
     });
@@ -1128,18 +1153,40 @@ function initCarousels() {
 
     // Update active dot on scroll
     carousel.addEventListener('scroll', () => {
-      const scrollPos = carousel.scrollLeft;
-      const cardWidth = items[0] ? items[0].offsetWidth + 16 : 280;
-      const activeIdx = Math.round(scrollPos / cardWidth);
-
-      dots.forEach((dot, idx) => {
-        if (idx === activeIdx) {
-          dot.classList.add('is-active');
-        } else {
-          dot.classList.remove('is-active');
-        }
-      });
+      const stepWidth = getStepWidth();
+      if (stepWidth <= 0) return;
+      const activeIdx = Math.round(carousel.scrollLeft / stepWidth);
+      setActiveDot(activeIdx);
     }, { passive: true });
+
+    // Optional autoplay (e.g. data-autoplay="3000")
+    const autoplayMs = parseInt(carousel.getAttribute('data-autoplay'), 10);
+    let autoplayTimer = null;
+    let isPaused = false;
+
+    const startAutoplay = () => {
+      if (!autoplayMs || autoplayMs <= 0 || items.length <= 1) return;
+      clearInterval(autoplayTimer);
+      autoplayTimer = setInterval(() => {
+        if (isPaused || document.hidden) return;
+        // Only auto-advance when carousel is horizontally scrollable (e.g. mobile view)
+        if (carousel.scrollWidth <= carousel.clientWidth + 4) return;
+        const nextIdx = (currentIdx + 1) % items.length;
+        goToSlide(nextIdx);
+      }, autoplayMs);
+    };
+
+    const restartAutoplay = () => {
+      clearInterval(autoplayTimer);
+      startAutoplay();
+    };
+
+    carousel.addEventListener('touchstart', () => { isPaused = true; }, { passive: true });
+    carousel.addEventListener('touchend', () => { isPaused = false; restartAutoplay(); }, { passive: true });
+    carousel.addEventListener('mouseenter', () => { isPaused = true; });
+    carousel.addEventListener('mouseleave', () => { isPaused = false; });
+
+    startAutoplay();
   });
 }
 
